@@ -3,13 +3,13 @@
 
 Heel Nieuwegein op ware grootte met Cityplaza, Fort Jutphaas, Vreeswijk, tram 20/21 en live data.
 
-[![Speel deze stad](knop.svg)](https://jwhengeveld.github.io/openworld-engine/spel/?pakket=jouw-naam/nieuwegein)
+[![Speel deze stad](knop.svg)](https://jwhengeveld.github.io/openworld-engine/spel/?pakket=jwhengeveld/openworld-nieuwegein)
 
-Versie 2.2.0, 101 MB. Gemaakt door jouw-naam voor de [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
+Versie 2.2.0, 101 MB. Gemaakt door Jan Willem Hengeveld voor de [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
 
 ## Spelen
 
-Klik op de knop, of open het spel en kies bij Instellingen "Bijwerken of iets toevoegen", dan "Stad of spel van iemand anders toevoegen". Vul `jouw-naam/nieuwegein` in.
+Klik op de knop, of open het spel en kies bij Instellingen "Bijwerken of iets toevoegen", dan "Stad of spel van iemand anders toevoegen". Vul `jwhengeveld/openworld-nieuwegein` in.
 
 Dit pakket bevat eigen code. Die draait in het spel bij de speler en kan alles wat het spel kan. De speler ziet dat voor het toevoegen en kan de code bij Instellingen uitzetten.
 
@@ -17,7 +17,7 @@ Dit pakket bevat eigen code. Die draait in het spel bij de speler en kan alles w
 
 1. Wijzig wat je wilt en hoog `versie` op in `pack.json` en `stad.json`.
 2. Draai in de map van de engine `node tools/compileer.mjs uitgeven <deze map>` en daarna `node tools/compileer.mjs nakijken <deze map>`. Zonder de eerste stap kloppen de controlegetallen niet meer.
-3. Push. Zet eenmalig GitHub Pages aan: Settings, Pages, Deploy from a branch, `main`, `/ (root)`. Het pakket staat dan op `https://jouw-naam.github.io/nieuwegein/`.
+3. Push. Zet eenmalig GitHub Pages aan: Settings, Pages, Deploy from a branch, `main`, `/ (root)`. Het pakket staat dan op `https://jwhengeveld.github.io/openworld-nieuwegein/`.
 4. Zet eenmalig bij About (het tandwiel op de voorpagina van de repository) het onderwerp `openworld-stad`. Dan verschijnt het vanzelf in het spel in de lijst van anderen. Goedkeuring is niet nodig.
 
 ## Bronnen en licentie

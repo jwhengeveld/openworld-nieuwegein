@@ -13,9 +13,10 @@
   "engineMin": "2.4.1",
   "engineMax": "2.4.1",
   "maker": {
-    "naam": "jouw-naam"
+    "naam": "Jan Willem Hengeveld",
+    "github": "jwhengeveld"
   },
-  "repository": "https://github.com/jouw-naam/nieuwegein",
+  "repository": "https://github.com/jwhengeveld/openworld-nieuwegein",
   "licentie": {
     "gegevens": "zie bronvermelding",
     "code": "zie LICENSE",
