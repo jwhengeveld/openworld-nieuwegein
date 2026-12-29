@@ -10,6 +10,23 @@ const BG = 2.75,
     [-128, -96, -105.4, 2.98, 1.9, 1.9],
     [-96, -66.4, -105.3, 2.72, 1.9, 1.9],
   ]; // x0, x1, midden, halve breedte, half gewelf, steek
+/** De kale ondervloer onder heel Cityplaza, net onder de winkelvloer en het plein. De gepolijste steen ligt alleen in de gangen;
+ *  daarnaast (achter een wand, naast een ingang) was niets getekend en keek je met het dak open in een leeg gat. De gaten zijn de kelder met de roltrap en de lift */
+export const ONDERVLOER = {
+  y: BG - 0.15, // onder de stoep buiten, die tot 0,1 m onder het plein ligt
+  vlakken: [
+    [-330, -134, -198, -91],
+    [-198, -130, -170, -99],
+    [-198, -202, -170, -130],
+    [-198, -99, -170, -75],
+    [-170, -134, -56, -91],
+    [-300, -91, -268, -75],
+  ], // x0, z0, x1, z1
+  gaten: [
+    [-192.8, -129.8, -174.8, -111.8], // de kelder: daar kijk je van boven in
+    [-194.31, -115.11, -192.9, -112.99], // de lift
+  ],
+};
 export default {
   /** het hele gebouw, ruim genomen */ bereik: (x, z) => x > -318.5 && x < -64 && z > -195 && z < -75,
   /** hier wordt alleen gelopen */ voet: ([x, , z]) =>

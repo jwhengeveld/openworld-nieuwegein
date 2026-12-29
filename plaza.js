@@ -5,6 +5,7 @@ import { GB } from '../../engine/bouw/geo.js';
 import { inSpiegel, inVerte, inVloer, VL, VT } from '../../engine/beeld/spiegel.js';
 import { puien, balk, Bak, bakMat, kleurStof } from '../../engine/wereld/shops.js';
 import { WK, Letters, heeftLogo, ratio } from '../../engine/bouw/logo.js';
+import { ONDERVLOER } from './dak.js';
 export const FL = 2.75,
   V1 = 7.15,
   VK = -1.55;
@@ -2904,6 +2905,25 @@ function* bouwen(scene) {
     }
     d.g = d.gl = d.b = d.l = null;
     yield;
+  }
+  // de kale ondervloer eerst, zodat er ook zonder de gepolijste steen nooit een gat onder je zit
+  {
+    const g = new Bouw(),
+      hoek = ([x0, z0, x1, z1]) => [
+        [x0, z0],
+        [x1, z0],
+        [x1, z1],
+        [x0, z1],
+      ];
+    g.col(0x8d877c).mat(0.85, 0);
+    for (const v of ONDERVLOER.vlakken) {
+      const gaten = ONDERVLOER.gaten.filter(([x0, z0, x1, z1]) => x0 > v[0] && z0 > v[1] && x1 < v[2] && z1 < v[3]);
+      g.vlak(hoek(v), ONDERVLOER.y, true, gaten.map(hoek));
+    }
+    const o = new T.Mesh(g.build(), plazaM);
+    o.receiveShadow = true;
+    o.matrixAutoUpdate = false;
+    groep.add(o);
   }
   // de vloer
   {
