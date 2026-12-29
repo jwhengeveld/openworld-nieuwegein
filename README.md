@@ -13,6 +13,20 @@ Klik op de knop, of open het spel en kies bij Instellingen "Bijwerken of iets to
 
 Dit pakket bevat eigen code. Die draait in het spel bij de speler en kan alles wat het spel kan. De speler ziet dat voor het toevoegen en kan de code bij Instellingen uitzetten.
 
+## Hoe dit met de engine werkt
+
+Deze repository bevat alleen de stad. Het spel zelf, de Openworld Engine, staat ergens anders en verandert hier niet door.
+
+In `pack.json` staat van elk bestand de grootte en een controlegetal (SHA-256). Het spel leest eerst die lijst en haalt daarna alleen op wat het nog niet heeft. Elk bestand wordt nagekeken en dan op het apparaat van de speler bewaard. Er zit geen server tussen: de bestanden komen rechtstreeks van hier.
+
+Staat er in `pack.json` een hoger nummer bij `versie`, dan biedt het spel de nieuwe versie aan wie dit pakket al heeft. Alleen de bestanden die veranderd zijn worden opnieuw opgehaald.
+
+`engineMin` (hier 2.4.1) is de laagste versie van de engine waarmee dit werkt. Een ouder spel weigert het pakket en zegt waarom.
+
+Iedereen kan dit pakket toevoegen door in het spel `jwhengeveld/openworld-nieuwegein` in te vullen. In de lijst van goedgekeurde steden en spellen, die het spel zelf laat zien, komt het pas als de maker van de engine het in `aanbod.json` van de engine zet.
+
+Meer hierover: [het formaat van een pakket](https://github.com/jwhengeveld/openworld-engine/blob/main/docs/STADSPAKKET.md) en [het aanbod](https://github.com/jwhengeveld/openworld-engine/blob/main/docs/AANBOD.md).
+
 ## Voor de maker
 
 1. Wijzig wat je wilt en hoog `versie` op in `pack.json` en `stad.json`.
