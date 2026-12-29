@@ -37,59 +37,65 @@ import { puff, splash } from '../../engine/effect/fx.js';
 import { tune, station } from '../../engine/geluid/radio.js';
 import { EIGEN_GEHEIM, EIGEN_TEKST } from '../../spellen/grap/eigen.js';
 import { bouwGrappen, updateGrappen, drawGrappen } from './grappen.js';
+import { vulTekst } from '../../engine/kern/taal/taal.js';
+import { t as straattekst } from '../../engine/taal/index.js';
+import { t as tekst } from './taal/index.js';
+import { levend } from './stadtekst.js';
 import { heatUp as polHeatUp, wanted as polWanted } from '../../spellen/actie/politie.js';
 const $ = i => document.getElementById(i),
   pick = a => a[(Math.random() * a.length) | 0],
   PI = Math.PI;
 let scene;
-// [id, naam, hoe]
+// [id, naam, hoe]: de naam en hoe je het vindt staan in taal/ onder geheim.<id>
 EGGS.push(
-  ['radio', 'Alle zenders gehoord', 'Luister naar elke zender op de autoradio'],
-  ['duif', 'Duivenmelker', 'Jaag een zwerm duiven op'],
-  ['gans', 'Gans gewonnen', 'Ontmoet de boze gans in Park Oudegein'],
-  ['eend', 'Badderdag', 'Knijp in de reuzenbadeend op de Doorslag'],
-  ['ufo', 'Stadspas voor de ruimte', 'Zorg dat je om 3 uur ’s nachts in Park Oudegein bent'],
-  ['ridder', 'De ridder van Geyn', 'Iemand spookt ’s nachts bij Huis Oudegein'],
-  ['kabouter', 'Kabouterraad compleet', 'Vind de 15 gouden kabouters'],
-  ['bekeurd', 'Bekeurd', 'Laat de BOA je te pakken krijgen'],
-  ['ontsnapt', 'Te snel voor de scooter', 'Schud een BOA met drie sterren af'],
-  ['flits', 'Lach eens naar het vogeltje', 'Word geflitst'],
-  ['nat', 'Amfibievoertuig', 'Rijd een auto het water in'],
-  ['sprong', 'Vliegende Nieuwegeiner', 'Spring met een auto van een schans, 12 meter of meer'],
-  ['meeuw', 'Gestolen patat', 'Koop patat op de markt en wacht even'],
-  ['markt', 'Marktkoopman', 'Koop iets bij vier verschillende kramen'],
-  ['praat', 'Praatjesmaker', 'Groet tien mensen met H'],
-  ['bestuurder', 'Opgepast, deuren sluiten', 'Bestuur de sneltram'],
-  ['perfect', 'Op de centimeter', 'Stop perfect langs het perron'],
-  ['ram', 'De tram heeft altijd voorrang', 'Duw met de tram een auto van het spoor'],
-  ['1337', 'Elite', 'Er gebeurt iets om 13:37'],
-  ['code', 'Hacker', 'Voer een geincode in (toets C)'],
-  ['konami', 'Oude rot', 'Omhoog, omhoog, omlaag, omlaag…'],
-  ['drie', 'Drie werelden', 'Speel in alle drie de beeldstijlen'],
-  ['bord', 'Lezer van kleine letters', 'Lees acht informatieborden'],
-  ['stil', 'Zen', 'Doe een minuut lang helemaal niets'],
-  ['geraamte', 'Rood is rood', 'Zoek de fietser die al sinds 2009 op groen wacht'],
-  ['bazuin', 'Vrij kaarten voor de Bazuinlaan', 'Praat met de bazuinist én met zijn buurman'],
-  ['monster', 'Het bestaat dus toch', 'Kijk in de schemering of de mist over de Geinplas in Park Oudegein'],
-  ['domtoren', 'Verkeerde stad', 'Wijs een verdwaalde Utrechter de weg. Probeer het tenminste'],
-  ['slak', 'Sneltram verslagen', 'Kijk bij het tramspoor wie er eerder is dan de tram'],
-  ['cel', 'Verkeerd verbonden', 'Neem op als er op Plein 1971 een telefoon rinkelt'],
-  ['kast', 'Past wel', 'Vraag de fietser met de kledingkast of dat wel past'],
-  ['praatpaal', 'Luisterend oor', 'Praat met de laatste praatpaal, en ga niet te snel weg'],
-  ['plof', 'Nu dan toch', 'Druk bij de Plofsluis op de knop waar je niet op mag drukken'],
-  ['paaltje', 'Paaltje 8075', 'Kijk goed achterom. Of juist even niet'],
-  ['sneeuwpop', 'Warm onthaal', 'Zoek bij het zwembad iemand die de winter zat is'],
-  ['metro', 'De ondergrondse', 'Volg de man die een metro graaft'],
-  ['sloper', 'Gemeentewerken bedankt', 'Rijd tien lantaarnpalen of verkeersborden omver'],
-  ['hotpursuit', 'Hot Pursuit Nieuwegein', 'Ontsnap aan een achtervolging met vijf sterren'],
-  ['straatkoning', 'Koning van de Zuidstedeweg', 'Win een straatrace met de auto'],
-  ['brandkraan', 'Gratis wasstraat', 'Rijd een rode brandkraan omver voor een geiser'],
-  ['fontein', 'Muntje voor de duiven', 'Gooi een muntje in de wensfontein op het Stadsplein'],
-  ['vuurwerk', 'Oud & Nieuw in juni', 'Start de vuurwerkshow bij het Stadshuis'],
-  ['dino', 'Grote ganzen', 'Ontdek de twee dinosaurussen in Park Oudegein'],
-  ['taxi', 'Geen licentie, wel snel', 'Breng een taxi-klant op tijd naar zijn bestemming'],
-  ['spuit', 'Niets gebeurd, agent', 'Rijd door de Pay ’n’ Spray spuiterij'],
-  ['dief', 'Vliegensvlugge autodief', 'Steel een rijdende auto midden op straat']
+  ...[
+    'radio',
+    'duif',
+    'gans',
+    'eend',
+    'ufo',
+    'ridder',
+    'kabouter',
+    'bekeurd',
+    'ontsnapt',
+    'flits',
+    'nat',
+    'sprong',
+    'meeuw',
+    'markt',
+    'praat',
+    'bestuurder',
+    'perfect',
+    'ram',
+    '1337',
+    'code',
+    'konami',
+    'drie',
+    'bord',
+    'stil',
+    'geraamte',
+    'bazuin',
+    'monster',
+    'domtoren',
+    'slak',
+    'cel',
+    'kast',
+    'praatpaal',
+    'plof',
+    'paaltje',
+    'sneeuwpop',
+    'metro',
+    'sloper',
+    'hotpursuit',
+    'straatkoning',
+    'brandkraan',
+    'fontein',
+    'vuurwerk',
+    'dino',
+    'taxi',
+    'spuit',
+    'dief',
+  ].map(id => levend([id, '', ''], { 1: () => tekst(`geheim.${id}.naam`), 2: () => tekst(`geheim.${id}.tip`) }))
 );
 export function egg(id) {
   if (!strafbaar() || S.eggs.includes(id)) return false;
@@ -100,7 +106,7 @@ export function egg(id) {
   save();
   sfx.win();
   const c = $('egg');
-  c.children[0].textContent = `Geheim ${S.eggs.length} van ${EGGS.length}`;
+  c.children[0].textContent = tekst('geheimVan', { n: S.eggs.length, tot: EGGS.length });
   c.children[1].textContent = e[1];
   c.classList.add('on');
   clearTimeout(egg.t);
@@ -128,64 +134,28 @@ G.ev = (n, a) => {
     if (bought.size >= 4) egg('markt');
   } else if (n === 'schrik') oops(a);
   else if (n === 'nat') {
-    big('NAT', pick(['Dit was geen boot', 'De Doorslag is geen doorgaande weg', 'Eenden: 1. Jij: 0']), 'nat');
+    big(tekst('nat'), pick(tekst.lijst('nat_')), 'nat');
     egg('nat');
   } else if (n === 'beeld') {
     views.add(a);
     if (views.size > 2) egg('drie');
   } else if (n === 'sprong') {
     if (a >= 5) {
-      ui.toast(
-        `Sprong van ${a.toFixed(0)} meter! ${a > 22 ? 'De brandweer zit al in je auto' : a > 12 ? 'Zelfs de duiven keken op' : 'De vering vraagt overplaatsing aan'}`
-      );
+      ui.toast(tekst(a > 22 ? 'sprong.ver' : a > 12 ? 'sprong.mooi' : 'sprong.kort', { m: a.toFixed(0) }));
       addMoney(Math.round(a / 2));
     }
     if (a >= 12) egg('sprong');
   } else egg(n);
 };
 // ---- praatjes
-const HOI = [
-    'Hoi!',
-    'Goeiemorgen! Of middag. Ik ben de tel kwijt',
-    'Môgge',
-    'Ha die buur',
-    'Hé, jij daar met dat gezicht',
-  ],
-  TERUG = [
-    'Hoi! Ken ik jou? Nee? Mooi zo',
-    'Sorry, ik loop al een uur rondjes. Het is ook wel erg rond hier',
-    'Heb je even? Nee? Ik ook niet',
-    'Goedemorgen! Ik ga naar de markt voor kaas en roddels',
-    'Weet jij waar mijn auto staat? Ik zie je er net in',
-    'Lekker weertje hè. Zeg ik altijd, ook als het hagelt',
-    'Ik kom uit Nieuwegein. Het grapje zit al in de naam',
-    'Niet zo hard praten, de duiven luisteren mee',
-    'Dag! Ik ben een npc, maar vertel het niet door',
-    'Mijn fiets is gestolen. Door mij. Ik was hem vergeten',
-    'Als je straks een eend van tien meter ziet: die is van mij',
-    'Ze zeggen dat er om drie uur ’s nachts iets in het park landt',
-    'De sneltram is snel. Vandaar de naam. Dat hebben ze goed bedacht',
-    'Ik tel paaltjes. Het zijn er 8074. Vraag maar na',
-    'Mooi jasje! Zelf gebreid? Nee? Jammer',
-  ];
-const REGEN = [
-    'Lekker, gratis douche',
-    'Buienradar zei droog. Buienradar is een optimist',
-    'Ik ben niet nat, ik ben vloeibaar gekleed',
-  ],
-  NACHT = ['Wat doe jij nog op straat? Ik? Ik ben een lantaarnpaal', 'Stil hè. Te stil', 'Ik laat mijn schaduw uit'],
-  SNEEUW = ['Pas op, het is glad. Vraag maar aan mijn stuitje', 'Winterbanden onder de rollator, aanrader'],
-  SCHRIK = [
-    'HÉ! Dit is een stoep!',
-    'Kijk uit, joh!',
-    'Rijbewijs bij een pakje boter gehaald?',
-    'Mijn kroket!',
-    'Ik heb je kenteken! Nou ja, de helft',
-    'Oei oei oei!',
-    'Dit ga ik in de buurtapp zetten!',
-  ],
-  HONK = ['Ja ja, ik hoor je wel', 'Toeter toeter, op mijn waterscooter', 'Mooie claxon. Cadeautje?'],
-  AUTO = ['Ik zoek een parkeerplek sinds 2019', 'Volgens mijn navigatie rijd ik op zee', 'Tuut!'];
+const HOI = () => tekst.lijst('praat.hoi'),
+  TERUG = () => tekst.lijst('praat.terug');
+const REGEN = () => tekst.lijst('praat.regen'),
+  NACHT = () => tekst.lijst('praat.nacht'),
+  SNEEUW = () => tekst.lijst('praat.sneeuw'),
+  SCHRIK = () => tekst.lijst('praat.schrik'),
+  HONK = () => tekst.lijst('praat.honk'),
+  AUTO = () => tekst.lijst('praat.auto');
 const near = (L, r) => {
   let b = null,
     bd = r;
@@ -200,17 +170,17 @@ const near = (L, r) => {
 };
 const lines = () =>
   season.name === 'winter' && Math.random() < 0.3
-    ? SNEEUW
+    ? SNEEUW()
     : G.rain > 0.4 && Math.random() < 0.5
-      ? REGEN
+      ? REGEN()
       : G.night > 0.7 && Math.random() < 0.5
-        ? NACHT
-        : TERUG;
+        ? NACHT()
+        : TERUG();
 let chat = 6,
   oopsT = 0;
 G.roep = () => {
   if (inside.on || pl.mode !== 'walk') return;
-  say(pl, pick(HOI), 1.8);
+  say(pl, pick(HOI()), 1.8);
   const h =
     near(people, 9) ||
     near(
@@ -218,17 +188,25 @@ G.roep = () => {
       9
     );
   if (!h) {
-    setTimeout(() => ui.toast('Je echo groet beleefd terug'), 900);
+    setTimeout(() => ui.toast(tekst('echo')), 900);
     return;
   }
-  setTimeout(() => say(h, pick(h.L || lines()), 4), 700);
+  setTimeout(
+    () =>
+      say(
+        h,
+        typeof h.L === 'string' ? vulTekst(pick(straattekst.lijst('leven.' + h.L)), h.met) : pick(h.L || lines()),
+        4
+      ),
+    700
+  );
   if (++greet >= 10) egg('praat');
 };
 function oops(h) {
   if (G.time < oopsT) return;
   oopsT = G.time + 2.5;
-  say(h, pick(SCHRIK), 2.6);
-  if (pl.mode === 'car' && Math.abs(pl.v) > 6) heatUp(0.6, 'bijna een voetganger');
+  say(h, pick(SCHRIK()), 2.6);
+  if (pl.mode === 'car' && Math.abs(pl.v) > 6) heatUp(0.6, tekst('reden.voetganger'));
 }
 // ---- BOA op een scooter
 const boa = {
@@ -292,9 +270,9 @@ function boaStep(dt) {
       if (trail.length > 260) trail.shift();
     }
   }
-  if (pl.mode === 'car' && v > 22.5 && Math.random() < dt * 0.22) heatUp(0.35, 'veel te hard');
+  if (pl.mode === 'car' && v > 22.5 && Math.random() < dt * 0.22) heatUp(0.35, tekst('reden.hard'));
   if (pl.mode === 'car' && [5, 14, 6].includes(ground(pl.x, pl.z, pl.y + 0.5).c) && v > 9 && Math.random() < dt * 0.6)
-    heatUp(0.4, 'rijden over de stoep');
+    heatUp(0.4, tekst('reden.stoep'));
   for (const f of flits) {
     const d = Math.hypot(f.x - pl.x, f.z - pl.z);
     if (d < 9 && pl.mode === 'car' && v > 16.8 && G.time > (f.t || 0)) {
@@ -308,9 +286,9 @@ function boaStep(dt) {
       });
       sfx.shutter();
       addMoney(-Math.min(S.euro, 5));
-      ui.toast(`Geflitst met ${(v * 3.6) | 0} km/u. € 5 boete. Je haar zat wel goed`);
+      ui.toast(tekst('flits', { v: (v * 3.6) | 0 }));
       egg('flits');
-      heatUp(0.5, 'geflitst');
+      heatUp(0.5, tekst('reden.geflitst'));
     }
   }
   cool -= dt;
@@ -322,7 +300,7 @@ function boaStep(dt) {
       if (Math.ceil(heat) !== o) stars();
       if (heat < 1.8 && boa.on) {
         boa.on = false;
-        ui.toast('Afgeschud. De BOA schrijft uit frustratie een lantaarnpaal op');
+        ui.toast(tekst('boa.kwijt'));
         egg('ontsnapt');
       }
     }
@@ -348,31 +326,13 @@ function boaStep(dt) {
     if (l - st < 0.3) trail.shift();
     boa.y = lerp(boa.y, ground(boa.x, boa.z, (q.y ?? boa.y) + 1).h, Math.min(1, dt * 12));
   } else boa.v *= 0.9;
-  if (Math.random() < dt * 0.22 && d < 35)
-    say(
-      boa,
-      pick([
-        'Halt! In naam der gemeente!',
-        'Ik schrijf je op! Hoe spel je dat?',
-        'Stop! Of ik bel mijn collega! Die is vrij',
-        'Dit is een 30-zone in mijn hart!',
-        'Wacht even, mijn scooter hapert',
-      ]),
-      2.6
-    );
+  if (Math.random() < dt * 0.22 && d < 35) say(boa, pick(tekst.lijst('boa.zegt')), 2.6);
   if (d < 4 && v < 2.2) {
     stil += dt;
     if (stil > 0.7) {
       const b = Math.min(S.euro, 15);
       addMoney(-b);
-      big(
-        'Bekeurd',
-        pick([
-          `€ ${b} voor ${pick(['te hard rijden', 'fout bestaan', 'een stoep die niet van jou is', 'opzettelijk toeteren'])}`,
-          `€ ${b}. De BOA wenst u nog een fijne dag`,
-          `€ ${b} en een foldertje over verkeersregels`,
-        ])
-      );
+      big(tekst('geheim.bekeurd.naam'), vulTekst(pick(tekst.lijst('boete')), { b }));
       sfx.bad();
       egg('bekeurd');
       heat = 0;
@@ -395,6 +355,7 @@ let duck,
   idle = 0,
   mode = {},
   ramps = [];
+/** wat er op de borden staat; de speler leest `bord` uit taal/, in dezelfde volgorde */
 const BORD = [
   ['Bazuinlaan', 'Stilte a.u.b. De Fagotlaan oefent, de Tubalaan geeft antwoord en de Paukenlaan heeft hoofdpijn.'],
   ['Muntplein', 'Gevonden: een gulden. Af te halen aan de balie, tussen 1998 en 2001.'],
@@ -553,16 +514,12 @@ export function buildFun(sc) {
         return duck.position.z;
       },
       r: 14,
-      txt: () => 'Knijpen in de badeend',
+      txt: () => tekst('eend.knijp'),
       go() {
         sfx.kwak?.();
         duck.sq = 1;
         splash(duck.position.x, duck.y0, duck.position.z, 40);
-        say(
-          { x: duck.position.x, y: duck.y0 + 6, z: duck.position.z, s: 1 },
-          pick(['PIEP', 'PIIIEEEP', 'Kwak. Eh, piep']),
-          2.4
-        );
+        say({ x: duck.position.x, y: duck.y0 + 6, z: duck.position.z, s: 1 }, pick(tekst.lijst('eend.zegt')), 2.4);
         egg('eend');
       },
     });
@@ -840,9 +797,9 @@ function boards(sc) {
         x: q[0],
         z: q[1],
         r: 2.2,
-        txt: () => 'Bord lezen',
+        txt: () => tekst('bordLezen'),
         go() {
-          ui.toast(`${BORD[i][0]}: ${BORD[i][1]}`);
+          ui.toast(tekst.lijst('bord')[i]);
           sfx.tick();
           read.add(i);
           if (read.size >= 8) egg('bord');
@@ -931,35 +888,29 @@ function schansen(sc) {
 }
 // ---- geincodes
 const CODES = {
-  VUURWERK: ['Kijk omhoog boven de Doorslag!', () => G.startVuurwerk?.()],
-  KOFFIE: ['Dubbele espresso. Je hart rent alvast vooruit', () => (pl.boost = 240)],
-  STROOPWAFEL: ['Stroop in je schoenen: springen gaat nu vanzelf', () => (mode.spring = !mode.spring)],
-  BETON: ['Je auto is nu van beton. Niemand duwt jou nog weg', () => (mode.beton = !mode.beton)],
-  DISCO: ['Heel Nieuwegein danst', () => (mode.disco = !mode.disco)],
-  SNELTRAM: [
-    'De sneltram is nu écht snel',
-    () => {
-      mode.snel = !mode.snel;
-      G.tramTurbo = mode.snel ? 1.9 : 1;
-      setSign(mode.snel ? '99 Naar de maan' : null);
-    },
-  ],
-  MAAN: [
-    'De zwaartekracht is even naar Utrecht',
-    () => {
-      mode.maan = !mode.maan;
-      G.grav = mode.maan ? 0.22 : 1;
-    },
-  ],
-  DWERG: ['Klein maar dapper', () => (pl.s = pl.s === 0.45 ? 1 : 0.45)],
-  REUS: ['Kijk uit voor de bovenleiding', () => (pl.s = pl.s === 2.6 ? 1 : 2.6)],
-  EEND: ['Kwak kwak kwak kwak kwak', () => (mode.eend = !mode.eend)],
-  ROTONDE: ['Alles draait. Niet misselijk worden', () => (mode.rot = 7)],
-  GEIN: ['Dat is precies hoeveel het waard is', () => addMoney(100)],
-  SNEEUW: ['Kerstkaart aan', () => G.R && document.querySelector('[name=sz][value=winter]').click()],
-  NACHT: ['Wie heeft het licht uitgedaan?', () => (G.hour = 23)],
-  KAAS: ['De tram rijdt nu op kaas', () => setSign('Gouda via jong belegen')],
-  UFO: ['Ze zijn vroeg vandaag', () => (mode.ufo = !mode.ufo)],
+  VUURWERK: () => G.startVuurwerk?.(),
+  KOFFIE: () => (pl.boost = 240),
+  STROOPWAFEL: () => (mode.spring = !mode.spring),
+  BETON: () => (mode.beton = !mode.beton),
+  DISCO: () => (mode.disco = !mode.disco),
+  SNELTRAM: () => {
+    mode.snel = !mode.snel;
+    G.tramTurbo = mode.snel ? 1.9 : 1;
+    setSign(mode.snel ? '99 Naar de maan' : null);
+  },
+  MAAN: () => {
+    mode.maan = !mode.maan;
+    G.grav = mode.maan ? 0.22 : 1;
+  },
+  DWERG: () => (pl.s = pl.s === 0.45 ? 1 : 0.45),
+  REUS: () => (pl.s = pl.s === 2.6 ? 1 : 2.6),
+  EEND: () => (mode.eend = !mode.eend),
+  ROTONDE: () => (mode.rot = 7),
+  GEIN: () => addMoney(100),
+  SNEEUW: () => G.R && document.querySelector('[name=sz][value=winter]').click(),
+  NACHT: () => (G.hour = 23),
+  KAAS: () => setSign('Gouda via jong belegen'),
+  UFO: () => (mode.ufo = !mode.ufo),
 };
 export const modes = (G.pret = mode);
 export function code(s) {
@@ -971,12 +922,12 @@ export function code(s) {
   const c = CODES[s];
   if (!c) {
     sfx.bad();
-    ui.toast(pick(['Die code kent de gemeente niet', 'Helaas. Wel een mooi woord', 'Probeer eens iets met koffie']));
+    ui.toast(pick(tekst.lijst('code.fout')));
     return false;
   }
-  c[1]();
+  c();
   sfx.win();
-  ui.toast(c[0]);
+  ui.toast(tekst('code.' + s));
   egg('code');
   return true;
 }
@@ -1002,16 +953,12 @@ addEventListener('keydown', e => {
     egg('konami');
     mode.disco = true;
     addMoney(30);
-    ui.toast('30 levens extra. Je had er al oneindig, maar toch');
+    ui.toast(tekst('konami'));
   }
 });
 addEventListener('mousemove', () => (idle = 0));
 // ---- bijwerken
-const IDLE = [
-  'Je personage vraagt of je er nog bent',
-  'Als je stil blijft staan, verklaart de gemeente je tot kunstwerk',
-  'Een duif overweegt op je te landen',
-];
+const IDLE = () => tekst.lijst('stil');
 let li = 0,
   clock = -1;
 export function updateFun(dt) {
@@ -1047,14 +994,14 @@ export function updateFun(dt) {
             },
             s: 1,
           },
-          pick(AUTO),
+          pick(AUTO()),
           3
         );
     }
   }
   if (G.honkPl && G.time - G.honkPl < 0.1) {
     const h = near(people, 14);
-    if (h && Math.random() < 0.5) say(h, pick(HONK), 2.6);
+    if (h && Math.random() < 0.5) say(h, pick(HONK()), 2.6);
     G.honkPl = 0;
   }
   for (const g of gold) {
@@ -1082,8 +1029,8 @@ export function updateFun(dt) {
       sfx.win();
       ui.toast(
         S.gold.length >= KP.length
-          ? 'De kabouterraad is compleet. Ze stemmen unaniem voor een langere pauze'
-          : `Gouden kabouter ${S.gold.length} van ${KP.length}: "${pick(['Eindelijk, mijn tuin is op', 'Zet me bij de barbecue', 'Niet aan mijn muts zitten', 'Ik was even weg'])}"`
+          ? tekst('kabouter.klaar')
+          : vulTekst(pick(tekst.lijst('kabouter.zegt')), { n: S.gold.length, tot: KP.length })
       );
       save();
       if (S.gold.length >= KP.length) egg('kabouter');
@@ -1120,7 +1067,7 @@ export function updateFun(dt) {
           $('flash').style.opacity = 1;
           setTimeout(() => ($('flash').style.opacity = 0), 300);
           place(p[2], p[3]);
-          ui.toast(`Je bent teruggezet bij ${p[1]}. In je zak zit een parkeerkaart voor Andromeda`);
+          ui.toast(tekst('ufo', { plek: p[1] }));
           egg('ufo');
         }
       } else ufo.lift = 0;
@@ -1142,16 +1089,7 @@ export function updateFun(dt) {
       rid.material.opacity = 0.32 + 0.14 * Math.sin(G.time * 3);
       if (Math.hypot(pl.x - rid.position.x, pl.z - rid.position.z) < 7 && G.time - (rid.t || -99) > 9) {
         rid.t = G.time;
-        say(
-          { x: rid.position.x, y: rid.position.y, z: rid.position.z, s: 1.1 },
-          pick([
-            'WIE WEKT RIDDER VAN GEYN?',
-            'Sinds 1333 zoek ik mijn kasteel. En nu staat er een parkeerplaats',
-            'Heeft gij wellicht een oplader?',
-            'Mijn paard is door de APK gezakt',
-          ]),
-          5
-        );
+        say({ x: rid.position.x, y: rid.position.y, z: rid.position.z, s: 1.1 }, pick(tekst.lijst('ridder')), 5);
         egg('ridder');
       }
     }
@@ -1179,10 +1117,10 @@ export function updateFun(dt) {
           },
           s: 1,
         },
-        'MIJN PATAT!',
+        tekst('meeuw.zegt'),
         2.4
       );
-      ui.toast('Een meeuw heeft je patat gestolen. Je boost is er vandoor');
+      ui.toast(tekst('meeuw.weg'));
       pl.boost = 0;
       egg('meeuw');
     }
@@ -1192,10 +1130,10 @@ export function updateFun(dt) {
   const m = (G.hour * 60) | 0;
   if (m !== clock && strafbaar()) {
     if (m === 817) {
-      ui.toast('13:37. De stad draait nu op l33t. 733n!');
+      ui.toast(tekst('klok.leet'));
       egg('1337');
-    } else if (m === 720) ui.toast('Twaalf uur. Tijd voor een boterham met uitzicht op een rotonde');
-    else if (m === 0) ui.toast('Middernacht. De verkeerslichten knipperen nu voor niemand');
+    } else if (m === 720) ui.toast(tekst('klok.twaalf'));
+    else if (m === 0) ui.toast(tekst('klok.nacht'));
     clock = m;
   }
   if (pl.mode === 'walk' && Math.abs(pl.v) < 0.1 && !inside.on && (G.gameMode || 'vrij') === 'vrij') {
@@ -1203,7 +1141,7 @@ export function updateFun(dt) {
     const n = Math.floor(idle / 20);
     if (n > li) {
       li = n;
-      if (n <= 2) ui.toast(IDLE[n - 1]);
+      if (n <= 2) ui.toast(IDLE()[n - 1]);
       if (n === 3) egg('stil');
     }
   } else {
@@ -1257,25 +1195,43 @@ const inStraat = (...n) => n.indexOf(streetAt(pl.x, pl.z)),
 EIGEN_GEHEIM.push(
   {
     id: 'ng-kwartet',
-    naam: 'Kwartet',
-    tip: 'Loop of rijd binnen vijf minuten door de Fagotlaan, de Tubalaan, de Paukenlaan en Triangel',
-    zin: 'Vier instrumenten en niemand die speelde. Toch mooi.',
+    get naam() {
+      return tekst('geheim.ng-kwartet.naam');
+    },
+    get tip() {
+      return tekst('geheim.ng-kwartet.tip');
+    },
+    get zin() {
+      return tekst('geheim.ng-kwartet.zin');
+    },
     euro: 12,
     toets: rondje(['Fagotlaan', 'Tubalaan', 'Paukenlaan', 'Triangel'], 300),
   },
   {
     id: 'ng-munt',
-    naam: 'Klinkende straten',
-    tip: 'In Batau-Noord klinken drie straten naar geld: Dukatenburg, Souvereinburg en Penningburg',
-    zin: 'Er lag op straat ook echt iets. Een dukaat was het niet.',
+    get naam() {
+      return tekst('geheim.ng-munt.naam');
+    },
+    get tip() {
+      return tekst('geheim.ng-munt.tip');
+    },
+    get zin() {
+      return tekst('geheim.ng-munt.zin');
+    },
     euro: 3,
     toets: rondje(['Dukatenburg', 'Souvereinburg', 'Penningburg'], 300),
   },
   {
     id: 'ng-hoogzand',
-    naam: 'Toch even gekeken',
-    tip: 'Hoogzandveld is niet hoog en er ligt geen zand. Spring er vijf keer om het zeker te weten',
-    zin: 'Nog steeds niet hoog. Je hebt het nu zelf gemeten.',
+    get naam() {
+      return tekst('geheim.ng-hoogzand.naam');
+    },
+    get tip() {
+      return tekst('geheim.ng-hoogzand.tip');
+    },
+    get zin() {
+      return tekst('geheim.ng-hoogzand.zin');
+    },
     euro: 5,
     toets(c, m) {
       if (!dichtBij('hoogzandveld', 130)) return false;
@@ -1285,20 +1241,26 @@ EIGEN_GEHEIM.push(
   },
   {
     id: 'ng-overkant',
-    naam: 'Zwaaien naar Vianen',
-    tip: 'Aan de Lekboulevard kijk je zo naar de overkant. Neem er een halve minuut voor',
-    zin: 'Er zwaaide iemand terug. Of er hing een was.',
+    get naam() {
+      return tekst('geheim.ng-overkant.naam');
+    },
+    get tip() {
+      return tekst('geheim.ng-overkant.tip');
+    },
+    get zin() {
+      return tekst('geheim.ng-overkant.zin');
+    },
     euro: 6,
     toets: c => pl.mode === 'walk' && dichtBij('lek', 140) && c.stil > 25,
   }
 );
 EIGEN_TEKST.push(
-  ['park', 'verboden', ['Let op, ganzen', 'De ganzen zijn van het park. Het park is van de ganzen.']],
-  ['molen', 'plaquette', 'De molen draait met zijn staart naar de wind. Doe dat zelf ook eens. Rustig.'],
-  ['tramcentrum', 'briefje', 'Lijn 20 of 21? Kies de mooiste. Ze vertrekken allebei zonder u.'],
-  ['fort', 'plaquette', 'De vijand kwam nooit. Hij schijnt nog wel te hebben gebeld.'],
-  ['plofsluis', 'verboden', ['Niet op drukken', 'Er is geen knop. Wij zeggen het voor de zekerheid.']],
-  ['zuid', 'briefje', 'Eindpunt. Verder dan dit is lopen, en dan is het al snel de Lek.'],
-  ['oudesluis', 'plaquette', 'Hier wachtten schippers op hun beurt. Eentje had het naar zijn zin en deed alsof.'],
-  ['hoogzandveld', 'verboden', ['Bergschoenen', 'zijn in Hoogzandveld niet verplicht.']]
+  ['park', 'verboden', () => tekst.lijst('lees.park')],
+  ['molen', 'plaquette', () => tekst('lees.molen')],
+  ['tramcentrum', 'briefje', () => tekst('lees.tramcentrum')],
+  ['fort', 'plaquette', () => tekst('lees.fort')],
+  ['plofsluis', 'verboden', () => tekst.lijst('lees.plofsluis')],
+  ['zuid', 'briefje', () => tekst('lees.zuid')],
+  ['oudesluis', 'plaquette', () => tekst('lees.oudesluis')],
+  ['hoogzandveld', 'verboden', () => tekst.lijst('lees.hoogzandveld')]
 );

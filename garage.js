@@ -15,6 +15,7 @@ import { inSpiegel } from '../../engine/beeld/spiegel.js';
 import { signMesh, bordTex } from '../../engine/bouw/bordtekst.js';
 import { Glaslift, beeldGlasliften } from '../../engine/wereld/glaslift.js';
 import { bouwLantaarnstede } from './lantaarnstede.js';
+import { t as tekst } from './taal/index.js';
 
 const Y_GAR = -1.55,
   Y_CEIL = 2.25,
@@ -98,10 +99,10 @@ export function bouwBetaalautomaat(sc, x, y, z, rotY, naam) {
     z: z + Math.cos(rotY) * 0.9,
     y,
     r: 2.0,
-    txt: () => `Parkeerticket betalen (${naam})`,
+    txt: () => tekst('garage.betaal', { naam: typeof naam === 'function' ? naam() : naam }),
     go() {
       sfx.ok?.();
-      ui.toast('Kenteken herkend! Eerste 2 uur gratis parkeren bij Cityplaza.', 'park');
+      ui.toast(tekst('garage.herkend'), 'park');
     },
   });
 }
@@ -464,8 +465,8 @@ function bouwParkeergarage(sc) {
   bouwKiosk(sc, -261.5, -1.05, -13.3, 0);
 
   // 2 interactieve betaalautomaten nabij de liften
-  bouwBetaalautomaat(sc, -181.2, Y_GAR, -109.6, 0, 'Koepelhal-lift');
-  bouwBetaalautomaat(sc, -178.1, Y_GAR, -72.0, PI / 2, 'Lift Markt');
+  bouwBetaalautomaat(sc, -181.2, Y_GAR, -109.6, 0, () => tekst('garage.koepel'));
+  bouwBetaalautomaat(sc, -178.1, Y_GAR, -72.0, PI / 2, () => tekst('garage.liftMarkt'));
 
   // Rij- en loopvlakken in G.plats (let op: `cl` i.p.v. `c` zodat cosinus c=0 behouden blijft!)
   G.plats.push(
@@ -647,11 +648,11 @@ export function bouwFietsenstalling(sc, cfg) {
     z: pz,
     y,
     r: 2.0,
-    txt: () => 'Banden oppompen (Fietspomp)',
+    txt: () => tekst('garage.pomp'),
     go() {
       sfx.spray?.();
       G.pl.boost = 90;
-      ui.toast('Banden op 4,5 bar! Je fietst en sprint nu extra licht.', 'pomp');
+      ui.toast(tekst('garage.gepompt'), 'pomp');
     },
   });
 }
@@ -726,8 +727,22 @@ export function buildGarage(sc) {
     titel: 'LIFT  P1 GARAGE',
     sub: 'CITYPLAZA  MARKT',
     lagen: [
-      { y: Y_GAR, naam: 'Parkeergarage P1', kort: '-1', kanten: [1] },
-      { y: Y_MARKT, naam: 'Cityplaza en de Markt', kort: '0', kanten: [1] },
+      {
+        y: Y_GAR,
+        get naam() {
+          return tekst('garage.p1');
+        },
+        kort: '-1',
+        kanten: [1],
+      },
+      {
+        y: Y_MARKT,
+        get naam() {
+          return tekst('garage.markt');
+        },
+        kort: '0',
+        kanten: [1],
+      },
     ],
   });
 

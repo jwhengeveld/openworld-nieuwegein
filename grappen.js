@@ -36,6 +36,8 @@ import { season, setWeather, W } from '../../engine/beeld/sky.js';
 import { BOT, botM, palm, gebaar } from '../../engine/leven/mensen.js';
 import { puff, splash } from '../../engine/effect/fx.js';
 import { egg, big } from './fun.js';
+import { geld, vulTekst } from '../../engine/kern/taal/taal.js';
+import { t as tekst } from './taal/index.js';
 // ================= boetseren
 const { PI, cos, sin, hypot, abs, min, max, sign, sqrt, floor } = Math,
   pick = a => a[(Math.random() * a.length) | 0],
@@ -2581,11 +2583,22 @@ const vorm = (b, mat) => {
   },
   groep = (o, x, y, z, h = 0) => op(o, new T.Group(), x, y, z, h);
 const mens = o => {
-  const p = { ...outfit(), ph: Math.random() * 6, pose: 2, act: 'praat', st: 1, L: ['Dag'], ...o };
+  const p = {
+    ...outfit(),
+    ph: Math.random() * 6,
+    pose: 2,
+    act: 'praat',
+    st: 1,
+    zegt: 'mens',
+    ...o,
+    get L() {
+      return tekst.lijst('zeg.' + this.zegt);
+    },
+  };
   seated.push(p);
   return p;
 };
-/** gesprek in stappen: [tekst op de knop, wat jij zegt, antwoord, wat er dan gebeurt]; de laatste stap blijft herhalen als `na` een functie is */
+/** gesprek in stappen: [sleutel onder 'gesprek', wat er dan gebeurt]; de tekst is [op de knop, wat jij zegt, antwoord]. De laatste stap blijft herhalen als `na` een functie is */
 const gesprek = (w, R, { r = 2.6, on = () => true, na = null, duur = 1.3 } = {}) => {
   const t = {
     i: 0,
@@ -2598,15 +2611,16 @@ const gesprek = (w, R, { r = 2.6, on = () => true, na = null, duur = 1.3 } = {})
       return w.z;
     },
     on: () => G.time > t.vrij && !inside.on && abs((w.y ?? pl.y) - pl.y) < 3 && (t.i < R.length || !!na) && on(),
-    txt: () => (t.i < R.length ? R[t.i][0] : (t.nu ||= na())[0]),
+    txt: () => tekst.lijst('gesprek.' + (t.i < R.length ? R[t.i] : (t.nu ||= na()))[0])[0],
     go() {
-      const s = t.i < R.length ? R[t.i++] : t.nu || na();
+      const [k, dan] = t.i < R.length ? R[t.i++] : t.nu || na(),
+        s = tekst.lijst('gesprek.' + k);
       t.nu = null;
       t.vrij = G.time + (s[1] ? duur + 1.3 : 1.2);
       if (s[1]) say(pl, s[1], 2.6);
       straks(s[1] ? duur : 0.15, () => {
         if (s[2]) say(w, s[2], 2.4 + s[2].length * 0.055);
-        s[3]?.();
+        dan?.();
       });
     },
   };
@@ -2810,68 +2824,38 @@ export function bouwGrappen(scene) {
     };
     const p = { x: q.x, y: y + 0.02, z: q.z },
       los_ = [
+        ['fietser.lang'],
         [
-          'Vragen hoe lang hij al wacht',
-          'Sta je hier al lang?',
-          'Nee hoor. Hij springt zo op groen. Dat zei ik in 2009 ook al',
-        ],
-        [
-          'Op het knopje drukken',
-          '',
-          '',
+          'fietser.knop',
           () => {
             sfx.tick();
-            ui.toast('Klik. Er gebeurt niets. Er gebeurt al jaren niets');
+            ui.toast(tekst('fietser.klik'));
           },
         ],
-        [
-          'In de bezorgtas kijken',
-          'Mag ik even in je tas kijken?',
-          'Afblijven! Dat is een warme maaltijd. Geweest',
-          () => egg('geraamte'),
-        ],
+        ['fietser.tas', () => egg('geraamte')],
       ],
       praat = R =>
-        R.map(s => [
-          s[0],
-          s[1],
-          s[2],
+        R.map(([k, dan]) => [
+          k,
           () => {
-            klap = s[2] ? 2.4 : 0;
-            if (s[2]) sfx.botten?.();
-            s[3]?.();
+            const zegt = !!tekst.lijst('gesprek.' + k)[2];
+            klap = zegt ? 2.4 : 0;
+            if (zegt) sfx.botten?.();
+            dan?.();
           },
         ]);
     gesprek(p, praat(los_), {
       r: 2.9,
-      na: () =>
-        praat([
-          pick([
-            [
-              'Zeggen dat hij gewoon door kan rijden',
-              'Er komt niks aan. Rij door!',
-              'Door rood? Weet je wel wat dat kost?',
-            ],
-            ['Vragen of hij honger heeft', 'Heb je geen trek?', 'Ik heb geen maag. Dat scheelt een hoop tijd'],
-            ['Vragen naar zijn klant', 'Wacht er niet iemand op zijn eten?', 'Hij belt niet meer. Al een tijdje niet'],
-            ['Een lift aanbieden', 'Zal ik je duwen?', 'Voorzichtig. Er zit niets meer omheen'],
-          ]),
-        ])[0],
+      na: () => praat([pick([['fietser.door'], ['fietser.honger'], ['fietser.klant'], ['fietser.lift']])])[0],
     });
     things.unshift({
       x: zx,
       z: zz,
       r: 1.1,
-      txt: () => 'Op het knopje drukken',
+      txt: () => tekst('fietser.druk'),
       go() {
         sfx.tick();
-        ui.toast(
-          pick([
-            'WACHT, zegt het kastje. Dat zegt het tegen iedereen',
-            'Klik. Het licht denkt er nog even over na',
-            'Het knopje is niet aangesloten. Het is er voor de gezelligheid',
-          ])
-        );
+        ui.toast(pick(tekst.lijst('zeg.fietser.kastje')));
       },
     });
   });
@@ -2890,11 +2874,7 @@ export function bouwGrappen(scene) {
         h,
         fig: 'mb06',
         act: 'foto',
-        L: [
-          'Dat was geen valse noot. Dat was jazz',
-          'Ik oefen voor het straatfeest. Van volgend jaar',
-          'Hier woonde vroeger een fluitist. Hij is verhuisd. Heel stil',
-        ],
+        zegt: 'bazuin.zegt',
       }),
       b = mens({
         x: bx,
@@ -2903,12 +2883,7 @@ export function bouwGrappen(scene) {
         h: Math.atan2(-(z - bz), x - bx),
         fig: 'ma12',
         act: 'boos',
-        L: [
-          'Het is hier de Bazuinlaan, niet de Bazuinlawaai!',
-          'Kan dat niet op de Fagotlaan?',
-          'Ik heb hier gekocht voor de rust. De makelaar had oordopjes in',
-          'Dit is geen muziek, dit is een verbouwing met toeters',
-        ],
+        zegt: 'buurman.zegt',
       });
     Object.assign(MUZ, { x, y, z, p: m });
     const bz_ = op(q.g, vorm(MODEL.bazuin()));
@@ -2976,51 +2951,25 @@ export function bouwGrappen(scene) {
       if (v > 0.01) sfx.bazuin?.(174.6 * 2 ** ((n + (fout ? pick([1, -1, 6]) : 0)) / 12), l * 0.33, v);
       if (fout && d < 26 && G.time > mis) {
         mis = G.time + 9;
-        straks(0.5, () =>
-          say(
-            b,
-            pick(['DAT WAS EEN BES!', 'Au. Mijn trommelvlies', 'Die noot woont hier niet!', 'Ik bel de Tubalaan!']),
-            2.6
-          )
-        );
+        straks(0.5, () => say(b, pick(tekst.lijst('zeg.buurman.vals')), 2.6));
       }
     };
-    gesprek(
-      m,
-      [['Een verzoekje doen', 'Kent u ook iets zachts?', 'Zacht? Dat staat niet in de handleiding', () => eis(1)]],
-      {
-        on: () => dicht(m.x, m.z) < dicht(b.x, b.z),
-        na: () =>
-          pick([
-            ['Applaudisseren', 'Bravo! Is het al afgelopen?', 'Afgelopen? Dit was het stemmen', () => eis(1)],
-            [
-              'Vragen wat het is',
-              'Is dat een trompet?',
-              'Een bazuin. Een trompet die zijn best heeft gedaan',
-              () => eis(1),
-            ],
-          ]),
-      }
-    );
-    gesprek(
-      b,
-      [
-        [
-          'Vragen of het gaat',
-          'Gaat het een beetje?',
-          'Al drie jaar tetter-de-tet. Mijn planten groeien van hem af',
-          () => eis(2),
-        ],
-      ],
-      {
-        on: () => dicht(b.x, b.z) <= dicht(m.x, m.z),
-        na: () =>
-          pick([
-            ['De buurman troosten', 'Misschien verhuist hij?', 'Naar de Stiltelaan zeker', () => eis(2)],
-            ['Een tip geven', 'Zelf ook een instrument?', 'Ik heb me opgegeven voor pauken. Wacht maar', () => eis(2)],
-          ]),
-      }
-    );
+    gesprek(m, [['bazuin.verzoek', () => eis(1)]], {
+      on: () => dicht(m.x, m.z) < dicht(b.x, b.z),
+      na: () =>
+        pick([
+          ['bazuin.klap', () => eis(1)],
+          ['bazuin.wat', () => eis(1)],
+        ]),
+    });
+    gesprek(b, [['buurman.gaat', () => eis(2)]], {
+      on: () => dicht(b.x, b.z) <= dicht(m.x, m.z),
+      na: () =>
+        pick([
+          ['buurman.troost', () => eis(2)],
+          ['buurman.tip', () => eis(2)],
+        ]),
+    });
   });
   // --- het monster van de Geinplas
   zee = grap(
@@ -3098,15 +3047,10 @@ export function bouwGrappen(scene) {
           x: bx,
           z: bz,
           r: 2.2,
-          txt: () => 'Bord lezen',
+          txt: () => tekst('bordLezen'),
           go() {
             sfx.tick();
-            ui.toast(
-              pick([
-                'Verboden het monster te voeren. Het bestaat niet',
-                'Het monster komt alleen boven in de schemering of in de mist. Het bestaat verder niet',
-              ])
-            );
+            ui.toast(pick(tekst.lijst('zeg.monster.bord')));
           },
         });
       });
@@ -3140,13 +3084,7 @@ export function bouwGrappen(scene) {
           if (dp < 25) {
             splash(q.mx, y, q.mz, 50);
             sfx.splash();
-            if (q.gezien > 0.3)
-              ui.toast(
-                pick([
-                  'Blub. Weg. Je kwam te dichtbij, het monster is verlegen',
-                  'Alleen nog bubbels. En één gele zwemband',
-                ])
-              );
+            if (q.gezien > 0.3) ui.toast(pick(tekst.lijst('zeg.monster.weg')));
           }
         }
         q.op = clamp(q.op + (q.wil ? dt * 0.42 : -dt * (dp < 25 ? 1.1 : 0.5)), 0, 1);
@@ -3244,11 +3182,7 @@ export function bouwGrappen(scene) {
         h: 2.5,
         fig: 'ma06',
         act: 'app',
-        L: [
-          'Pardon! De Domtoren?',
-          'Ik loop al een uur rond deze gracht. Hij is wel erg recht',
-          'Volgens de kaart sta ik nu ín de Dom',
-        ],
+        zegt: 'dom.zegt',
       });
     q.x = x;
     q.z = z;
@@ -3272,14 +3206,12 @@ export function bouwGrappen(scene) {
     gesprek(
       m,
       [
-        ['De weg wijzen', 'De Domtoren? Die staat in Utrecht', 'Ja. Hier toch? Ik ben in Utrecht'],
-        ['Het uitleggen', 'Dit is Nieuwegein', 'Haha! Nee joh. Nieuwegein is een tramhalte'],
-        ['Naar de tram wijzen', 'Neem lijn 20, dan ziet u hem vanzelf', 'Met de tram? Naar waar ik al ben?'],
-        ['Volhouden', 'Het is echt nog tien kilometer', 'Dat zei die Domkapelaan van het stadhuis ook al'],
+        ['dom.weg'],
+        ['dom.uitleg'],
+        ['dom.tram'],
+        ['dom.vol'],
         [
-          'Opgeven',
-          'Goed dan. Daar achter staat hij',
-          'Zie je wel! Wat is hij mooi vierkant geworden',
+          'dom.op',
           () => {
             egg('domtoren');
             m.act = 'foto';
@@ -3288,11 +3220,7 @@ export function bouwGrappen(scene) {
         ],
       ],
       {
-        na: () =>
-          pick([
-            ['Nog eens proberen', 'U bent echt in Nieuwegein', 'Jij wilt mij gewoon niet vertellen waar hij staat'],
-            ['Vragen hoe het gaat', 'En, gevonden?', 'Bijna. Ik voel het. Het ruikt hier naar toren'],
-          ]),
+        na: () => pick([['dom.weer'], ['dom.gaat']]),
       }
     );
   });
@@ -3378,7 +3306,7 @@ export function bouwGrappen(scene) {
             tr = T_;
             st = 1;
             t = 0;
-            if (d < 80) say(w, pick(['Klaar… af!', 'Uit de weg, traagkruiper!', 'Eet mijn slijm!']), 1.8);
+            if (d < 80) say(w, pick(tekst.lijst('zeg.slak.start')), 1.8);
             break;
           }
         }
@@ -3392,7 +3320,7 @@ export function bouwGrappen(scene) {
           herdruk('stand');
           if (d < 95) {
             sfx.win();
-            say(w, pick(['GEWONNEN!', 'En hij had voorrang!', 'Zeven rondjes te gaan!']), 2.6);
+            say(w, pick(tekst.lijst('zeg.slak.win')), 2.6);
             if (pl.mode !== 'tram' || dicht(bx, bz) < 95) egg('slak');
             for (let i = 0; i < 26; i++)
               puff(
@@ -3452,22 +3380,11 @@ export function bouwGrappen(scene) {
       if (sn > 0.2 && Math.random() < dt * 40)
         puff(1, x - ux * 0.3, w.y + 1.0, z - uz * 0.3, -ux * 2, 0.5, -uz * 2, 0.22, 0.7, [0.55, 0.5, 0.42], 0.5);
     };
-    gesprek(
-      w,
-      [
-        ['De slak aanmoedigen', 'Hup slak!', 'Rustig. Haast is voor trams'],
-        ['Vragen hoe hij dat doet', 'Hoe win je van een sneltram?', 'Ik stop niet bij elke halte'],
-      ],
-      {
-        r: 2.4,
-        on: () => st === 0 || st === 3,
-        na: () =>
-          pick([
-            ['Handtekening vragen', 'Mag ik een handtekening?', 'Kom morgen terug. Dan staat de S er'],
-            ['Trainingstip vragen', 'Traint u veel?', 'Elke dag. Op sla'],
-          ]),
-      }
-    );
+    gesprek(w, [['slak.hup'], ['slak.hoe']], {
+      r: 2.4,
+      on: () => st === 0 || st === 3,
+      na: () => pick([['slak.hand'], ['slak.tip']]),
+    });
   });
   bouwRest();
   taak(bouwKlus());
@@ -3527,12 +3444,12 @@ function bouwRest() {
       z: z - sin(h) * 0.5,
       r: 1.9,
       on: () => !terug && !inside.on,
-      txt: () => 'De telefoon opnemen',
+      txt: () => tekst('cel.neem'),
       go() {
         sfx.hoorn?.();
-        say(pl, 'Hallo?', 1.4);
+        say(pl, tekst('cel.hallo'), 1.4);
         straks(1.3, () => {
-          say(w, 'Met 1971. Momentje, ik verbind u door', 2.4);
+          say(w, tekst('cel.met'), 2.4);
           straks(2.3, heen);
         });
         terug = { wacht: 1 };
@@ -3601,7 +3518,7 @@ function bouwRest() {
       oud(true);
       tijd71 = 95;
       sfx.koe?.(0.5);
-      big('1971', 'Nieuwegein, vlak voor Nieuwegein');
+      big('1971', tekst('cel.plek'));
     });
   }
   function weg(k, blijf) {
@@ -3618,7 +3535,7 @@ function bouwRest() {
       if (!blijf) place(t.x, t.z, t.h);
       wei.g.visible = false;
       if (praatB) praatB.i = 0;
-      ui.toast(k || 'Terug in het nu. Je beltegoed is op en je schoenen ruiken naar koe');
+      ui.toast(k || tekst('cel.terug'));
       egg('cel');
     });
   }
@@ -3683,32 +3600,10 @@ function bouwRest() {
     };
     praatB = gesprek(
       boer,
-      [
-        [
-          'De boer iets vertellen',
-          'Hier komt een stad. Met zestigduizend mensen!',
-          'Zestigduizend? En waar laten die hun koeien?',
-        ],
-        [
-          'Over de tram vertellen',
-          'Er komt ook een sneltram',
-          'Een trein die op straat moet wachten? Wie verzint zoiets',
-        ],
-        [
-          'Over Cityplaza vertellen',
-          'Straks koop je hier op zondag sokken',
-          'Op zondag? Jongen, ga even in de schaduw liggen',
-        ],
-        [
-          'Afscheid nemen',
-          'Ik moet terug. Mijn tijd is bijna op',
-          'Neem een paraplu mee. En zeg tegen die lui: doe maar één rotonde',
-          () => straks(3.6, () => weg()),
-        ],
-      ],
+      [['boer.stad'], ['boer.tram'], ['boer.plaza'], ['boer.dag', () => straks(3.6, () => weg())]],
       {
         on: () => cel71.daar,
-        na: () => ['Afscheid nemen', 'Dag!', 'Dag, meneer de toekomst', () => straks(2, () => weg())],
+        na: () => ['boer.dag2', () => straks(2, () => weg())],
       }
     );
     for (const k of koeien)
@@ -3721,10 +3616,10 @@ function bouwRest() {
         },
         r: 2.1,
         on: () => cel71.daar,
-        txt: () => 'Koe aaien',
+        txt: () => tekst('koe.aai'),
         go() {
           sfx.koe?.(1);
-          say({ x: k.x, y: k.y + 0.35, z: k.z }, pick(['Boe', 'Boe? Boe', 'Boe (bezwaarschrift ingediend)']), 2.4);
+          say({ x: k.x, y: k.y + 0.35, z: k.z }, pick(tekst.lijst('zeg.koe.boe')), 2.4);
         },
       });
     const [cx, cz] = naar({ x, z, h: WH }, 0.5, 0);
@@ -3733,8 +3628,8 @@ function bouwRest() {
       z: cz,
       r: 1.3,
       on: () => cel71.daar,
-      txt: () => 'Ophangen (terug naar nu)',
-      go: () => weg('Je hangt op. 1971 blijft in gesprek'),
+      txt: () => tekst('cel.op'),
+      go: () => weg(tekst('cel.opgehangen')),
     });
   }
   los.push({
@@ -3758,7 +3653,7 @@ function bouwRest() {
       }
       if (tijd71 <= 0 || dicht(WEI[0], WEI[1]) > 75) {
         tijd71 = 0.01;
-        weg('De lijn wordt verbroken. Het was ook interlokaal');
+        weg(tekst('cel.weg'));
       }
     },
     teken() {
@@ -3806,12 +3701,7 @@ function bouwRest() {
               race: 0,
               kast: 1,
               bc: [0.28, 0.03, 0.03],
-              L: [
-                'Rechts houden! Kast op wielen!',
-                'Hij paste niet in de lift. Wel op de fiets',
-                'Aan de kant, brede vriend!',
-                'Gratis af te halen, zeiden ze. Vijfhoog, zeiden ze niet',
-              ],
+              zegt: 'kast.zegt',
             });
             break;
           }
@@ -3851,21 +3741,12 @@ function bouwRest() {
     },
     r: 3.6,
     on: () => !!kf && pl.mode === 'walk' && G.time > (K.w || 0),
-    txt: () => 'Vragen of dat wel past',
+    txt: () => tekst('kast.vraag'),
     go() {
       K.w = G.time + 4;
-      say(pl, 'Past dat wel, zo op de fiets?', 2.2);
+      say(pl, tekst('kast.jij'), 2.2);
       straks(1.5, () => {
-        if (kf)
-          say(
-            kf,
-            pick([
-              'Tuurlijk. Alleen de bochten nog niet',
-              'De kast wel. Ik ben er half af gevallen',
-              'Vorige week had ik het bed. Dát was krap',
-            ]),
-            3.4
-          );
+        if (kf) say(kf, pick(tekst.lijst('zeg.kast.past')), 3.4);
         egg('kast');
       });
     },
@@ -3894,24 +3775,18 @@ function bouwRest() {
         d < 16 && t.i === 0 ? 0.025 * sin(G.time * 7) * max(0, sin(G.time * 0.9)) : lerp(g.rotation.z, 0, 0.1);
       if ((psst -= dt) < 0 && d < 17 && t.i === 0) {
         psst = 7;
-        say(w, pick(['Psst! Heb je pech?', 'Hallo? Is daar iemand?', 'Ik doe het nog hoor!']), 2.6);
+        say(w, pick(tekst.lijst('zeg.paal.psst')), 2.6);
       }
     };
     const t = gesprek(
       w,
       [
-        ['Praten met de praatpaal', 'Hallo?', 'EINDELIJK! Pech? Lekke band? Zeg dat je een lekke band hebt!'],
+        ['paal.praat'],
+        ['paal.geen'],
+        ['paal.op'],
+        ['paal.echt'],
         [
-          'Zeggen dat je geen pech hebt',
-          'Nee, ik loop hier gewoon',
-          'Ook goed! De laatste die belde was in 2017. Verkeerd verbonden',
-        ],
-        ['Ophangen', 'Nou, ik ga weer eens', 'Wacht! Ik weet een mop. Staat een auto op de vluchtstrook…'],
-        ['Echt ophangen', 'Ik moet echt gaan', '…zegt de praatpaal: vertel. Hij is leuker als je pech hebt'],
-        [
-          'Heel echt ophangen',
-          'Dag, praatpaal',
-          'Bel je nog eens? Je hoeft niet te bellen. Je kunt ook gewoon komen',
+          'paal.heel',
           () => {
             blij = 1;
             egg('praatpaal');
@@ -3920,16 +3795,7 @@ function bouwRest() {
       ],
       {
         r: 2.3,
-        na: () =>
-          pick([
-            ['Even kletsen', 'Hoe gaat het?', 'Er reed net een auto langs. Topdag'],
-            ['De mop horen', 'Hoe liep die mop nou af?', 'Hij staat er nog steeds'],
-            [
-              'Raad vragen',
-              'Mijn telefoon is leeg',
-              'Mijn hart maakt een sprongetje. Ik heb een hart, het is een transistor',
-            ],
-          ]),
+        na: () => pick([['paal.klets'], ['paal.mop'], ['paal.raad']]),
       }
     );
   });
@@ -3986,7 +3852,7 @@ function bouwRest() {
       z,
       r: 2.2,
       on: () => t <= 0 && !vl.op,
-      txt: () => ['Toch even drukken', 'Nog een keer drukken', 'Heel hard drukken', 'Drukken'][min(n, 3)],
+      txt: () => tekst.lijst('plof.knop')[min(n, 3)],
       go() {
         t = 1.1;
         n++;
@@ -3994,11 +3860,7 @@ function bouwRest() {
         if (n % 3) {
           straks(0.5, () => {
             sfx.bad();
-            ui.toast(
-              n % 3 === 1
-                ? 'Klik. Niets. Er stond ook duidelijk: niet drukken'
-                : 'Klik. In de verte zucht een ingenieur'
-            );
+            ui.toast(n % 3 === 1 ? tekst('plof.niets') : tekst('plof.zucht'));
           });
           return;
         }
@@ -4021,7 +3883,7 @@ function bouwRest() {
               [0.5, 0.5, 0.5],
               0.42
             );
-          big('plof', 'Tachtig jaar op gewacht. De sluis staat er nog');
+          big(tekst('plof.plof'), tekst('plof.klaar'));
           straks(1.6, () => egg('plof'));
         });
       },
@@ -4113,7 +3975,7 @@ function bouwRest() {
       });
       if (ziet && dp < 7 && af > 12 && G.time > zeg) {
         zeg = G.time + 14;
-        say(w, pick(['…', 'Ik stond hier al', 'Niks. Hoezo?', 'Paaltjes lopen niet. Weet iedereen']), 2.4);
+        say(w, pick(tekst.lijst('zeg.paaltje.zeg')), 2.4);
         straks(1.2, () => egg('paaltje'));
       }
     };
@@ -4125,16 +3987,10 @@ function bouwRest() {
         return o.z;
       },
       r: 1.5,
-      txt: () => 'Paaltje bekijken',
+      txt: () => tekst('paaltje.bekijk'),
       go() {
         sfx.tick();
-        ui.toast(
-          pick([
-            'Nummer 8075. Nieuwegein heeft er 8074',
-            'Dit paaltje draagt laarzen. Je besluit er niets van te zeggen',
-            'Stond dat paaltje daar net ook al?',
-          ])
-        );
+        ui.toast(pick(tekst.lijst('zeg.paaltje.kijk')));
       },
     });
   });
@@ -4197,36 +4053,20 @@ function bouwRest() {
           0.7
         );
     };
-    gesprek(
-      { x, y: y + 0.1, z },
-      [
-        [
-          'Vragen of het niet te warm is',
-          'Is het niet een beetje warm voor jou?',
-          'Welnee. Ik ben gewoon wat vlotter geworden',
-        ],
-        ['Vragen waarom hier', 'Waarom Nieuwegein?', 'De Noordpool zat vol. En hier heb je gratis parkeren'],
-        ['Een ijsje aanbieden', 'Wil je een ijsje?', 'Dat is wel mijn neef, maar vooruit', () => egg('sneeuwpop')],
-      ],
-      {
-        r: 2.8,
-        on: () => P.visible,
-        na: () =>
-          pick([
-            ['Vragen hoe laat het is', 'Hoe laat is het?', 'Half gesmolten'],
-            ['Een fijne vakantie wensen', 'Fijne vakantie nog!', 'Dank je. Ik blijf tot ik op ben'],
-          ]),
-      }
-    );
+    gesprek({ x, y: y + 0.1, z }, [['pop.warm'], ['pop.waarom'], ['pop.ijs', () => egg('sneeuwpop')]], {
+      r: 2.8,
+      on: () => P.visible,
+      na: () => pick([['pop.laat'], ['pop.fijn']]),
+    });
     things.unshift({
       x,
       z,
       r: 2.4,
       on: () => !P.visible,
-      txt: () => 'Bordje lezen',
+      txt: () => tekst('pop.bordje'),
       go() {
         sfx.tick();
-        ui.toast('Aan het werk, terug in maart. Ook sneeuwpoppen hebben een baan');
+        ui.toast(tekst('pop.werk'));
         egg('sneeuwpop');
       },
     });
@@ -4234,23 +4074,9 @@ function bouwRest() {
   // --- de graver van de Nieuwegeinse metro
   {
     const R = [
-        [
-          ['Vragen wat hij doet', 'Hallo? Wat doet u daar?', 'Metro graven. Is dit Houten?'],
-          ['Eerlijk zijn', 'Nee, dit is Nieuwegein', 'Alweer. Momentje, ik ga even keren'],
-        ],
-        [
-          ['Naar de graver roepen', 'Bent u er weer?', 'En dit? Dit is wél Houten, hè?'],
-          ['Eerlijk zijn', 'Nog steeds Nieuwegein', 'Ik graaf al drie jaar rechtdoor!'],
-        ],
-        [
-          ['Naar de graver roepen', 'Daar bent u weer!', 'Niet zeggen. Nieuwegein?'],
-          [
-            'Eerlijk zijn',
-            'U graaft rondjes',
-            'Rondjes? Dan is het een rotondemetro. Past hier prima',
-            () => egg('metro'),
-          ],
-        ],
+        [['graver.wat'], ['graver.eerlijk1']],
+        [['graver.roep1'], ['graver.eerlijk2']],
+        [['graver.roep2'], ['graver.eerlijk3', () => egg('metro')]],
       ],
       S = { nr: 0, spoor: 0, x: 0, z: 0 },
       H = [];
@@ -4305,12 +4131,10 @@ function bouwRest() {
               return z;
             },
           },
-          R[i].map((s, k) => [
-            s[0],
-            s[1],
-            s[2],
+          R[i].map(([stap, dan], k) => [
+            stap,
             () => {
-              s[3]?.();
+              dan?.();
               if (k === R[i].length - 1) straks(3.4, () => verder(i));
             },
           ]),
@@ -4324,8 +4148,8 @@ function bouwRest() {
       S.nr = (i + 1) % PUTTEN.length;
       if (i === PUTTEN.length - 1) {
         for (const t of T_) if (t) t.i = 0;
-        ui.toast('De graver duikt onder. Volgende halte: hier');
-      } else ui.toast('Hij duikt weer onder. Volg het opspattende zand');
+        ui.toast(tekst('graver.onder'));
+      } else ui.toast(tekst('graver.weer'));
       S.spoor = 0.01;
       const n = PUTTEN[S.nr];
       S.L = hypot(n[0] - S.van.x, n[1] - S.van.z);
@@ -4449,16 +4273,18 @@ const adres = (x, z, a, b, wel) => {
     const w = navigate(x, z, p.x, p.z, CARS);
     if (w && w.len < dicht(q.x, q.z, x, z) * 2.3 + 160) return { x: p.x, z: p.z, len: w.len, naam: `${q.s} ${q.n}` };
   }
-  return { x, z, len: 0, naam: 'hier om de hoek' };
+  return { x, z, len: 0, naam: tekst('taxi.hoek') };
 };
 
 // ----- Taxi Gein: drie klanten met een wens
 const WENS = {
   vis: {
-    n: 'Een mevrouw met een vissenkom',
+    get n() {
+      return tekst('taxi.vis.n');
+    },
     fig: 'fa09',
     act: 'drink',
-    hoi: a => `Naar ${a}. Bubbels mag op het dak, binnen wordt hij wagenziek. Rustig aan!`,
+    hoi: a => tekst('taxi.vis.hoi', { a }),
     start: k => {
       k.w = 100;
       k.zei = 0;
@@ -4474,31 +4300,24 @@ const WENS = {
       const n = k.w < 25 ? 3 : k.w < 50 ? 2 : k.w < 78 ? 1 : 0;
       if (n > k.zei) {
         k.zei = n;
-        say(
-          m.c,
-          ['', 'Dat was een golf! In een kom!', 'Dat was zijn zwembad!', 'Hij kijkt nu heel droog uit zijn ogen'][n],
-          3
-        );
+        say(m.c, tekst.lijst('taxi.vis.zegt')[n - 1], 3);
       }
     },
     bots(k, v) {
       k.w = max(0, k.w - v * 3.2);
       sfx.klots?.(1);
     },
-    hud: k => `Water in de kom: ${Math.round(k.w)}%`,
+    hud: k => tekst('taxi.vis.hud', { w: Math.round(k.w) }),
     fooi: k => clamp((k.w - 15) / 75, 0, 1),
-    uit: k =>
-      k.w > 82
-        ? 'Bubbels heeft niets gemerkt. Dat is bij Bubbels geen compliment'
-        : k.w > 35
-          ? 'Er zit nog een bodempje in. Net als bij mij op maandag'
-          : 'Bubbels is vanaf vandaag een landdier',
+    uit: k => (k.w > 82 ? tekst('taxi.vis.goed') : k.w > 35 ? tekst('taxi.vis.half') : tekst('taxi.vis.leeg')),
   },
   jarig: {
-    n: 'Een jarige met een ballon',
+    get n() {
+      return tekst('taxi.jarig.n');
+    },
     fig: 'ma02',
     act: 'zwaai',
-    hoi: a => `Naar ${a}! Maar ik ben jarig, dus eerst drie keer helemaal rond. Rotonde, parkeerplaats, mij best`,
+    hoi: a => tekst('taxi.jarig.hoi', { a }),
     start: k => {
       k.r = 0;
       k.som = 0;
@@ -4511,27 +4330,20 @@ const WENS = {
       if (n > k.zei) {
         k.zei = n;
         sfx.ok();
-        say(
-          m.c,
-          ['', 'WIEEE! Nog twee!', 'Ik zie drie wegen. Neem de middelste!', 'Hoera! Nu naar huis. Welk huis dan ook'][
-            n
-          ],
-          3
-        );
+        say(m.c, tekst.lijst('taxi.jarig.zegt')[n - 1], 3);
       }
     },
-    hud: k => `Rondjes: ${min(3, k.r).toFixed(1).replace('.', ',')} van 3`,
+    hud: k => tekst('taxi.jarig.hud', { r: min(3, k.r) }),
     fooi: k => clamp(k.r / 3, 0, 1),
-    uit: k =>
-      k.r >= 3
-        ? 'Beste verjaardag ooit! Waar is de stoep? Allebei?'
-        : 'Geen drie rondjes. Volgend jaar neem ik de draaimolen',
+    uit: k => (k.r >= 3 ? tekst('taxi.jarig.goed') : tekst('taxi.jarig.fout')),
   },
   groet: {
-    n: 'Een verlegen man',
+    get n() {
+      return tekst('taxi.groet.n');
+    },
     fig: 'ma08',
     act: 'app',
-    hoi: a => `Naar ${a}. Ik ken hier iedereen, maar ik ben verlegen. Wilt u voor mij toeteren? Vijf mensen is genoeg`,
+    hoi: a => tekst('taxi.groet.hoi', { a }),
     start: k => {
       k.r = 0;
       k.wie = new Set();
@@ -4541,58 +4353,46 @@ const WENS = {
         .filter(p => !k.wie.has(p) && dicht(p.x, p.z) < 24)
         .sort((a, b) => dicht(a.x, a.z) - dicht(b.x, b.z))[0];
       if (!h) {
-        say(c, 'Hier loopt niemand. Heerlijk eigenlijk', 2.4);
+        say(c, tekst('taxi.groet.niemand'), 2.4);
         return;
       }
       k.wie.add(h);
       k.r++;
       gebaar(h, 'zwaai');
-      say(h, pick(['Hé! Wie was dat?', 'Hallo taxi!', 'Ken ik u?', 'Dag buurman!', 'Rustig, ik loop al!']), 2.6);
-      if (k.r === 2) straks(1.4, () => say(c, 'Niet terugkijken! Hij kijkt!', 2.4));
+      say(h, pick(tekst.lijst('zeg.taxi.toeter')), 2.6);
+      if (k.r === 2) straks(1.4, () => say(c, tekst('taxi.groet.kijkt'), 2.4));
       if (k.r === 5)
         straks(1.2, () => {
           sfx.ok();
-          say(c, 'Vijf! Dat scheelt een heel jaar praten', 3);
+          say(c, tekst('taxi.groet.vijf'), 3);
         });
     },
-    hud: k => `Gegroet: ${min(5, k.r)} van 5 (toeter met H)`,
+    hud: k => tekst('taxi.groet.hud', { r: min(5, k.r) }),
     fooi: k => clamp(k.r / 5, 0, 1),
-    uit: k =>
-      k.r >= 5
-        ? 'Zo, het hele jaar weer bijgepraat. Dag! Niet zwaaien'
-        : 'Nu denken ze dat ik arrogant ben. Ook goed, dan groeten ze niet',
+    uit: k => (k.r >= 5 ? tekst('taxi.groet.goed') : tekst('taxi.groet.fout')),
   },
   haast: {
-    n: 'Een bruidegom met haast',
+    get n() {
+      return tekst('taxi.haast.n');
+    },
     fig: 'mb04',
     act: 'boos',
-    hoi: a => `RIJDEN! Naar ${a}! Ik trouw over een paar minuten!`,
+    hoi: a => tekst('taxi.haast.hoi', { a }),
     start: k => {
       k.T = k.tijd = 24 + k.len / 8.5;
     },
     rij(k, dt, m) {
       const o = k.tijd;
       k.tijd -= dt;
-      if (o > 0 && k.tijd <= 0) say(m.c, 'Nu staat ze er alleen voor! Letterlijk!', 3);
+      if (o > 0 && k.tijd <= 0) say(m.c, tekst('taxi.haast.alleen'), 3);
       else if ((k.pr = (k.pr ?? 7) - dt) < 0) {
         k.pr = 11;
-        say(
-          m.c,
-          pick([
-            'Harder! Ik heb al ja gezegd tegen de file!',
-            'Links! Rechts! Het is een huwelijk, geen begrafenis!',
-            'Heeft u een strikje? De mijne zit al vast aan de deur',
-          ]),
-          3
-        );
+        say(m.c, pick(tekst.lijst('zeg.taxi.haast')), 3);
       }
     },
-    hud: () => 'Nog even tot het ja-woord',
+    hud: () => tekst('taxi.haast.hud'),
     fooi: k => clamp(0.3 + (k.tijd / k.T) * 1.6, 0, 1),
-    uit: k =>
-      k.tijd > 0
-        ? 'Gehaald! Even de kaart pakken… o. Het is pas volgend jaar'
-        : 'Te laat! Wacht, op de kaart staat volgend jaar. Dan ben ik juist vroeg',
+    uit: k => (k.tijd > 0 ? tekst('taxi.haast.goed') : tekst('taxi.haast.fout')),
     einde() {
       sfx.klok?.(1);
     },
@@ -4610,9 +4410,13 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
     n: st,
     x: 33,
     z: 111,
-    knop: 'Taxi Gein: de dienst overnemen',
-    wat: 'Drie klanten, drie rare wensen. De fooi hangt af van hoe je rijdt. De taxi staat klaar op de weg achter Theater DE KOM.',
-    stand: () => (SK().taxi ? `Beste dienst: € ${SK().taxi}` : 'Nog niet gereden'),
+    get knop() {
+      return tekst('taxi.knop');
+    },
+    get wat() {
+      return tekst('taxi.wat');
+    },
+    stand: () => (SK().taxi ? tekst('taxi.beste', { e: SK().taxi }) : tekst('taxi.nog')),
     begin(j) {
       const p = nearest(33, 111, RIJ_, 50) || { x: 33, z: 111, h: 0 };
       if (j.q.auto) cars.del(j.q.auto);
@@ -4643,8 +4447,8 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
       j.m = { c, g: 0, dh: 0 };
       j.uit = [];
       this.klant(j);
-      big('Taxi Gein', 'Drie klanten. De klant is koning, jij bent de koets');
-      ui.toast('Rijd naar de klant en stop ernaast. Goed rijden is meer fooi');
+      big('Taxi Gein', tekst('taxi.begin'));
+      ui.toast(tekst('taxi.uitleg'));
     },
     klant(j) {
       const w = WENS[j.W[j.n]],
@@ -4668,7 +4472,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         w = k.q,
         ink = pl.mode === 'car' && pl.car === c;
       if (cls(c.x, c.z) === 17 && ground(c.x, c.z, c.y + 1).c === 17) {
-        stopJob('Een taxi is geen boot. De klant zwemt verder, de dienst is voorbij');
+        stopJob(tekst('taxi.boot'));
         return;
       }
       for (const u of j.uit) {
@@ -4718,7 +4522,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
           if (dp > 17) {
             k.f = 0;
             p.naar = k.s;
-            say(p, 'Hé! Mét mij erin, graag!', 2.6);
+            say(p, tekst('taxi.mij'), 2.6);
             return;
           }
           p.naar = deur(c, k.zij);
@@ -4729,9 +4533,9 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
             k.b = adres(c.x, c.z, 200, 520);
             if (j.W[j.n] === 'haast') {
               const K = [
-                  [-361, 122, 'de Emmaüskerk'],
-                  [604, -1118, 'de Dorpskerk van Jutphaas'],
-                  [747, -1321, 'de Nikolaaskerk'],
+                  [-361, 122, tekst('taxi.kerk.emmaus')],
+                  [604, -1118, tekst('taxi.kerk.dorp')],
+                  [747, -1321, tekst('taxi.kerk.nikolaas')],
                 ]
                   .map(q => [dicht(q[0], q[1], c.x, c.z), ...q])
                   .filter(q => q[0] > 260)
@@ -4769,44 +4573,36 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         sfx.door();
         w.einde?.();
         straks(0.7, () => say(u, w.uit(k), 5.5));
-        ui.toast(`Rit € ${rit}, fooi € ${tip}${tip > 6 ? '. Royaal!' : tip < 2 ? '. Dat was het wisselgeld' : ''}`);
+        ui.toast(tekst(tip > 6 ? 'taxi.rit.royaal' : tip < 2 ? 'taxi.rit.klein' : 'taxi.rit.gewoon', { rit, tip }));
         sfx.kassa?.(1);
         if (++j.n >= j.W.length) {
           j.score = j.eur;
           const e = j.eur,
             fo = j.fooi;
           this.na = j.uit;
-          klaar(j, e, 'Dienst klaar', `€ ${e} verdiend, waarvan € ${fo} fooi`);
-          straks(4, () =>
-            ui.toast(
-              fo > 18
-                ? 'Vijf sterren op Taxi Gein. Eén klant noemde je zelfs bijna op tijd'
-                : fo > 9
-                  ? 'Drie sterren. De auto rook wel lekker, schrijft een klant'
-                  : 'Eén ster. En die was voor de stoelverwarming'
-            )
-          );
+          klaar(j, e, tekst('taxi.klaar'), tekst('taxi.verdiend', { e, fo }));
+          straks(4, () => ui.toast(fo > 18 ? tekst('taxi.vijf') : fo > 9 ? tekst('taxi.drie') : tekst('taxi.een')));
         } else
           straks(3, () => {
             if (klusNu === j) {
               this.klant(j);
-              ui.toast(`Volgende klant: ${j.w.q.n.toLowerCase()}`);
+              ui.toast(tekst('taxi.volgende', { wie: j.w.q.n.toLowerCase() }));
             }
           });
       }
     },
     hud(j) {
       const k = j.w,
-        m = `klant ${min(j.n + 1, j.W.length)} van ${j.W.length}`;
-      if (pl.car !== j.c) return { t: `Taxi Gein, ${m}`, d: 'Stap weer in je taxi', s: '', dist: dicht(j.c.x, j.c.z) };
-      if (k.f === 0) return { t: `Taxi Gein, ${m}`, d: k.q.n, s: `€ ${j.eur}`, dist: dicht(k.a.x, k.a.z) };
-      if (k.f === 1) return { t: `Taxi Gein, ${m}`, d: 'Even stilstaan, de klant stapt in', s: `€ ${j.eur}` };
-      if (k.f === 3) return { t: `Taxi Gein, ${m}`, d: 'Betaald. Even de stoel schoonvegen', s: `€ ${j.eur}` };
-      const h = { t: `Taxi Gein, ${m}`, d: k.q.hud(k), dist: dicht(k.b.x, k.b.z) };
+        m = tekst('taxi.hud.kop', { nr: min(j.n + 1, j.W.length), tot: j.W.length });
+      if (pl.car !== j.c) return { t: m, d: tekst('taxi.hud.stap'), s: '', dist: dicht(j.c.x, j.c.z) };
+      if (k.f === 0) return { t: m, d: k.q.n, s: geld(j.eur), dist: dicht(k.a.x, k.a.z) };
+      if (k.f === 1) return { t: m, d: tekst('taxi.hud.in'), s: geld(j.eur) };
+      if (k.f === 3) return { t: m, d: tekst('taxi.hud.veeg'), s: geld(j.eur) };
+      const h = { t: m, d: k.q.hud(k), dist: dicht(k.b.x, k.b.z) };
       if (k.tijd !== undefined) {
         h.time = max(0, k.tijd);
         h.low = k.tijd < 15;
-      } else h.s = `€ ${j.eur}`;
+      } else h.s = geld(j.eur);
       return h;
     },
     eind(j) {
@@ -4962,12 +4758,18 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
   };
   const Q = {
     id: 'gans',
-    n: 'Ganzen drijven',
+    get n() {
+      return tekst('gans.n');
+    },
     x: 350.5,
     z: 379,
-    knop: 'Ganzen drijven: acht ganzen van de weg jagen',
-    wat: 'Een koppel ganzen houdt de weg Oudegein bezet. Drijf ze naar het water. Wie rent, ziet ze vliegen.',
-    stand: () => (SK().gans ? `Beste koppel: ${SK().gans} van 8` : 'De bus wacht nog'),
+    get knop() {
+      return tekst('gans.knop');
+    },
+    get wat() {
+      return tekst('gans.wat');
+    },
+    stand: () => (SK().gans ? tekst('gans.beste', { n: SK().gans }) : tekst('gans.wacht')),
     L,
     begin(j) {
       doek(() => {
@@ -4985,9 +4787,9 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
       j.weg = 0;
       j.zij = 0;
       j.zeg = 6;
-      big('Ganzen drijven', 'Acht ganzen, één weg, nul begrip');
-      ui.toast('Loop er rustig achteraan, dan lopen ze voor je uit. Rennen of toeteren? Dan vliegen ze');
-      straks(3.5, () => bus && say(bus, 'Vertraging door ganzen. Het staat gewoon in de app', 4));
+      big(tekst('gans.n'), tekst('gans.begin'));
+      ui.toast(tekst('gans.uitleg'));
+      straks(3.5, () => bus && say(bus, tekst('gans.app'), 4));
     },
     stap(j, dt, T_) {
       let nat = 0,
@@ -5011,7 +4813,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         mz /= n;
         j.d = dicht(mx, mz);
         if (j.d > 130) {
-          stopJob('De ganzen zijn je uit het oog verloren. Ze staan weer op de weg');
+          stopJob(tekst('gans.kwijt'));
           return;
         }
       }
@@ -5022,17 +4824,8 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         j.zeg = 8 + Math.random() * 6;
         const g = pick(L.filter(g => g.st === 'loop'));
         Math.random() < 0.3 && bus
-          ? say(
-              bus,
-              pick(['Ik mis zo mijn pauze', 'Rijdt u door? Nee, u niet. Die gans', 'Instappen kan, vertrekken niet']),
-              3.4
-            )
-          : g &&
-            say(
-              g,
-              pick(['Gak', `Gak (${NAAM[g.i]} heeft voorrang)`, 'Gak gak? Gak', 'Gak. Dit is een zebrapad, vindt zij']),
-              2.6
-            );
+          ? say(bus, pick(tekst.lijst('zeg.gans.bus')), 3.4)
+          : g && say(g, vulTekst(pick(tekst.lijst('gans.zegt')), { naam: NAAM[g.i] }), 2.6);
       }
       if (!n) {
         const e = nat * 4 + (nat === N ? 12 : 0);
@@ -5042,22 +4835,22 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         klaar(
           j,
           e,
-          nat === N ? 'Alle acht te water!' : `${nat} van de 8`,
-          nat === N ? `€ ${e} en een nat koppel` : `€ ${e}. De rest zit nu op het stadhuis`
+          nat === N ? tekst('gans.alle') : tekst('gans.van', { nat }),
+          nat === N ? tekst('gans.nat', { e }) : tekst('gans.rest', { e })
         );
-        if (bus) straks(2.4, () => say(bus, 'Weg vrij? Mooi. Dan heb ik nu pauze', 4.5));
+        if (bus) straks(2.4, () => say(bus, tekst('gans.vrij'), 4.5));
         if (g)
           straks(6.5, () => {
             g.st = 'terug';
-            say(g, 'Gak!', 2);
-            ui.toast(`${NAAM[g.i]} loopt alweer terug. Dat is morgen pas jouw probleem`);
+            say(g, tekst('gans.gak'), 2);
+            ui.toast(tekst('gans.terug', { naam: NAAM[g.i] }));
           });
       }
     },
     hud: j => ({
-      t: 'Ganzen drijven',
-      d: `In het water: ${j.nat || 0} van 8`,
-      s: j.kwijt ? `Ontsnapt: ${j.kwijt}` : '',
+      t: tekst('gans.n'),
+      d: tekst('gans.hud', { nat: j.nat || 0 }),
+      s: j.kwijt ? tekst('gans.kwijtHud', { kwijt: j.kwijt }) : '',
     }),
     eind() {
       if (rust <= 0) rust = 6;
@@ -5199,11 +4992,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
       sfx.flap?.();
       sfx.gak?.();
       if (werk)
-        ui.toast(
-          g.voor
-            ? `${NAAM[g.i]} is ontsnapt en komt vandaag niet meer terug`
-            : `${NAAM[g.i]} schrok zich een veer. Nog een keer en ze is weg`
-        );
+        ui.toast(g.voor ? tekst('gans.ontsnapt', { naam: NAAM[g.i] }) : tekst('gans.schrok', { naam: NAAM[g.i] }));
       return;
     }
     const s = hypot(vx, vz),
@@ -5223,7 +5012,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
       if (werk) {
         const k = L.filter(g => g.st === 'water').length;
         sfx.ok();
-        if (k === 1) ui.toast('Eentje te water. Nog zeven');
+        if (k === 1) ui.toast(tekst('gans.een'));
       }
     }
   };
@@ -5262,11 +5051,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         h: Math.atan2(-(M.z - z), M.x - x),
         fig: 'mbouw',
         act: 'schouders',
-        L: [
-          'Ze luisteren niet naar mij. Ik ben van de gemeente',
-          'Vorig jaar waren het er zes. Ze hebben overlegd',
-          'Ik heb een formulier. Zij hebben snavels',
-        ],
+        zegt: 'gans.man',
       });
       for (const g of L) g.y = ground(g.x, g.z).h;
       q.stap = (dt, d) => {
@@ -5426,12 +5211,18 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
   };
   const Q = {
     id: 'g',
-    n: 'De verdwenen G',
+    get n() {
+      return tekst('g.n');
+    },
     x: 0,
     z: 0,
-    knop: 'Het mysterie van de verdwenen G',
-    wat: 'Op het Stadsplein staat NIEUWE EIN. Iemand heeft de G meegenomen. Zoek de sporen, volg de toon en breng hem terug.',
-    stand: () => (SK().g ? `${SK().g} keer opgelost` : 'Onopgelost'),
+    get knop() {
+      return tekst('g.knop');
+    },
+    get wat() {
+      return tekst('g.wat');
+    },
+    stand: () => (SK().g ? tekst('g.keer', { n: SK().g }) : tekst('g.onopgelost')),
     get letters() {
       return { gG, gN, G_G, spelT, valT };
     },
@@ -5443,12 +5234,8 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
       gN.rotation.set(0, 0, 0);
       gN.position.set(0, this.y0, gN.position.z);
       this.sporen();
-      big('De verdwenen G', 'De stad heet nu Nieuwe Ein. Dat scheelt verf');
-      ui.toast(
-        SK().g
-          ? 'Hij is alwéér weg. Zoek de drie sporen op het plein'
-          : 'Iemand heeft de G meegenomen. Zoek drie sporen op het plein'
-      );
+      big(tekst('g.n'), tekst('g.begin'));
+      ui.toast(SK().g ? tekst('g.weer') : tekst('g.eerst'));
       setWay(null);
     },
     sporen() {
@@ -5470,9 +5257,9 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
       };
       if (j.f === 0) {
         const TX = [
-          ['Krassen in de tegels bekijken', 'Koperen krassen. Iemand met iets zwaars, en met een slechte rug'],
-          ['Het blaadje oprapen', 'Bladmuziek: Concert in G. Er staat “te licht!” bij gekrabbeld'],
-          ['De getuige aanspreken', ''],
+          [tekst('g.spoor.kras'), tekst('g.spoor.krasT')],
+          [tekst('g.spoor.blad'), tekst('g.spoor.bladT')],
+          [tekst('g.spoor.getuige'), ''],
         ];
         this.S.forEach((s, i) => {
           if (j.sp[i]) return;
@@ -5483,17 +5270,15 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
             if (i === 1) los_.blad.visible = false;
             if (i < 2) ui.toast(TX[i][1]);
             else {
-              say(pl, 'Heeft u iets gezien?', 1.8);
-              straks(1.5, () =>
-                say(getuige, 'Een man met een toeter van twee meter. Hij had een G onder zijn arm. Ik dacht: kunst', 6)
-              );
+              say(pl, tekst('g.gezien'), 1.8);
+              straks(1.5, () => say(getuige, tekst('g.man'), 6));
             }
             if (j.sp.every(Boolean))
               straks(i === 2 ? 6 : 2.6, () => {
                 if (klusNu !== j) return;
                 j.f = 1;
                 this.naarM();
-                ui.toast('Koper, bladmuziek en een toeter van twee meter. Op naar de Bazuinlaan!');
+                ui.toast(tekst('g.opNaar'));
                 sfx.win();
               });
           });
@@ -5503,20 +5288,18 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         const d = dicht(MUZ.x, MUZ.z);
         if (d < 11 && !j.zag) {
           j.zag = 1;
-          ui.toast('Daar staat hij. Tegen de gevel, alsof er niets aan de hand is');
+          ui.toast(tekst('g.daar'));
         }
-        E(4.5, MUZ, 'Vragen naar de G', () => {
+        E(4.5, MUZ, tekst('g.vraag'), () => {
           j.f = 2;
-          say(pl, 'Is dat onze G?', 2);
-          straks(1.6, () =>
-            say(MUZ.p ?? MUZ, 'Ik miste een G! In mijn hele toonladder! Geef me een andere, dan mag je deze terug', 6)
-          );
-          straks(4.5, () => ui.toast('Hij wil een G horen. Toeter er een voor hem'));
+          say(pl, tekst('g.onze'), 2);
+          straks(1.6, () => say(MUZ.p ?? MUZ, tekst('g.miste'), 6));
+          straks(4.5, () => ui.toast(tekst('g.wil')));
         });
       } else if (j.f === 2) {
         T_.push([MUZ.x, MUZ.z + 1.6, 2.2, 0.9]);
         if (!(j.wacht > G.time))
-          E(4.5, MUZ, j.toon ? 'Nog een toon proberen' : 'Een G toeteren', () => {
+          E(4.5, MUZ, j.toon ? tekst('g.nogToon') : tekst('g.toeter'), () => {
             j.wacht = 0;
             klonk = G.time;
           });
@@ -5524,22 +5307,15 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
           j.wacht = G.time + 2.2;
           const n = ++j.toon;
           sfx.bazuin?.([349.2, 370, 392][min(n, 3) - 1], 0.7, 0.7);
-          if (n < 3)
-            straks(0.9, () =>
-              say(
-                MUZ.p ?? MUZ,
-                ['Dat is een F. Een beetje een vlakke', 'Fis! Bijna. Iets meer van beneden, uit de knieën'][n - 1],
-                3
-              )
-            );
+          if (n < 3) straks(0.9, () => say(MUZ.p ?? MUZ, [tekst('g.toonF'), tekst('g.toonFis')][n - 1], 3));
           else {
             straks(0.9, () => {
-              say(MUZ.p ?? MUZ, 'JA! Een G! Hou vast! O nee, hij is alweer weg. Nou ja. Afspraak is afspraak', 5.5);
+              say(MUZ.p ?? MUZ, tekst('g.ja'), 5.5);
               if (klusNu !== j) return;
               j.f = 3;
               sfx.win();
               setWay({ x: Q.x, z: Q.z });
-              straks(2.6, () => ui.toast('Breng de G naar het Stadsplein. Pas op je rug, het is een hoofdletter'));
+              straks(2.6, () => ui.toast(tekst('g.breng')));
             });
           }
         }
@@ -5549,26 +5325,26 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
         T_.push([x, z, 2.2, 0.9]);
         if (dicht(x, z) < 9 && pl.mode !== 'walk' && !j.uit) {
           j.uit = 1;
-          ui.toast('Stap uit om de G terug te zetten');
+          ui.toast(tekst('g.stapUit'));
         }
         if (pl.mode === 'walk')
-          E(2.8, { x, z }, 'De G terugzetten', () => {
+          E(2.8, { x, z }, tekst('g.terug'), () => {
             j.f = 4;
             j.st = 1;
             gG.visible = true;
             sfx.schraap?.();
             this.stand_(1);
-            straks(0.6, () => say(getuige, 'Is dat een 6?', 2.6));
-            ui.toast('Hij staat op zijn kop. Een 6 met ambitie');
+            straks(0.6, () => say(getuige, tekst('g.zes'), 2.6));
+            ui.toast(tekst('g.kop'));
           });
       } else if (j.f === 4) {
         const [x, z] = naar(P0, 1.5, gG.position.z);
         T_.push([x, z, 1.4, 0.5]);
-        E(3.6, { x, z }, j.st === 1 ? 'De G omdraaien' : 'Nog eens draaien', () => {
+        E(3.6, { x, z }, j.st === 1 ? tekst('g.draai') : tekst('g.draai2'), () => {
           j.st++;
           sfx.schraap?.();
           this.stand_(j.st);
-          if (j.st === 2) ui.toast('Nu staat hij achterstevoren. Vanuit het stadhuis gezien klopt het');
+          if (j.st === 2) ui.toast(tekst('g.achter'));
           else {
             j.f = 5;
             SK().g = (SK().g || 0) + 1;
@@ -5596,7 +5372,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
               );
             for (const h of [...people, getuige]) if (dicht(h.x, h.z) < 28) gebaar(h, 'juich');
             sfx.klok?.(0.7);
-            klaar(j, 35, 'NIEUWEGEIN', 'Weer helemaal compleet. Op één ding na');
+            klaar(j, 35, 'NIEUWEGEIN', tekst('g.klaar'));
             straks(3.6, () => {
               valT = 0;
               sfx.schraap?.();
@@ -5622,16 +5398,16 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
     },
     hud(j) {
       const n = j.sp.reduce((a, b) => a + b, 0),
-        t = `De verdwenen G, deel ${j.f === 0 ? 1 : j.f < 3 ? 2 : 3} van 3`;
+        t = tekst('g.hud.deel', { deel: j.f === 0 ? 1 : j.f < 3 ? 2 : 3 });
       return j.f === 0
-        ? { t, d: `Zoek sporen op het plein: ${n} van 3` }
+        ? { t, d: tekst('g.hud.zoek', { n }) }
         : j.f === 1
-          ? { t, d: 'Ga naar de man met de bazuin', dist: dicht(MUZ.x, MUZ.z) }
+          ? { t, d: tekst('g.hud.man'), dist: dicht(MUZ.x, MUZ.z) }
           : j.f === 2
-            ? { t, d: 'Toeter een G voor de muzikant', s: `${j.toon} van 3` }
+            ? { t, d: tekst('g.hud.toeter'), s: tekst('g.hud.toon', { toon: j.toon }) }
             : j.f === 3
-              ? { t, d: 'Breng de G terug naar het Stadsplein', dist: dicht(Q.x, Q.z) }
-              : { t, d: 'Zet de G goed neer' };
+              ? { t, d: tekst('g.hud.breng'), dist: dicht(Q.x, Q.z) }
+              : { t, d: tekst('g.hud.zet') };
     },
     eind(j) {
       if (j.f < 4 && !SK().g) gG.visible = false;
@@ -5780,11 +5556,7 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
           h: Math.atan2(-(P0.z - gz), P0.x - gx),
           fig: 'mpet',
           act: 'krant',
-          L: [
-            'Nieuwe Ein. Klinkt als een slaapmiddel',
-            'Vroeger stonden hier meer letters',
-            'Ik kom hier elke dag. Voor de spelling',
-          ],
+          zegt: 'g.getuige',
         });
         q.stap = (dt, d) => {
           if (gG.userData.doel) {
@@ -5819,11 +5591,9 @@ const deur = (c, s) => naar(c, -0.55, s * 1.28),
                   0.5
                 );
               straks(0.9, () => {
-                say(getuige, 'Nieuwegei. Klinkt ook gezellig', 4);
+                say(getuige, tekst('g.gei'), 4);
               });
-              straks(2.2, () =>
-                ui.toast('De N is omgevallen. De gemeente komt kijken in week 42. Welk jaar, dat volgt')
-              );
+              straks(2.2, () => ui.toast(tekst('g.omgevallen')));
             }
             if (valT > 60 && d > 110) {
               valT = -1;
@@ -6002,7 +5772,7 @@ export function updateGrappen(dt) {
     if (q.g.visible !== v) q.g.visible = v;
     if (v) q.stap?.(dt, q.vast ? 0 : dicht(q.x, q.z));
   }
-  if (cel71?.daar && cel71.ver) cel71.weg('Je bent 1971 uit gereisd. Dat lukte toen nog niemand', true);
+  if (cel71?.daar && cel71.ver) cel71.weg(tekst('cel.uit'), true);
 }
 export function drawGrappen(put, mens) {
   if (!sc || (G.w3 < 0.5 && G.rainK > 3)) return;

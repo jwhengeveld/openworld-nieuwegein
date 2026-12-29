@@ -1,6 +1,8 @@
 // Ondertitels onder in beeld, en de omroep van Cityplaza met berichten waar niemand op zat te wachten.
 import { G, overdekt } from '../../engine/kern/core.js';
 import { sfx, speak } from '../../engine/geluid/audio.js';
+import { t as tekst } from './taal/index.js';
+import nl from './taal/nl.js';
 let el,
   tot = 0;
 const maak = () => {
@@ -16,7 +18,7 @@ const maak = () => {
   (document.getElementById('hud') || document.body).append(el);
 };
 /** laat een gesproken zin zien; wie = wie er praat */
-export function ondertitel(t, wie = 'Omroep', s) {
+export function ondertitel(t, wie = tekst('omroepNaam.kort'), s) {
   if (!el) maak();
   el.firstChild.textContent = wie;
   el.lastChild.textContent = t;
@@ -24,57 +26,27 @@ export function ondertitel(t, wie = 'Omroep', s) {
   tot = G.time + (s || 2.6 + t.length * 0.062);
 }
 export const praatNog = () => G.time < tot;
-/** een echt omroepbericht: drie tonen, de stem en de ondertitel */
-export function roepOm(t, wie = 'Omroep Cityplaza') {
+/** een echt omroepbericht: drie tonen, de stem en de ondertitel. De stem is Nederlands, dus die leest altijd de Nederlandse zin; de ondertitel volgt de speler */
+export function roepOm([groep, i], wie = tekst('omroepNaam.cityplaza')) {
+  const t = nl.omroep[groep][i],
+    zin = tekst.lijst('omroep.' + groep)[i] ?? t;
   sfx.omroep();
-  ondertitel(t, wie, 3.6 + t.length * 0.066);
+  ondertitel(zin, wie, 3.6 + zin.length * 0.066);
   if (G.w3 !== 0) setTimeout(() => speak(t), 1150);
   omT = 50 + Math.random() * 50;
 }
-const ALTIJD = [
-  'De roltrap doet het weer. Geniet ervan zolang het duurt.',
-  'Er is een paraplu gevonden. Hij is ongedeerd, maar wel binnenstebuiten.',
-  'De eigenaar van een grijze auto wordt verzocht zich te melden. Het zijn er driehonderdveertig.',
-  'Wegens succes is de rij bij kassa twee verlengd.',
-  'Beste klanten, rennen in de Passage is niet nodig. Alles ligt er straks ook nog.',
-  'Bij de balie ligt één handschoen. Links. Leer. Eenzaam.',
-  'Over tien minuten is het tien minuten later. Dank u voor uw aandacht.',
-  'De lift is niet kapot. Hij denkt na.',
-  'Er is een tas vol tassen gevonden. De eigenaar weet zelf wel waarom.',
-  'De gratis wifi heet Gratis Wifi. Het wachtwoord is minder gratis.',
-  'De collega die hier normaal omroept is met vakantie. Ik ben eigenlijk van de schoenen.',
-  'Dank aan de meneer die net de deur openhield. Het is een schuifdeur, maar het gebaar telt.',
-  'Let op de afstap. En op de opstap. Eigenlijk op alles wat stapt.',
-  'In de Passage staat een winkelwagen zonder eigenaar. Loop rustig door en maak geen oogcontact.',
-  'Op de verdieping: het Museum van de Ene Sok. Toegang gratis, tweede sok welkom.',
-  'De eigenaar van de fiets met het blauwe slot: het slot staat er nog.',
-  'Dit is een test. U bent geslaagd.',
-  'Wie de laatste roomsoes heeft: wij zijn niet boos, alleen teleurgesteld.',
-  'Het plafond is van hout. Dat wilden we gewoon even zeggen.',
-  'De beveiliger op het karretje heeft gelijk. Altijd. Dat scheelt een gesprek.',
-];
+/** welke berichten nu kunnen, als [groep, nummer] onder omroep in taal/ */
 const lijst = () => {
-  const L = [...ALTIJD],
-    h = G.hour;
-  if (G.rain > 0.3)
-    L.push(
-      'Buiten regent het. Binnen niet. Verder niets.',
-      'De paraplubak is vol. De paraplubak was een plantenbak.',
-      'Buiten regent het. Binnen niet. Verder niets.'
-    );
-  if (G.snow > 0.5) L.push('Wie zijn sneeuwpop mee naar binnen neemt, dweilt zelf.');
-  if (h < 10.5)
-    L.push(
-      'Goedemorgen. De winkels zijn open. De winkeliers nog niet helemaal.',
-      'Goedemorgen. De koffie loopt, wij nog niet.'
-    );
-  if (h > 11.8 && h < 13.8) L.push('Het is lunchtijd. De broodjes zijn op de hoogte gebracht.');
-  if (h > 16.5 && h < 19) L.push('Weet u al wat u eet? Wij ook niet.');
-  if (h > 20.8)
-    L.push(
-      'Wij sluiten straks. Dat is een belofte, geen dreigement.',
-      'Wij sluiten straks. Pakt u rustig uw spullen. Van wie ze ook zijn.'
-    );
+  const L = [],
+    h = G.hour,
+    erbij = k => nl.omroep[k].forEach((_, i) => L.push([k, i]));
+  erbij('altijd');
+  if (G.rain > 0.3) erbij('regen');
+  if (G.snow > 0.5) erbij('sneeuw');
+  if (h < 10.5) erbij('ochtend');
+  if (h > 11.8 && h < 13.8) erbij('lunch');
+  if (h > 16.5 && h < 19) erbij('eten');
+  if (h > 20.8) erbij('sluit');
   return L;
 };
 let omT = 13,
@@ -82,7 +54,7 @@ let omT = 13,
   wacht = [];
 export const omroepLijst = lijst;
 /** zet een bericht vooraan in de rij */ export const omroepStraks = t => {
-  if (!wacht.includes(t)) wacht.push(t);
+  if (!wacht.some(w => w.join() === t.join())) wacht.push(t);
   omT = Math.min(omT, 5);
 };
 export function updateOmroep(dt, pl) {
@@ -95,8 +67,8 @@ export function updateOmroep(dt, pl) {
   if (!t) {
     const L = lijst();
     do t = L[(Math.random() * L.length) | 0];
-    while (t === vorig);
+    while (nl.omroep[t[0]][t[1]] === vorig);
   }
-  vorig = t;
+  vorig = nl.omroep[t[0]][t[1]];
   roepOm(t);
 }

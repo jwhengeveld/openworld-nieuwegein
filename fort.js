@@ -11,6 +11,7 @@ import { signMesh, bordTex } from '../../engine/bouw/bordtekst.js';
 import { puntLamp } from '../../engine/beeld/licht.js';
 import { ui } from '../../engine/kern/melding.js';
 import { sfx } from '../../engine/geluid/audio.js';
+import { t as tekst } from './taal/index.js';
 
 const PI = Math.PI,
   VLOER = 1.98,
@@ -1323,7 +1324,9 @@ function fortwachter(sc) {
     ph: 5,
     pose: 2,
     act: 'praat',
-    L: ['Koffie? De appeltaart is nog warm', 'Zullen de konijnen je brood pikken? Alleen als je niet oplet'],
+    get L() {
+      return tekst.lijst('fort.gast');
+    },
   });
   return { g, luik: op(AX + 3.5, -AD - 1.0) };
 }
@@ -1719,12 +1722,6 @@ export function bouwFort(sc) {
       yield;
       dieren(sc);
       G.opTerras?.('fort', [...TER]);
-      const PRAAT = [
-        'Proef je dat? Dat is vakmanschap',
-        'Bomvrij dineren. Je weet maar nooit',
-        'Mijn telefoon heeft hier geen bereik. Heerlijk',
-        'Neem jij ook een toetje, of proef je straks van dat van mij?',
-      ];
       for (const [x, z, n, k] of G.opFort)
         for (let i = 0; i < n; i++) {
           const a = (i / n) * 2 * PI + k;
@@ -1738,7 +1735,9 @@ export function bouwFort(sc) {
               ph: i * 7 + k,
               pose: 3,
               ter: 1,
-              L: PRAAT,
+              get L() {
+                return tekst.lijst('fort.praat');
+              },
             });
         }
       seated.push({
@@ -1750,7 +1749,9 @@ export function bouwFort(sc) {
         ph: 3,
         pose: 2,
         act: 'praat',
-        L: ['Welkom bij Céline! Zoekt u een tafel?', 'De keuken is open, de poort ook'],
+        get L() {
+          return tekst.lijst('fort.welkom');
+        },
       });
       // schommels
       const [X, Z] = SPEEL,
@@ -1767,16 +1768,6 @@ export function bouwFort(sc) {
         sc.add(m);
         schommels.push(m);
       }
-      const KOFFIE = [
-          'Koffie van de Fortwachter. De konijnen kijken jaloers',
-          'Appeltaart met uitzicht op een gracht van bijna twee eeuwen oud',
-          'Verse munt, zo uit de tuin. De slak zat er al niet meer op',
-        ],
-        KAART = [
-          'Vandaag bij Céline: soep, een verrassing en een toetje dat je niet deelt',
-          'De kok zegt: laat je verrassen. De muren zijn toch bomvrij',
-          'Kaarslicht, een glas wijn en een gewelf van baksteen. Meer heb je niet nodig',
-        ];
       let k = 0,
         c = 0;
       things.push(
@@ -1784,10 +1775,10 @@ export function bouwFort(sc) {
           x: luik[0],
           z: luik[1],
           r: 2.2,
-          txt: () => 'Koffie met appeltaart halen',
+          txt: () => tekst('fort.haal'),
           go() {
             sfx.ok?.();
-            ui.toast(KOFFIE[k++ % 3]);
+            ui.toast(tekst.lijst('fort.koffie')[k++ % 3]);
           },
         },
         {
@@ -1795,10 +1786,10 @@ export function bouwFort(sc) {
           z: -1084.4,
           y: VLOER,
           r: 1.8,
-          txt: () => 'Bestellen bij Céline',
+          txt: () => tekst('fort.bestel'),
           go() {
             sfx.ok?.();
-            ui.toast(KAART[c++ % 3]);
+            ui.toast(tekst.lijst('fort.kaart')[c++ % 3]);
           },
         }
       );

@@ -6,16 +6,11 @@ import { sfx } from '../../engine/geluid/audio.js';
 import { ondertitel } from './omroep.js';
 import { input } from '../../engine/kern/input.js';
 import { say } from '../../engine/leven/actors.js';
+import { t as tekst } from './taal/index.js';
 const H = [-1.55, 2.75, 7.15],
-  NAAM = ['Parkeergarage P1 / Kelder', 'Begane grond', 'Verdieping'],
   NR = ['-1', '0', '1'],
-  WAT = ['P1 Garage, Dirk, Pets Place', 'Passage en koepelhal', 'Speelgoed, schoenen, eten'],
   PI = Math.PI;
-const ZEGT = [
-  ['Kelder en Parkeergarage P1. Boodschappen, dierenvoer en uw auto.', 'Kelder en P1. Lager gaan wij niet.'],
-  ['Begane grond. Hier was u al.', 'Begane grond. De uitgang is overal om u heen.'],
-  ['Eerste verdieping. Speelgoed, schoenen en pannenkoeken.', 'Eerste verdieping. Tevens de laatste.'],
-];
+const ZEGT = ['kelder', 'begane', 'boven'];
 /** deur: hoe ver elke deur open is; roep: gevraagde lagen; plek: wie er in de cabine staat */
 export const lift = {
   laag: 1,
@@ -297,8 +292,8 @@ export function stapLift(dt, pl) {
       sfx.lift();
       open();
       if (in_) {
-        const z = ZEGT[L.laag];
-        ondertitel(z[L.ritten++ % z.length], 'Lift', 3.4);
+        const z = tekst.lijst('lift.zegt.' + ZEGT[L.laag]);
+        ondertitel(z[L.ritten++ % z.length], tekst('lift.lift'), 3.4);
         L.kies = L.laag;
       }
     }
@@ -332,22 +327,22 @@ export function liftThing(pl) {
   if (!L.klaar) return null;
   if (pl.lift === 2) {
     if (L.stand === 'rijdt' || (L.stand === 'sluit' && L.roep.size))
-      return { t: 'wacht', txt: 'De lift gaat ' + (H[L.doel] > L.y ? 'omhoog' : 'omlaag') };
+      return { t: 'wacht', txt: tekst(H[L.doel] > L.y ? 'lift.omhoog' : 'lift.omlaag') };
     return {
       t: 'ding',
       o: { go: kiesNu },
-      txt: L.kies === L.laag ? 'Uitstappen' : 'Naar ' + NAAM[L.kies].toLowerCase(),
+      txt: L.kies === L.laag ? tekst('lift.uit') : tekst.lijst('lift.naar')[L.kies],
     };
   }
-  if (pl.lift) return { t: 'wacht', txt: pl.lift === 1 ? 'Instappen' : 'Uitstappen' };
+  if (pl.lift) return { t: 'wacht', txt: tekst(pl.lift === 1 ? 'lift.in' : 'lift.uit') };
   for (let l = 0; l < 3; l++) {
     if (Math.abs(pl.y - H[l]) > 1) continue;
     const [x, z] = voor(l, 0.75);
     if (Math.hypot(pl.x - x, pl.z - z) > 1.35) continue;
     if (L.laag === l && (L.stand === 'open' || L.stand === 'stil' || L.stand === 'sluit'))
-      return { t: 'ding', o: { go: () => stapIn(l) }, txt: 'Lift instappen' };
+      return { t: 'ding', o: { go: () => stapIn(l) }, txt: tekst('lift.stapIn') };
     return L.roep.has(l) || (L.doel === l && L.stand === 'rijdt')
-      ? { t: 'wacht', txt: 'De lift komt eraan' }
+      ? { t: 'wacht', txt: tekst('lift.komt') }
       : {
           t: 'ding',
           o: {
@@ -356,7 +351,7 @@ export function liftThing(pl) {
               roepLift(l);
             },
           },
-          txt: 'Lift roepen',
+          txt: tekst('lift.roep'),
         };
   }
   return null;
@@ -479,8 +474,6 @@ function paneel_(aan) {
         n = document.createElement('span'),
         w = document.createElement('small');
       i.textContent = NR[l];
-      n.textContent = NAAM[l];
-      w.textContent = WAT[l];
       b.append(i, n, w);
       b.dataset.l = l;
       b.addEventListener('click', () => {
@@ -495,6 +488,8 @@ function paneel_(aan) {
   paneel.hidden = false;
   for (const b of paneel.children) {
     const l = +b.dataset.l;
+    b.children[1].textContent = tekst.lijst('lift.naam')[l];
+    b.children[2].textContent = tekst.lijst('lift.wat')[l];
     b.classList.toggle('kies', l === lift.kies);
     b.classList.toggle('hier', l === lift.laag);
   }
@@ -594,7 +589,7 @@ function updVis(dt, pl) {
   vis.t += dt;
   if (!vis.zei && vis.t > 0.7) {
     vis.zei = 1;
-    ondertitel('Kelder, graag. Ik moet voer halen, en lopen gaat zo moeizaam.', 'Goudvis', 5);
+    ondertitel(tekst('vis.graag'), tekst('vis.naam'), 5);
   }
   const a = vis.t * 1.5,
     s = Math.sin(vis.t * 0.7);
@@ -606,7 +601,7 @@ function updVis(dt, pl) {
       vis.aan = 2;
       vis.uit = 0;
       G.ev?.('goudvis');
-      ondertitel('Dank u. Als u ooit in het water ligt: ik ben er voor u.', 'Goudvis', 5);
+      ondertitel(tekst('vis.dank'), tekst('vis.naam'), 5);
       lift.visWeg = 1;
     }
     if (!pl.lift && lift.stand === 'stil') {

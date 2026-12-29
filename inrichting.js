@@ -9,6 +9,7 @@ import { season, kwads } from '../../engine/beeld/sky.js';
 import { things } from '../../engine/leven/life.js';
 import { ui } from '../../engine/kern/melding.js';
 import { sfx } from '../../engine/geluid/audio.js';
+import { t as tekst } from './taal/index.js';
 const { PI, sin, cos, hypot: hyp, abs, floor, sqrt, min, max } = Math,
   TAU = PI * 2,
   FL = 2.75,
@@ -4731,55 +4732,43 @@ function automaten(z) {
       x: W - 1.1,
       z: zp,
       r: 1.2,
-      txt: () => 'Geld opnemen',
+      txt: () => tekst('winkel.geld'),
       go() {
         sfx.piep();
-        melding(PIN[pinNr++ % PIN.length]);
+        melding(om('pin', pinNr++));
       },
     },
     {
       x: W - 1.3,
       z: -154.1,
       r: 1.2,
-      txt: () => 'Op de foto (€ 6)',
+      txt: () => tekst('winkel.kiek'),
       go() {
         sfx.shutter();
         setTimeout(() => sfx.shutter(), 700);
         setTimeout(() => sfx.shutter(), 1400);
-        melding(FOTO[fotoNr++ % FOTO.length]);
+        melding(om('foto', fotoNr++));
       },
     },
     {
       x: W - 1.4,
       z: za,
       r: 1.2,
-      txt: () => 'Muntje in het autootje',
+      txt: () => tekst('winkel.auto'),
       go() {
         sfx.tick();
         sfx.ok();
         auto.t = 9;
-        melding(RIT[ritNr++ % RIT.length]);
+        melding(om('rit', ritNr++));
       },
     }
   );
 }
-const PIN = [
-    'Uw saldo is vertrouwelijk. De automaat grinnikt.',
-    'U kunt opnemen: 10, 20 of contact met uw moeder.',
-    'Bonnetje? Dat maakt het alleen maar echter.',
-    'Even geduld, wij tellen uw geld. Klaar.',
-  ],
-  FOTO = [
-    "Vier foto's. Op alle vier knippert u.",
-    'Paspoort geweigerd: u kijkt te vrolijk.',
-    'Mooi. Het gordijn staat er goed op.',
-    'De printer is op. De herinnering blijft.',
-  ],
-  RIT = [
-    'Brum brum. U bent te groot, maar het autootje zegt niets.',
-    'Rit voltooid: 0 km. Dat haalt u op de A2 niet.',
-    'Het kind achter u in de rij is 6 en erg boos.',
-  ];
+/** de zoveelste regel uit een lijst, en dan weer van voren af aan */
+const om = (k, n) => {
+  const L = tekst.lijst('winkel.' + k);
+  return L[n % L.length];
+};
 let pinNr = 0,
   fotoNr = 0,
   ritNr = 0;
@@ -6264,8 +6253,8 @@ let groep = null,
 G.doodle = doodle(); // plaza.js pakt hem hier bij het bouwen vanzelf op
 export async function buildInrichting(scene, uni) {
   const [tB, tBN] = await Promise.all([
-    texture('tex/plant.webp', { max: G.mobile ? 1024 : 2048 }),
-    texture('tex/plant_n.webp', { linear: true, max: G.mobile ? 512 : 1024 }),
+    texture('tex/plant.webp', { max: G.licht ? 1024 : 2048 }),
+    texture('tex/plant_n.webp', { linear: true, max: G.licht ? 512 : 1024 }),
     ...[
       '900 40px Overpass',
       '800 40px Overpass',

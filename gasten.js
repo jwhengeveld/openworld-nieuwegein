@@ -29,6 +29,7 @@ import { dress } from '../../engine/leven/life.js';
 import { outfit, say, bubbles, loopVerder, drawHuman } from '../../engine/leven/actors.js';
 import { gebaar } from '../../engine/leven/mensen.js';
 import { sfx } from '../../engine/geluid/audio.js';
+import { t as tekst } from './taal/index.js';
 const PI = Math.PI,
   H2 = Math.hypot,
   rnd = Math.random,
@@ -55,90 +56,8 @@ let klaar = 0,
   drukT = 0,
   schuifT = 0,
   acc = 0;
-const ZEG = {
-  loop: [
-    'Eén ding, zeiden we. Eén ding',
-    'Het lijstje ligt thuis. Op tafel. Zichtbaar',
-    'Achtduizend stappen. Vooral verkeerd om',
-    'Ik ruik patat. Dit is geen toeval',
-    'We zouden alleen even kijken. Dat was vanochtend',
-    'Waar was de uitgang ook alweer?',
-    'Had ik de auto op P1, of was dat vorig jaar?',
-    'Ik loop al een uur achter dezelfde jas aan',
-    'Als we hier links gaan, komen we weer bij de kaas uit',
-    'Nog één winkel. En dan nog één',
-  ],
-  kijk: [
-    'Mooi. Maar waar laat ik het?',
-    'Van duur voor best duur',
-    'Ik heb er al drie. Vier is een collectie',
-    'Dat past nooit door de voordeur',
-    'Ik kijk alleen. Dat kan ik heel goed',
-    'Zelfde trui, maar nu met korting',
-    'Dat had ik vroeger ook. Toen heette het oud',
-    'Wie koopt zoiets? O. Ik',
-    'Laatste stuks. Dat stond er in maart ook',
-    'Als ik lang genoeg kijk, wordt het vanzelf goedkoper',
-  ],
-  poort: [
-    'Rechts staan, links zuchten',
-    'Dit is mijn sport voor vandaag',
-    'Eindelijk iets dat vanzelf gaat',
-    'Kijk, ik ga vooruit in het leven',
-    'Vroeger moest je dit zelf doen',
-  ],
-  wacht: [
-    'Vijf minuten, zei ze. Welke vijf zei ze niet',
-    'Ik ben hier de tassendrager',
-    'Ik tel de tegels. Ik ben bij 412',
-    'Dit is mijn vaste pilaar',
-    'Hij past iets. Al sinds de lunch',
-    'Ik wacht. Ik ben er goed in geworden',
-  ],
-  zit: [
-    'Even zitten, dacht ik. Dat was om tien uur',
-    'Van hier zie je iedereen verkeerd lopen',
-    'Mijn voeten hebben ontslag genomen',
-    'Dit bankje is beter dan mijn bank',
-    'Ik zit hier voor de sfeer. En voor de stekker',
-  ],
-  leun: [
-    'Van boven is het net een mierenhoop met pinpas',
-    'Daar loopt mijn man. Hij weet het nog niet',
-    'Als je lang kijkt, zie je iedereen drie keer',
-    'Ik zoek onze auto. Ja, van hieruit',
-  ],
-  uit: [
-    'Geslaagd. Nu de bon nog kwijtraken',
-    'Ik kwam voor brood. Dit is een lamp',
-    'Twee halen, één begrijpen',
-    'Het was een aanbieding, dus eigenlijk heb ik verdiend',
-    'Tasje erbij? Ja. Voor in de la met tasjes',
-  ],
-  lift: [
-    'Hij komt vast zo. Dat zei hij gisteren ook',
-    'Ik druk nog een keer. Dat helpt niet, maar toch',
-    'De trap is voor mensen met haast',
-    'Als we allemaal inademen, past het',
-  ],
-  praat: [
-    'En toen zei ik: doe mij die andere maar',
-    'Nee, jij was aan de beurt om te betalen',
-    'We lopen al een uur en we staan er weer',
-    'Zullen we iets drinken? Dat is ook winkelen',
-  ],
-  weg: ['Portemonnee leeg, dus klaar', 'Buiten is het gratis', 'Volgende week weer. Zelfde tijd, zelfde tas'],
-  sluit: [
-    'Ze doen het licht zo uit. Kom',
-    'Wat, nu al? Ik was net aan het twijfelen',
-    'De laatste ronde. Net als vroeger',
-  ],
-  pardon: [
-    'Pardon. U staat op de looproute',
-    'Neem de tijd hoor, ik heb tot sluiting',
-    'Mag ik er even langs? Of samen, kan ook',
-  ],
-};
+/** wat bezoekers van Cityplaza zeggen, per bezigheid */
+const zegt = k => tekst.lijst('bezoeker.' + (tekst.heeft('bezoeker.' + k) ? k : 'loop'));
 
 // ---------- plekken: deuren, etalages, zitplaatsen en de reling boven
 const bij = (S, d, u) => [S.x + S.tx * (d - S.w / 2) + S.nx * u, S.z + S.tz * (d - S.w / 2) + S.nz * u];
@@ -303,7 +222,7 @@ function stuur(b, dt, tx, tz, sp, einde) {
       if (b.pech > 2.4 && bubbles.length < 3) {
         b.pech = -20;
         b.said = G.time;
-        say(b, pick(ZEG.pardon), 3);
+        say(b, pick(zegt('pardon')), 3);
       }
     }
   }
@@ -1356,11 +1275,11 @@ function zie(b) {
 }
 /** wat zou deze bezoeker zeggen */
 export const zin = b => {
-  if (!G.halOpen) return pick(ZEG.sluit);
-  if (b.net && G.time - b.net < 9) return pick(ZEG.uit);
+  if (!G.halOpen) return pick(zegt('sluit'));
+  if (b.net && G.time - b.net < 9) return pick(zegt('uit'));
   const t = b.st;
   return pick(
-    ZEG[
+    zegt(
       t === 'volg'
         ? ['binnen', 'deur'].includes(b.bij?.st)
           ? 'wacht'
@@ -1374,7 +1293,7 @@ export const zin = b => {
             : t === 'zitop'
               ? 'zit'
               : t
-    ] || ZEG.loop
+    )
   );
 };
 export const telStand = () => {

@@ -1,8 +1,8 @@
 {
   "id": "nieuwegein",
   "naam": "Nieuwegein",
-  "versie": "2.1.0",
-  "engineMin": "2.0.0",
+  "versie": "2.2.0",
+  "engineMin": "2.4.1",
   "bron": "nl",
   "rijdt": "rechts",
   "dichtheid": 2800,

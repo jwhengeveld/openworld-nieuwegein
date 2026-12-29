@@ -1,4 +1,5 @@
 // Nieuwegein: alles wat de kaart niet weet. Gebouwen die met de hand zijn nagebouwd, de bewoners van Cityplaza en de grappen.
+import './stadtekst.js';
 import { G } from '../../engine/kern/core.js';
 import { haak } from '../../engine/kern/haken.js';
 import { EGGS } from '../../spellen/klus.js';

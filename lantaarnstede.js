@@ -10,6 +10,7 @@ import { kies } from '../../engine/leven/wagens.js';
 import { signMesh, bordTex, letters } from '../../engine/bouw/bordtekst.js';
 import { Glaslift } from '../../engine/wereld/glaslift.js';
 import { bouwFietsenstalling, bouwBetaalautomaat, maakSlagboom } from './garage.js';
+import { t as tekst } from './taal/index.js';
 
 const X0 = 70.6,
   X1 = 87.7,
@@ -280,12 +281,27 @@ export function bouwLantaarnstede(sc, binnenMat) {
     lagen: [
       {
         y: Y0,
-        naam: 'de Lantaarnstede en de fietsenstalling',
-        namen: { '-1': 'Lantaarnstede', 1: 'fietsenstalling De Fietspomp' },
+        get naam() {
+          return tekst('stede.laag');
+        },
+        namen: {
+          '-1': 'Lantaarnstede',
+          get 1() {
+            return tekst('stede.stalling');
+          },
+        },
         kort: '0',
         kanten: [-1, 1],
       },
-      { y: Y1, naam: 'het Stadsplein', namen: { 1: 'Stadsplein' }, kort: '1', kanten: [1] },
+      {
+        y: Y1,
+        get naam() {
+          return tekst('stede.plein');
+        },
+        namen: { 1: 'Stadsplein' },
+        kort: '1',
+        kanten: [1],
+      },
     ],
   });
 
