@@ -9,6 +9,7 @@ import { buildPlein, updatePlein } from './plein.js';
 import { updateGasten, drawGasten } from './gasten.js';
 import { liftThing, liftSpeler, inCabine } from './lift.js';
 import { buildGarage, updateGarage, garageInfo } from './garage.js';
+import { bouwLantaarnstede } from './lantaarnstede.js';
 import { bouwFort, stapFort } from './fort.js';
 import { buildMolen, spinMolen } from './molen.js';
 import { buildBakens, updateBakens } from './bakens.js';
@@ -35,7 +36,7 @@ haak('binnenin', inCabine);
 
 // gebouwen
 haak('bouw', sc => {
-  buildGarage(sc);
+  buildGarage(sc, bouwLantaarnstede);
   bouwFort(sc);
 });
 haak('bouwLaat', sc => {

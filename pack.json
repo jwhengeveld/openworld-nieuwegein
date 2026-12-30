@@ -9,9 +9,9 @@
   "beschrijvingen": {
     "en": "All of Nieuwegein at full scale, with Cityplaza, Fort Jutphaas, Vreeswijk, trams 20 and 21 and live data."
   },
-  "versie": "2.3.1",
+  "versie": "2.3.2",
   "engineMin": "2.4.1",
-  "engineMax": "2.6.0",
+  "engineMax": "2.6.2",
   "maker": {
     "naam": "Jan Willem Hengeveld",
     "github": "jwhengeveld"
@@ -35,7 +35,7 @@
   },
   "extra": {},
   "aantalBestanden": 709,
-  "totaalBytes": 100576647,
+  "totaalBytes": 100576955,
   "bestanden": [
     { "pad": "bakens.js", "grootte": 34578, "hash": "fe1db473322badaf5ab467325b905e8ae0ed5473df2977b5d1158965ef21634e" },
     { "pad": "buurt.js", "grootte": 20677, "hash": "be7d8ddd04e7768970f6b47918125404675528de25bc52beb5c55682a6ffeeb3" },
@@ -728,9 +728,9 @@
     { "pad": "data/world.json", "grootte": 367588, "hash": "0f81f43269cd19c0f326b32bbacbf67c58fa223772f758dc9da595d2f2ebabd7" },
     { "pad": "fort.js", "grootte": 64020, "hash": "11c60caefc7397f8ae0aff718296c01b4f33ba1dd29c1fee66857760171bf43b" },
     { "pad": "fun.js", "grootte": 37203, "hash": "85097bd28cf907d82c30c464d38d5690d1b69163b0ccd6ed56807a1ea22333ad" },
-    { "pad": "garage.js", "grootte": 25395, "hash": "a4ae9e2a593d7a1e6c0038386756007e95dec3c19d88ebbe16e9ac9db050b997" },
+    { "pad": "garage.js", "grootte": 25491, "hash": "6804dc0dd9167370771ef62244443ad32cec3728b7b7ce789a304c4e8e6eeeb7" },
     { "pad": "gasten.js", "grootte": 38140, "hash": "8cdd0953c2ff89224eb9515d06394af8c6685a2cd8075ed0cb577c3c1955ba1a" },
-    { "pad": "grappen.js", "grootte": 178166, "hash": "8ee14aefa1d701769d4e024c9d00262ada587bd2a4d8d640e72e8cfa35da68e4" },
+    { "pad": "grappen.js", "grootte": 178303, "hash": "7ee2d25330f74184e4b27af398c40e64ec1cfec76fb34b22d32ee6aa2e7aa5fa" },
     { "pad": "grens.json", "grootte": 1620, "hash": "4e7563f6593eef42dc1950bd2fd1ef836f3a8be357063a7e0aad427099a7ecce" },
     { "pad": "hal.js", "grootte": 14696, "hash": "01da28c229205cf9a4f40ce4b0e72c7161c98b4e8a48f482500abfd70798632a" },
     { "pad": "inrichting.js", "grootte": 182707, "hash": "ed7c49a55694cfdec14de7ecd79cc8717f927b902947c3e389515d0916fcfb8e" },
@@ -740,8 +740,8 @@
     { "pad": "omroep.js", "grootte": 3363, "hash": "508f3aa18be9554c5c2489b021d5cb104e4c59acc45c127ceb33a87ef723bad0" },
     { "pad": "plaza.js", "grootte": 89271, "hash": "cb8a2b90936d066b141d16fb36a99497311393a471d343d03fca362adf68549b" },
     { "pad": "plein.js", "grootte": 190, "hash": "00e3e5c85ab3e0207226ef06736a150a23495d3e4f832ee60c027f00f54f962f" },
-    { "pad": "stad.js", "grootte": 1833, "hash": "3fbc4c0c79c8dbfc3b7e067cb8f191146ab72a3e41b96eaa243901765db8e951" },
-    { "pad": "stad.json", "grootte": 37467, "hash": "2a4e59c0981eacb54bc663989beaea9b93a60b08adf4a5175755f9777fbebe8d" },
+    { "pad": "stad.js", "grootte": 1908, "hash": "203c2de0f6081a8514ba96bcafededd9d876589d52b233c31e3c2283a60c788f" },
+    { "pad": "stad.json", "grootte": 37467, "hash": "aaf8cd9455076d4c61f8a816f3aa58ad91297020bfdaf9e56c33f0f067002496" },
     { "pad": "stadtekst.js", "grootte": 2204, "hash": "4182a583e0f797b3c36cd0070de6a889f40a0c3756fe0093be16dc5a2757042b" },
     { "pad": "taal/en.js", "grootte": 51006, "hash": "39134c1327e08ec018b532faf2749c2279a49d271994b47d5ca6a6c7c2c9e0c2" },
     { "pad": "taal/index.js", "grootte": 271, "hash": "1ad4882492aa36a4549acdfe5542957f649071dacd4102a8fde6f65554a1de85" },

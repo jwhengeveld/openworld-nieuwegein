@@ -35,9 +35,11 @@ import { trams } from '../../engine/ov/tram.js';
 import { season, setWeather, W } from '../../engine/beeld/sky.js';
 import { BOT, botM, palm, gebaar } from '../../engine/leven/mensen.js';
 import { puff, splash } from '../../engine/effect/fx.js';
-import { egg, big } from './fun.js';
 import { geld, vulTekst } from '../../engine/kern/taal/taal.js';
 import { t as tekst } from './taal/index.js';
+// via G en niet uit fun.js: dat bestand voert dit in, en een pakket kan geen bestanden laden die elkaar invoeren
+const egg = id => G.egg(id),
+  big = (...a) => G.big(...a);
 // ================= boetseren
 const { PI, cos, sin, hypot, abs, min, max, sign, sqrt, floor } = Math,
   pick = a => a[(Math.random() * a.length) | 0],

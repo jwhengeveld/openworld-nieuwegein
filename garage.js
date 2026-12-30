@@ -14,7 +14,6 @@ import { ui } from '../../engine/kern/melding.js';
 import { inSpiegel } from '../../engine/beeld/spiegel.js';
 import { signMesh, bordTex } from '../../engine/bouw/bordtekst.js';
 import { Glaslift, beeldGlasliften } from '../../engine/wereld/glaslift.js';
-import { bouwLantaarnstede } from './lantaarnstede.js';
 import { t as tekst } from './taal/index.js';
 
 const Y_GAR = -1.55,
@@ -706,7 +705,8 @@ function ruimInritObstakels() {
   for (const tr of wegT) treeHash.del(tr);
 }
 
-export function buildGarage(sc) {
+/** `lantaarnstede` bouwt de garage ernaast; die gebruikt onderdelen van hier, en een pakket kan geen bestanden laden die elkaar invoeren */
+export function buildGarage(sc, lantaarnstede) {
   garageMat = patch(new T.MeshStandardMaterial({ vertexColors: true }), {
     key: 'garage',
     snow: '0.',
@@ -719,7 +719,7 @@ export function buildGarage(sc) {
   });
 
   ruimInritObstakels();
-  bouwLantaarnstede(sc, garageMat);
+  lantaarnstede(sc, garageMat);
   bouwParkeergarage(sc);
   const lift2 = new Glaslift(sc, {
     x: L2X,

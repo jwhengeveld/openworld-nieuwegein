@@ -5,7 +5,7 @@ Heel Nieuwegein op ware grootte met Cityplaza, Fort Jutphaas, Vreeswijk, tram 20
 
 [![Speel deze stad](knop.svg)](https://jwhengeveld.github.io/openworld-engine/spel/?pakket=jwhengeveld/openworld-nl-nieuwegein)
 
-Versie 2.3.1, 101 MB. Gemaakt door Jan Willem Hengeveld voor de [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
+Versie 2.3.2, 101 MB. Gemaakt door Jan Willem Hengeveld voor de [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
 
 ## Spelen
 
@@ -51,7 +51,7 @@ Zie ook `LICENSE`. Kaartgegevens houden de licentie van hun bron.
 
 All of Nieuwegein at full scale, with Cityplaza, Fort Jutphaas, Vreeswijk, trams 20 and 21 and live data.
 
-Version 2.3.1, 101 MB. Made by Jan Willem Hengeveld for the [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
+Version 2.3.2, 101 MB. Made by Jan Willem Hengeveld for the [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
 
 ### Playing
 
