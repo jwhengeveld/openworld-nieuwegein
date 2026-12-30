@@ -3,13 +3,13 @@
 
 Heel Nieuwegein op ware grootte met Cityplaza, Fort Jutphaas, Vreeswijk, tram 20/21 en live data.
 
-[![Speel deze stad](knop.svg)](https://jwhengeveld.github.io/openworld-engine/spel/?pakket=jwhengeveld/openworld-nieuwegein)
+[![Speel deze stad](knop.svg)](https://jwhengeveld.github.io/openworld-engine/spel/?pakket=jwhengeveld/openworld-nl-nieuwegein)
 
-Versie 2.3.0, 101 MB. Gemaakt door Jan Willem Hengeveld voor de [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
+Versie 2.3.1, 101 MB. Gemaakt door Jan Willem Hengeveld voor de [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
 
 ## Spelen
 
-Klik op de knop, of open het spel, kies bij Instellingen "Steden, spellen en uitbreidingen beheren" en dan "Zelf toevoegen via GitHub". Vul `jwhengeveld/openworld-nieuwegein` in.
+Klik op de knop, of open het spel, kies bij Instellingen "Steden, spellen en uitbreidingen beheren" en dan "Zelf toevoegen via GitHub". Vul `jwhengeveld/openworld-nl-nieuwegein` in.
 
 Dit pakket bevat eigen code. Die draait in het spel bij de speler en kan alles wat het spel kan. De speler ziet dat voor het toevoegen en kan de code bij Instellingen uitzetten.
 
@@ -23,7 +23,7 @@ Staat er in `pack.json` een hoger nummer bij `versie`, dan biedt het spel de nie
 
 `engineMin` (hier 2.4.1) is de laagste versie van de engine waarmee dit werkt. Een ouder spel weigert het pakket en zegt waarom.
 
-Iedereen kan dit pakket toevoegen door in het spel `jwhengeveld/openworld-nieuwegein` in te vullen. In de lijst van goedgekeurde steden en spellen, die het spel zelf laat zien, komt het pas als de maker van de engine het in `aanbod.json` van de engine zet.
+Iedereen kan dit pakket toevoegen door in het spel `jwhengeveld/openworld-nl-nieuwegein` in te vullen. In de lijst van goedgekeurde steden en spellen, die het spel zelf laat zien, komt het pas als de maker van de engine het in `aanbod.json` van de engine zet.
 
 Meer hierover: [het formaat van een pakket](https://github.com/jwhengeveld/openworld-engine/blob/main/docs/STADSPAKKET.md) en [het aanbod](https://github.com/jwhengeveld/openworld-engine/blob/main/docs/AANBOD.md).
 
@@ -31,7 +31,7 @@ Meer hierover: [het formaat van een pakket](https://github.com/jwhengeveld/openw
 
 1. Wijzig wat je wilt en hoog `versie` op in `pack.json` en `stad.json`.
 2. Draai in de map van de engine `node tools/compileer.mjs uitgeven <deze map>` en daarna `node tools/compileer.mjs nakijken <deze map>`. Zonder de eerste stap kloppen de controlegetallen niet meer.
-3. Push. Zet eenmalig GitHub Pages aan: Settings, Pages, Deploy from a branch, `main`, `/ (root)`. Het pakket staat dan op `https://jwhengeveld.github.io/openworld-nieuwegein/`.
+3. Push. Zet eenmalig GitHub Pages aan: Settings, Pages, Deploy from a branch, `main`, `/ (root)`. Het pakket staat dan op `https://jwhengeveld.github.io/openworld-nl-nieuwegein/`.
 4. Zet eenmalig bij About (het tandwiel op de voorpagina van de repository) het onderwerp `openworld-stad`. Dan verschijnt het vanzelf in het spel in de lijst van anderen. Goedkeuring is niet nodig.
 
 ## Bronnen en licentie
@@ -51,11 +51,11 @@ Zie ook `LICENSE`. Kaartgegevens houden de licentie van hun bron.
 
 All of Nieuwegein at full scale, with Cityplaza, Fort Jutphaas, Vreeswijk, trams 20 and 21 and live data.
 
-Version 2.3.0, 101 MB. Made by Jan Willem Hengeveld for the [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
+Version 2.3.1, 101 MB. Made by Jan Willem Hengeveld for the [Openworld Engine](https://github.com/jwhengeveld/openworld-engine).
 
 ### Playing
 
-Use the button above, or open the game, go to Settings, "Manage cities, games and extensions", then "Add your own from GitHub" and enter `jwhengeveld/openworld-nieuwegein`.
+Use the button above, or open the game, go to Settings, "Manage cities, games and extensions", then "Add your own from GitHub" and enter `jwhengeveld/openworld-nl-nieuwegein`.
 
 This package contains its own code. It runs in the player's game and can do everything the game can. The player is told before adding it and can switch it off.
 
@@ -69,5 +69,5 @@ More: [package format](https://github.com/jwhengeveld/openworld-engine/blob/main
 
 1. Change what you like and raise `versie` in `pack.json`.
 2. In the engine folder run `node tools/compileer.mjs uitgeven <this folder>` and then `node tools/compileer.mjs nakijken <this folder>`.
-3. Push and switch on GitHub Pages once (branch `main`, `/ (root)`). The package is then at `https://jwhengeveld.github.io/openworld-nieuwegein/`.
+3. Push and switch on GitHub Pages once (branch `main`, `/ (root)`). The package is then at `https://jwhengeveld.github.io/openworld-nl-nieuwegein/`.
 4. Add the topic `openworld-stad` to the repository, so it shows up in the game's list of others. No approval is needed.

@@ -3712,7 +3712,7 @@ function bouwRest() {
         kf.sp = d < 5 && pl.mode === 'walk' ? 1.5 : 2.9;
         if (d < 15 && G.time > (K.z || 0)) {
           K.z = G.time + 9 + Math.random() * 5;
-          say(kf, pick(kf.L), 3);
+          say(kf, pick(tekst.lijst(kf.zegt)), 3);
         }
         if (d < 60) K.piep = (K.piep || 0) - dt;
         if (K.piep < 0 && d < 30) {
