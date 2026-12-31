@@ -1,5 +1,9 @@
 {
   "formaat": 1,
   "id": "nieuwegein",
-  "versie": "2.3.4"
+  "versie": "2.3.4",
+  "eigen": {
+    "versie": "2.3.4",
+    "grootte": 605706317
+  }
 }
