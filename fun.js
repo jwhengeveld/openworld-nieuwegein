@@ -141,7 +141,7 @@ G.ev = (n, a) => {
     if (views.size > 2) egg('drie');
   } else if (n === 'sprong') {
     if (a >= 5) {
-      ui.toast(tekst(a > 22 ? 'sprong.ver' : a > 12 ? 'sprong.mooi' : 'sprong.kort', { m: a.toFixed(0) }));
+      ui.toast(tekst(a > 22 ? 'sprong.ver' : a > 12 ? 'sprong.mooi' : 'sprong.kort', { m: a.toFixed(0) }), 'sprong');
       addMoney(Math.round(a / 2));
     }
     if (a >= 12) egg('sprong');
