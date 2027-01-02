@@ -1,7 +1,7 @@
 {
   "id": "nieuwegein",
   "naam": "Nieuwegein",
-  "versie": "2.3.5",
+  "versie": "2.3.6",
   "engineMin": "2.4.1",
   "bron": "nl",
   "rijdt": "rechts",
@@ -45,6 +45,10 @@
   "code": "stad.js",
   "hal": "dak.js",
   "gaten": {
+    "dingen": {
+      "bank": [[-18, 16, -70, -38]],
+      "lamp": [[14, 16.1, -58, -45]]
+    },
     "perron": [
       [
         -377.67,

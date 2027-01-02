@@ -9,7 +9,7 @@
   "beschrijvingen": {
     "en": "All of Nieuwegein at full scale, with Cityplaza, Fort Jutphaas, Vreeswijk, trams 20 and 21 and live data."
   },
-  "versie": "2.3.5",
+  "versie": "2.3.6",
   "engineMin": "2.4.1",
   "engineMax": "3.0.0",
   "maker": {
@@ -35,7 +35,7 @@
   },
   "extra": {},
   "aantalBestanden": 710,
-  "totaalBytes": 101093080,
+  "totaalBytes": 101093255,
   "bestanden": [
     { "pad": "bakens.js", "grootte": 34578, "hash": "fe1db473322badaf5ab467325b905e8ae0ed5473df2977b5d1158965ef21634e" },
     { "pad": "buurt.js", "grootte": 20677, "hash": "be7d8ddd04e7768970f6b47918125404675528de25bc52beb5c55682a6ffeeb3" },
@@ -740,9 +740,9 @@
     { "pad": "molen.js", "grootte": 23583, "hash": "91bc3224d69407a0a8f96eccbebfdfcbe1b9a32018b73cbc0715adbd496106ca" },
     { "pad": "omroep.js", "grootte": 3363, "hash": "508f3aa18be9554c5c2489b021d5cb104e4c59acc45c127ceb33a87ef723bad0" },
     { "pad": "plaza.js", "grootte": 89271, "hash": "cb8a2b90936d066b141d16fb36a99497311393a471d343d03fca362adf68549b" },
-    { "pad": "plein.js", "grootte": 21068, "hash": "dd94a007a5d0ddb6ecf73523110c6af1436f1011cd92f996a3fb31af21acd8a8" },
+    { "pad": "plein.js", "grootte": 21146, "hash": "cef9a5197a75c295c8a8c813c07ddbe6618e6ca661e7cb046180c05c8618881e" },
     { "pad": "stad.js", "grootte": 1908, "hash": "203c2de0f6081a8514ba96bcafededd9d876589d52b233c31e3c2283a60c788f" },
-    { "pad": "stad.json", "grootte": 55543, "hash": "e5075cc29f6ebeb15d053e4172b5468d1ba5d9e25a7d7e8e72da3a20129504f7" },
+    { "pad": "stad.json", "grootte": 55640, "hash": "82bff518f7d83428a928f306eff649b2844248b661b37f032faece0dbccd941e" },
     { "pad": "stadtekst.js", "grootte": 2204, "hash": "4182a583e0f797b3c36cd0070de6a889f40a0c3756fe0093be16dc5a2757042b" },
     { "pad": "taal/en.js", "grootte": 51006, "hash": "39134c1327e08ec018b532faf2749c2279a49d271994b47d5ca6a6c7c2c9e0c2" },
     { "pad": "taal/index.js", "grootte": 271, "hash": "1ad4882492aa36a4549acdfe5542957f649071dacd4102a8fde6f65554a1de85" },

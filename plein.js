@@ -16,7 +16,7 @@ const Z_N = -70.0; // noordelijke rand (bovenplein 2,72 -> 3,74 m)
 const Z_SN = -68.2; // bovenkant noordtrap
 const Z_L0 = -58.5; // voet noordtrap / noordrand lagere kuil
 const Z_L1 = -40.4; // zuidelijke keerwand / winkelpui beneden / balustrade
-const Z_S = -38.0; // zuidelijke rand (bovenplein 2,80 -> 3,76 m, vrij van Xenos op -35,6)
+const Z_S = -38.0; // zuidelijke rand (bovenplein 2,80 -> 3,76 m, vrij van de winkel op -35,6)
 
 const Y_LOW = -0.96; // vloer van de kuil (exact uit AHN)
 const Y_WEST = 2.72;
@@ -128,12 +128,24 @@ function schuinVlak(b, p0, p1, p2, p3, col, rough = 0.85) {
     );
 }
 
-/** Voeg een plantenbak met groenstruik toe op hoogte y. */
-function voegPlanter(b, x, y, z, w = 1.6, d = 1.6, h = 0.72, houtBak = true, struikH = 1.05, zaad = 1) {
+/** Voeg een plantenbak met groenstruik toe op hoogte y; voet = zo ver loopt de bak naar beneden door, voor een bak op de treden */
+function voegPlanter(
+  b,
+  x,
+  y,
+  z,
+  w = 1.6,
+  d = 1.6,
+  h = 0.72,
+  houtBak = true,
+  struikH = 1.05,
+  zaad = 1,
+  voet = houtBak ? 0.5 : 0
+) {
   b.col(houtBak ? HOUT : STEEN_STOOT)
     .mat(0.8)
-    .at(x, y + h / 2, z)
-    .box(w, h, d);
+    .at(x, y + (h - voet) / 2, z)
+    .box(w, h + voet, d);
   b.col(houtBak ? [0.28, 0.18, 0.1] : STEEN_LICHT)
     .mat(0.75)
     .at(x, y + h + 0.03, z)
@@ -157,17 +169,16 @@ function voegPlanter(b, x, y, z, w = 1.6, d = 1.6, h = 0.72, houtBak = true, str
   }
 }
 
-/** Voeg een houten zitbankje toe op een traptrede. */
+/** houten zitbank zonder leuning op zithoogte, langs een trede of op de vloer */
 function voegTrapBank(b, x, y, z, len, langs = 'x') {
+  const zet = (u, h, v) => (langs === 'x' ? b.at(x + u, y + h, z + v) : b.at(x + v, y + h, z + u)),
+    maat = (l, h, d) => (langs === 'x' ? [l, h, d] : [d, h, l]);
   b.col(HOUT).mat(0.68);
-  if (langs === 'x') {
-    for (const dz of [-0.14, 0, 0.14]) b.at(x, y + 0.11, z + dz).box(len, 0.045, 0.11);
-    b.col(STAAL).mat(0.45, 0.5);
-    for (const dx of [-len / 2 + 0.25, 0, len / 2 - 0.25]) b.at(x + dx, y + 0.045, z).box(0.06, 0.09, 0.44);
-  } else {
-    for (const dx of [-0.14, 0, 0.14]) b.at(x + dx, y + 0.11, z).box(0.11, 0.045, len);
-    b.col(STAAL).mat(0.45, 0.5);
-    for (const dz of [-len / 2 + 0.25, 0, len / 2 - 0.25]) b.at(x, y + 0.045, z + dz).box(0.44, 0.09, 0.06);
+  for (const v of [-0.14, 0, 0.14]) zet(0, 0.43, v).box(...maat(len, 0.05, 0.12));
+  b.col(STAAL).mat(0.45, 0.5);
+  for (const u of [-len / 2 + 0.3, 0, len / 2 - 0.3]) {
+    zet(u, 0.38, 0).box(...maat(0.06, 0.05, 0.38));
+    for (const v of [-0.14, 0.14]) zet(u, 0.18, v).box(...maat(0.05, 0.36, 0.05));
   }
 }
 
@@ -258,7 +269,7 @@ export async function buildPlein(sc) {
     .at(X_L1 + 0.22, Y_EAST - 0.08, (Z_SN + Z_L1) / 2)
     .box(0.56, 0.18, Z_L1 - Z_SN + 0.6);
 
-  // 3. Zuidelijke keerwand met lagere winkelpui-galerij (zoals onder Xenos/Pets Place in Street View)
+  // 3. Zuidelijke keerwand met lagere winkelpui-galerij
   // Westelijke helft van zuidwand (dicht beton met reliëf-voegen naast de westtrap)
   b.col(BETON).mat(0.84);
   blok(X_W - 0.3, X_L0, Y_LOW - 0.3, 2.86, Z_L1, Z_L1 + 0.45);
@@ -360,10 +371,10 @@ export async function buildPlein(sc) {
       .box(X_L1 - xStart, 0.06, zFront - zBack + 0.05);
   }
 
-  // Geïntegreerde houten zitbankjes op de treden (zoals in Street View)
+  // Geïntegreerde houten zitbanken langs de treden
   voegTrapBank(b, 1.5, stY(4), Z_L0 - 4 * dzN - 0.25, 4.6, 'x');
-  voegTrapBank(b, 8.2, stY(9), Z_L0 - 9 * dzN - 0.25, 4.6, 'x');
-  voegTrapBank(b, X_L0 - 5 * dxW - 0.22, stY(5), -48.5, 4.4, 'z');
+  voegTrapBank(b, 6.2, stY(9), Z_L0 - 9 * dzN - 0.25, 4.6, 'x');
+  voegTrapBank(b, X_L0 - 5 * dxW - 0.22, stY(5), -48.1, 3.0, 'z');
   voegTrapBank(b, X_L0 - 11 * dxW - 0.22, stY(11), -52.5, 3.8, 'z');
 
   // Strakke zwarte stalen trapleuningen (west, hoek en noord)
