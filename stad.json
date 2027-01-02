@@ -1,337 +1,2725 @@
 {
   "id": "nieuwegein",
   "naam": "Nieuwegein",
-  "versie": "2.3.4",
+  "versie": "2.3.5",
   "engineMin": "2.4.1",
   "bron": "nl",
   "rijdt": "rechts",
   "dichtheid": 2800,
-  "lagen": ["borden", "drukte", "kleurkaarten", "spelfotos", "weg", "snelweg", "kleinfoto"],
+  "lagen": [
+    "borden",
+    "drukte",
+    "kleurkaarten",
+    "spelfotos",
+    "weg",
+    "snelweg",
+    "kleinfoto"
+  ],
   "inwoner": "Geiner",
-  "schepenNamen": ["NIEUWE ZORG", "GEERTRUIDA", "ZONDER HAAST", "VREESWIJK I", "DE JONGE JUTPHAAS", "NOG EVEN DOOR", "HOOP OP KOFFIE", "MERWESTEIN"],
+  "schepenNamen": [
+    "NIEUWE ZORG",
+    "GEERTRUIDA",
+    "ZONDER HAAST",
+    "VREESWIJK I",
+    "DE JONGE JUTPHAAS",
+    "NOG EVEN DOOR",
+    "HOOP OP KOFFIE",
+    "MERWESTEIN"
+  ],
   "taal": "nl",
-  "rd": [134253,448872],
-  "plek": [52.0286,5.0869],
-  "venster": {"x":-2500,"z":-4000,"w":6000,"h":7750},
+  "rd": [
+    134253,
+    448872
+  ],
+  "plek": [
+    52.0286,
+    5.0869
+  ],
+  "venster": {
+    "x": -2500,
+    "z": -4000,
+    "w": 6000,
+    "h": 7750
+  },
   "tegel": 250,
   "code": "stad.js",
   "hal": "dak.js",
   "gaten": {
-    "perron": [[-377.67,-94.18,-369.99,-78.79,1.67,1.75,4.45],
-      [-369.99,-78.79,-362.3,-63.4,1.5,1.75,4.45],
-      [-362.3,-63.4,-354.61,-48.02,1.44,1.75,4.45],
-      [-354.61,-48.02,-346.93,-32.63,1.41,1.75,4.45],
-      [-346.93,-32.63,-339.24,-17.24,1.35,1.75,4.45],
-      [261.28,1722.95,257.86,1740.01,2.91,1.5,4.2],
-      [257.86,1740.01,254.34,1757.05,2.98,1.5,4.2],
-      [254.34,1757.05,250.63,1774.04,3.04,1.5,4.2],
-      [250.63,1774.04,246.32,1790.9,3.06,1.5,4.2],
-      [246.32,1790.9,242.26,1807.82,3.07,1.5,4.2],
-      [248.12,1800.21,251.68,1784.82,3.13,1.75,4.45],
-      [251.68,1784.82,255.25,1769.43,3.13,1.75,4.45],
-      [255.25,1769.43,258.84,1754.04,3.13,1.75,4.45],
-      [258.84,1754.04,262.42,1738.65,3.12,1.75,4.45],
-      [262.42,1738.65,265.43,1723.14,3.09,1.75,4.45],
-      [-335.17,-19.9,-342.85,-35.29,1.24,1.5,4.45],
-      [-342.85,-35.29,-350.53,-50.68,1.32,1.5,4.45],
-      [-350.53,-50.68,-358.21,-66.07,1.38,1.5,4.45],
-      [-358.21,-66.07,-365.89,-81.46,1.4,1.5,4.45],
-      [-365.89,-81.46,-373.75,-96.75,1.42,1.5,4.45],
-      [-371.18,249.76,-378.26,263.92,1.38,1.5,3.95],
-      [-378.26,263.92,-386.21,277.61,1.37,1.5,3.95],
-      [-386.21,277.61,-394.15,291.31,1.35,1.5,3.95],
-      [-394.15,291.31,-402.1,305,1.34,1.5,3.95],
-      [-402.1,305,-410.03,318.7,1.32,1.5,3.95],
-      [-410.03,318.7,-418.07,332.34,1.3,1.5,3.95],
-      [-737.38,766.28,-743.79,780.03,1.46,1.75,4.45],
-      [-743.79,780.03,-750.2,793.77,1.42,1.75,4.45],
-      [-750.2,793.77,-756.57,807.54,1.4,1.75,4.45],
-      [-756.57,807.54,-762.92,821.31,1.37,1.75,4.45],
-      [-762.92,821.31,-769.33,835.06,1.35,1.75,4.45],
-      [-769.33,835.06,-775.74,848.8,1.34,1.75,4.45],
-      [-771.8,848.76,-765.44,835,1.35,1.5,4.45],
-      [-765.44,835,-759.06,821.24,1.37,1.5,4.45],
-      [-759.06,821.24,-752.65,807.49,1.38,1.5,4.45],
-      [-752.65,807.49,-746.26,793.73,1.4,1.5,4.45],
-      [-746.26,793.73,-739.9,779.97,1.41,1.5,4.45],
-      [-739.9,779.97,-733.55,766.2,1.45,1.5,4.45],
-      [-413.81,333.53,-405.83,319.85,1.3,1.5,4.2],
-      [-405.83,319.85,-397.91,306.15,1.31,1.5,4.2],
-      [-397.91,306.15,-389.98,292.44,1.33,1.5,4.2],
-      [-389.98,292.44,-382.06,278.73,1.35,1.5,4.2],
-      [-382.06,278.73,-374.15,265.01,1.37,1.5,4.2],
-      [-374.15,265.01,-366.81,251,1.4,1.5,4.2]],
-    "binnengevel": {"vak":[[-322,-62,-110.7,-99.5],[-189.5,-178,-187,-120],[-191,-177.5,-100,-79],[-292,-276,-102,-75]],"rond":[[-184.6,-103.5,30,-99]],"kelder":[[-192.8,-174.8,-129.8,-111.8]]},
-    "hekopening": [[-179.9,-170.1,-18,2.5,3.4],[-116.5,-107.5,-134.5,-112,3.4]],
-    "grond": [[-129.55,-120.45,-18,2],[-262.25,-253.75,-18,3],[70.6,94.2,-47.6,-39.5],[84.5,94.2,-39.51,-33.4],[84.5,87.75,-33.41,-12],[70.6,87.7,-39.51,-24,4.45]],
-    "pand": [[-192,-175.6,-128.6,-113,2.7],[-129.55,-120.45,-18.5,2,4.1],[-262.25,-253.75,-18.5,3,4.1]],
-    "hek": [[84.5,94.2,-47.6,-33.6],[1013,1030,-1066.6,-1056.3],[1026,1037.5,-1093,-1079.8],[1037.2,1039.3,-1079.6,-1067.9],[1036,1039.5,-1106.5,-1094],[1098.5,1103.2,-1004.6,-1002.8],[1070.1,1071,-992.6,-988]],
-    "eigen": [[1035.6,1058.6,-1102.8,-1071.6],[1059.6,1076.5,-1023.5,-1009],[1119.2,1129.2,-1186.2,-1173.2],[1101,1110.8,-1006.1,-993.7],[1062.8,1081.2,-992.7,-973.5]],
-    "ingericht": [[1019,1060,-1105,-1062],[1054,1092,-1041,-1018.5]],
-    "holte": [[-266.5,-107.5,-113.5,-17.5,-1.55,2.25],[-130.5,-119.5,-18.5,3.5,-1.55,2.25],[-263,-253,-18.5,4.5,-1.55,2.25],[70.6,87.7,-47.4,-24,0.93,4.15],[1039.6,1056.9,-1095.4,-1077.4,1.98,4.45]]
+    "perron": [
+      [
+        -377.67,
+        -94.18,
+        -369.99,
+        -78.79,
+        1.67,
+        1.75,
+        4.45
+      ],
+      [
+        -369.99,
+        -78.79,
+        -362.3,
+        -63.4,
+        1.5,
+        1.75,
+        4.45
+      ],
+      [
+        -362.3,
+        -63.4,
+        -354.61,
+        -48.02,
+        1.44,
+        1.75,
+        4.45
+      ],
+      [
+        -354.61,
+        -48.02,
+        -346.93,
+        -32.63,
+        1.41,
+        1.75,
+        4.45
+      ],
+      [
+        -346.93,
+        -32.63,
+        -339.24,
+        -17.24,
+        1.35,
+        1.75,
+        4.45
+      ],
+      [
+        261.28,
+        1722.95,
+        257.86,
+        1740.01,
+        2.91,
+        1.5,
+        4.2
+      ],
+      [
+        257.86,
+        1740.01,
+        254.34,
+        1757.05,
+        2.98,
+        1.5,
+        4.2
+      ],
+      [
+        254.34,
+        1757.05,
+        250.63,
+        1774.04,
+        3.04,
+        1.5,
+        4.2
+      ],
+      [
+        250.63,
+        1774.04,
+        246.32,
+        1790.9,
+        3.06,
+        1.5,
+        4.2
+      ],
+      [
+        246.32,
+        1790.9,
+        242.26,
+        1807.82,
+        3.07,
+        1.5,
+        4.2
+      ],
+      [
+        248.12,
+        1800.21,
+        251.68,
+        1784.82,
+        3.13,
+        1.75,
+        4.45
+      ],
+      [
+        251.68,
+        1784.82,
+        255.25,
+        1769.43,
+        3.13,
+        1.75,
+        4.45
+      ],
+      [
+        255.25,
+        1769.43,
+        258.84,
+        1754.04,
+        3.13,
+        1.75,
+        4.45
+      ],
+      [
+        258.84,
+        1754.04,
+        262.42,
+        1738.65,
+        3.12,
+        1.75,
+        4.45
+      ],
+      [
+        262.42,
+        1738.65,
+        265.43,
+        1723.14,
+        3.09,
+        1.75,
+        4.45
+      ],
+      [
+        -335.17,
+        -19.9,
+        -342.85,
+        -35.29,
+        1.24,
+        1.5,
+        4.45
+      ],
+      [
+        -342.85,
+        -35.29,
+        -350.53,
+        -50.68,
+        1.32,
+        1.5,
+        4.45
+      ],
+      [
+        -350.53,
+        -50.68,
+        -358.21,
+        -66.07,
+        1.38,
+        1.5,
+        4.45
+      ],
+      [
+        -358.21,
+        -66.07,
+        -365.89,
+        -81.46,
+        1.4,
+        1.5,
+        4.45
+      ],
+      [
+        -365.89,
+        -81.46,
+        -373.75,
+        -96.75,
+        1.42,
+        1.5,
+        4.45
+      ],
+      [
+        -371.18,
+        249.76,
+        -378.26,
+        263.92,
+        1.38,
+        1.5,
+        3.95
+      ],
+      [
+        -378.26,
+        263.92,
+        -386.21,
+        277.61,
+        1.37,
+        1.5,
+        3.95
+      ],
+      [
+        -386.21,
+        277.61,
+        -394.15,
+        291.31,
+        1.35,
+        1.5,
+        3.95
+      ],
+      [
+        -394.15,
+        291.31,
+        -402.1,
+        305,
+        1.34,
+        1.5,
+        3.95
+      ],
+      [
+        -402.1,
+        305,
+        -410.03,
+        318.7,
+        1.32,
+        1.5,
+        3.95
+      ],
+      [
+        -410.03,
+        318.7,
+        -418.07,
+        332.34,
+        1.3,
+        1.5,
+        3.95
+      ],
+      [
+        -737.38,
+        766.28,
+        -743.79,
+        780.03,
+        1.46,
+        1.75,
+        4.45
+      ],
+      [
+        -743.79,
+        780.03,
+        -750.2,
+        793.77,
+        1.42,
+        1.75,
+        4.45
+      ],
+      [
+        -750.2,
+        793.77,
+        -756.57,
+        807.54,
+        1.4,
+        1.75,
+        4.45
+      ],
+      [
+        -756.57,
+        807.54,
+        -762.92,
+        821.31,
+        1.37,
+        1.75,
+        4.45
+      ],
+      [
+        -762.92,
+        821.31,
+        -769.33,
+        835.06,
+        1.35,
+        1.75,
+        4.45
+      ],
+      [
+        -769.33,
+        835.06,
+        -775.74,
+        848.8,
+        1.34,
+        1.75,
+        4.45
+      ],
+      [
+        -771.8,
+        848.76,
+        -765.44,
+        835,
+        1.35,
+        1.5,
+        4.45
+      ],
+      [
+        -765.44,
+        835,
+        -759.06,
+        821.24,
+        1.37,
+        1.5,
+        4.45
+      ],
+      [
+        -759.06,
+        821.24,
+        -752.65,
+        807.49,
+        1.38,
+        1.5,
+        4.45
+      ],
+      [
+        -752.65,
+        807.49,
+        -746.26,
+        793.73,
+        1.4,
+        1.5,
+        4.45
+      ],
+      [
+        -746.26,
+        793.73,
+        -739.9,
+        779.97,
+        1.41,
+        1.5,
+        4.45
+      ],
+      [
+        -739.9,
+        779.97,
+        -733.55,
+        766.2,
+        1.45,
+        1.5,
+        4.45
+      ],
+      [
+        -413.81,
+        333.53,
+        -405.83,
+        319.85,
+        1.3,
+        1.5,
+        4.2
+      ],
+      [
+        -405.83,
+        319.85,
+        -397.91,
+        306.15,
+        1.31,
+        1.5,
+        4.2
+      ],
+      [
+        -397.91,
+        306.15,
+        -389.98,
+        292.44,
+        1.33,
+        1.5,
+        4.2
+      ],
+      [
+        -389.98,
+        292.44,
+        -382.06,
+        278.73,
+        1.35,
+        1.5,
+        4.2
+      ],
+      [
+        -382.06,
+        278.73,
+        -374.15,
+        265.01,
+        1.37,
+        1.5,
+        4.2
+      ],
+      [
+        -374.15,
+        265.01,
+        -366.81,
+        251,
+        1.4,
+        1.5,
+        4.2
+      ]
+    ],
+    "binnengevel": {
+      "vak": [
+        [
+          -322,
+          -62,
+          -110.7,
+          -99.5
+        ],
+        [
+          -189.5,
+          -178,
+          -187,
+          -120
+        ],
+        [
+          -191,
+          -177.5,
+          -100,
+          -79
+        ],
+        [
+          -292,
+          -276,
+          -102,
+          -75
+        ]
+      ],
+      "rond": [
+        [
+          -184.6,
+          -103.5,
+          30,
+          -99
+        ]
+      ],
+      "kelder": [
+        [
+          -192.8,
+          -174.8,
+          -129.8,
+          -111.8
+        ]
+      ]
+    },
+    "hekopening": [
+      [
+        -179.9,
+        -170.1,
+        -18,
+        2.5,
+        3.4
+      ],
+      [
+        -116.5,
+        -107.5,
+        -134.5,
+        -112,
+        3.4
+      ]
+    ],
+    "grond": [
+      [
+        -129.55,
+        -120.45,
+        -18,
+        2
+      ],
+      [
+        -262.25,
+        -253.75,
+        -18,
+        3
+      ],
+      [
+        70.6,
+        94.2,
+        -47.6,
+        -39.5
+      ],
+      [
+        84.5,
+        94.2,
+        -39.51,
+        -33.4
+      ],
+      [
+        84.5,
+        87.75,
+        -33.41,
+        -12
+      ],
+      [
+        70.6,
+        87.7,
+        -39.51,
+        -24,
+        4.45
+      ],
+      [
+        -18.0,
+        16.0,
+        -70.0,
+        -38.0
+      ]
+    ],
+    "pand": [
+      [
+        -192,
+        -175.6,
+        -128.6,
+        -113,
+        2.7
+      ],
+      [
+        -129.55,
+        -120.45,
+        -18.5,
+        2,
+        4.1
+      ],
+      [
+        -262.25,
+        -253.75,
+        -18.5,
+        3,
+        4.1
+      ]
+    ],
+    "hek": [
+      [
+        84.5,
+        94.2,
+        -47.6,
+        -33.6
+      ],
+      [
+        1013,
+        1030,
+        -1066.6,
+        -1056.3
+      ],
+      [
+        1026,
+        1037.5,
+        -1093,
+        -1079.8
+      ],
+      [
+        1037.2,
+        1039.3,
+        -1079.6,
+        -1067.9
+      ],
+      [
+        1036,
+        1039.5,
+        -1106.5,
+        -1094
+      ],
+      [
+        1098.5,
+        1103.2,
+        -1004.6,
+        -1002.8
+      ],
+      [
+        1070.1,
+        1071,
+        -992.6,
+        -988
+      ],
+      [
+        -18.0,
+        16.0,
+        -70.0,
+        -38.0
+      ]
+    ],
+    "eigen": [
+      [
+        1035.6,
+        1058.6,
+        -1102.8,
+        -1071.6
+      ],
+      [
+        1059.6,
+        1076.5,
+        -1023.5,
+        -1009
+      ],
+      [
+        1119.2,
+        1129.2,
+        -1186.2,
+        -1173.2
+      ],
+      [
+        1101,
+        1110.8,
+        -1006.1,
+        -993.7
+      ],
+      [
+        1062.8,
+        1081.2,
+        -992.7,
+        -973.5
+      ]
+    ],
+    "ingericht": [
+      [
+        1019,
+        1060,
+        -1105,
+        -1062
+      ],
+      [
+        1054,
+        1092,
+        -1041,
+        -1018.5
+      ],
+      [
+        -18.0,
+        16.0,
+        -70.0,
+        -38.0
+      ]
+    ],
+    "holte": [
+      [
+        -266.5,
+        -107.5,
+        -113.5,
+        -17.5,
+        -1.55,
+        2.25
+      ],
+      [
+        -130.5,
+        -119.5,
+        -18.5,
+        3.5,
+        -1.55,
+        2.25
+      ],
+      [
+        -263,
+        -253,
+        -18.5,
+        4.5,
+        -1.55,
+        2.25
+      ],
+      [
+        70.6,
+        87.7,
+        -47.4,
+        -24,
+        0.93,
+        4.15
+      ],
+      [
+        1039.6,
+        1056.9,
+        -1095.4,
+        -1077.4,
+        1.98,
+        4.45
+      ]
+    ]
   },
-  "markt": {"x":44.5,"z":35,"n":7,"stap":4.95,"half":3.95},
+  "markt": {
+    "x": 44.5,
+    "z": 35,
+    "n": 7,
+    "stap": 4.95,
+    "half": 3.95
+  },
   "schepen": [
-    [1669.9,1533.3,0.84,1.284],
-    [1608.2,2339.5,null,-1.836],
-    [1505.7,1894,null,1.21],
-    [2094.7,671.1,null,-1.7]
+    [
+      1669.9,
+      1533.3,
+      0.84,
+      1.284
+    ],
+    [
+      1608.2,
+      2339.5,
+      null,
+      -1.836
+    ],
+    [
+      1505.7,
+      1894,
+      null,
+      1.21
+    ],
+    [
+      2094.7,
+      671.1,
+      null,
+      -1.7
+    ]
   ],
   "depots": [
-    ["Cityplaza",-190,60],
-    ["het Muntplein",-590,-1500]
+    [
+      "Cityplaza",
+      -190,
+      60
+    ],
+    [
+      "het Muntplein",
+      -590,
+      -1500
+    ]
   ],
   "fietsrondes": [
-    ["best","Rondje Oudegein",[[44,60],[-50,330],[-150,590],[-222,740],[0,900],[143,670],[60,300],[44,60]],"door de stad en het park"],
-    ["best2","Ronde van de Bazuin",[[40,-1584],[190,-1700],[-60,-1790],[-420,-1700],[-560,-1500],[-250,-1330],[72,-1318],[330,-1290],[240,-1500],[40,-1584]],"rond de Bazuinlaan en door Park Kokkebogaard"]
+    [
+      "best",
+      "Rondje Oudegein",
+      [
+        [
+          44,
+          60
+        ],
+        [
+          -50,
+          330
+        ],
+        [
+          -150,
+          590
+        ],
+        [
+          -222,
+          740
+        ],
+        [
+          0,
+          900
+        ],
+        [
+          143,
+          670
+        ],
+        [
+          60,
+          300
+        ],
+        [
+          44,
+          60
+        ]
+      ],
+      "door de stad en het park"
+    ],
+    [
+      "best2",
+      "Ronde van de Bazuin",
+      [
+        [
+          40,
+          -1584
+        ],
+        [
+          190,
+          -1700
+        ],
+        [
+          -60,
+          -1790
+        ],
+        [
+          -420,
+          -1700
+        ],
+        [
+          -560,
+          -1500
+        ],
+        [
+          -250,
+          -1330
+        ],
+        [
+          72,
+          -1318
+        ],
+        [
+          330,
+          -1290
+        ],
+        [
+          240,
+          -1500
+        ],
+        [
+          40,
+          -1584
+        ]
+      ],
+      "rond de Bazuinlaan en door Park Kokkebogaard"
+    ]
   ],
   "plekken": [
-    ["stadhuis","Stadshuis",44,38,48,"Ontworpen door het Deense bureau 3XN en klaar sinds 2011. De buitenste glasgevel is bedrukt met geometrische figuren in blauw en grijs. Binnen liggen vijf verdiepingen rond een atrium, met onder meer de bibliotheek. Dit is het middelpunt van de kaart."],
-    ["kom","Theater DE KOM",62,84,34,"Stadstheater en kunstencentrum aan het Stadsplein. In de basisregistratie staat 2012 als bouwjaar."],
-    ["cityplaza","Cityplaza",-130,-20,45,"Het overdekte winkelhart van de stad, met volgens de exploitant zo’n 167 winkels en 7,6 miljoen bezoekers per jaar. Dit deel is van 1983. Hier haal je de pakketten op."],
-    ["tramcentrum","Tramhalte Stadscentrum",-393,-123,32,"Hier stoppen lijn 20 en lijn 21. Wacht even: elke paar minuten komt er een tram langs. Je kunt meerijden, of naar voren lopen en zelf rijden."],
-    ["ziekenhuis","St. Antonius Ziekenhuis",-190,235,60,"Een van de grootste gebouwen op deze kaart. De oudste delen zijn van 1982, de nieuwste van na 2020."],
-    ["oudegein","Huis Oudegein",143,660,42,"Landhuis in het park, bouwjaar 1875 volgens de BAG. De naam herinnert aan het stadje Geyn, dat in 1295 stadsrechten kreeg en in 1333 werd verwoest."],
-    ["warsenhoeck","Museum Warsenhoeck",-150,588,36,"Een boerderij uit 1650 volgens de BAG, en daarmee een van de oudste panden op deze kaart."],
-    ["molen","Oudegeinse molen",-228,716,36,"Een wipwatermolen uit 1667 volgens de BAG. Het groene huis draait met de staart naar de wind, het scheprad maalde het water uit de polder."],
-    ["sluis","Sluis Van der Steen",-407,523,36,"Sluis in de Doorslag, het water dat dwars door de stad loopt."],
-    ["batavier","De Batavier",391,-580,40,"Voormalige stoomkorenmolen aan het water. De delen van het pand zijn van 1603, 1917 en 1991."],
-    ["emmaus","Emmaüskerk",-361,122,34,"Kerk uit 1980, vlak bij de tramhalte."],
-    ["merwestein","Sporthal en zwembad Merwestein",480,184,45,"Sport- en zwemcomplex uit 1979, met een deel uit 1995."],
-    ["park","Park Oudegein",-1,900,55,"Het grote groen tussen de stad en Vreeswijk. De bomen staan hier op hun echte plek: ingemeten door de gemeente of afgeleid uit hoogtemetingen."],
-    ["toren","Hoogste punt",82,101,26,"Woontoren uit 2025. Met bijna zeventig meter het hoogste gebouw op deze kaart."],
-    ["bazuinlaan","Bazuinlaan",40,-1584,70,"In deze buurt heten de straten naar muziekinstrumenten: de Fagotlaan, Tubalaan, Paukenlaan en Triangel liggen om de hoek. Vrijwel alle huizen aan de Bazuinlaan zijn volgens de BAG van 1977."],
-    ["kokkebogaard","Park Kokkebogaard",72,-1318,60,"Het park tussen de muziekbuurt en het oude Jutphaas, met water, gras en een route om te fietsen."],
-    ["muntplein","Winkelcentrum Muntplein",-582,-1544,45,"Winkelcentrum van Batau-Noord, uit 1983 volgens de BAG. De straten eromheen klinken rijk: Dukatenburg, Souvereinburg en Penningburg. Hier haal je ook pakketten op."],
-    ["nikolaas","Nikolaaskerk",747,-1321,48,"Neogotische kerk uit 1875 van architect Alfred Tepe. De toren is het baken van het oude Jutphaas."],
-    ["dorpskerk","Dorpskerk Jutphaas",604,-1118,34,"De kerk midden in het oude dorp Jutphaas, volgens de BAG uit 1829."],
-    ["rijnhuizen","Kasteel Rijnhuizen",896,-1043,55,"Kasteel met een gracht eromheen. Het huis staat in de BAG met bouwjaar 1637 en is ruim achttien meter hoog."],
-    ["fort","Fort Jutphaas",1034,-1087,55,"Een fort van de Nieuwe Hollandse Waterlinie, met in de BAG bouwjaar 1850. De vijand kwam nooit, de terrasgasten wel."],
-    ["plofsluis","Plofsluis",1995,-742,95,"Betonnen bakken vol puin boven het Amsterdam-Rijnkanaal. Bij oorlog zou de bodem worden opgeblazen, zodat het kanaal dichtviel en de Waterlinie vol water bleef. Het is nooit gebeurd."],
-    ["vreeswijk","Vreeswijk",547,2239,60,"Het oude schippersdorp aan de Lek. Vreeswijk en Jutphaas werden in 1971 samen Nieuwegein."],
-    ["museumwerf","Museumwerf Vreeswijk",893,2157,48,"Een werf waar oude binnenvaartschepen liggen en worden opgeknapt."],
-    ["beatrix","Prinses Beatrixsluis",1869,1450,110,"De grote schutsluis tussen de Lek en het Lekkanaal. Sinds 2019 zijn er drie kolken."],
-    ["oudesluis","Oude Sluis Vreeswijk",758,2560,42,"Hier lagen schippers te wachten op hun beurt. Nu wacht iedereen op het terras op zijn bestelling."],
-    ["koninginnensluis","Koninginnensluis",560,2347,46,"De sluis tussen het Merwedekanaal en de Lek, vlak naast het oude dorp."],
-    ["dorpskerkvreeswijk","Dorpskerk Vreeswijk",631,2665,32,"De kerk van het schippersdorp, volgens de BAG uit 1682."],
-    ["lek","Lekboulevard",125,2712,55,"Hier houdt Nieuwegein op en begint de Lek. Aan de overkant ligt Vianen."],
-    ["hoogzandveld","Winkelcentrum Hoogzandveld",0,2468,45,"Buurtwinkels uit 1977 volgens de BAG. Hoog is het niet, zand ligt er ook niet."],
-    ["galecop","Winkelcentrum Galecop",-200,-2852,48,"Uit 1997 volgens de BAG. De straten eromheen zijn genoemd naar politici: Thorbecke, Kuyper, Colijn, Schermerhorn en Gerbrandy."],
-    ["galecopperbrug","Galecopperbrug",865,-3590,120,"De tuibrug van de A12 over het Amsterdam-Rijnkanaal. De vier pylonen steken zo’n dertig meter boven de weg uit."],
-    ["batterijen","Fort De Batterijen",2159,-1160,65,"Verdedigingswerk van de Nieuwe Hollandse Waterlinie, aan de overkant van het kanaal bij de Plofsluis."],
-    ["downunder","Down Under",2714,-2345,75,"Strand en waterskibaan aan de Laagravense plas. Australië in het klein, zonder krokodillen."],
-    ["windmolens","Windmolens bij het Klooster",2543,1175,150,"Torens van ruim honderd meter met wieken van vierenveertig meter. Zo weet je in heel Nieuwegein waar de wind vandaan komt."],
-    ["zuid","Eindpunt Nieuwegein-Zuid",100,2372,45,"Verder gaat lijn 20 niet. De tram maakt hier kop en rijdt terug naar Utrecht. Jij mag voorin zitten."],
-    ["garage","Parkeergarage P1 Cityplaza",-175,-62,34,"Ondergrondse parkeergarage onder Cityplaza met 770 plaatsen, kleurzones A–D, twee inritten met slagbomen en directe liften naar het winkelcentrum en de Markt."],
-    ["fietspomp","Fietsenstalling De Fietspomp",84,-57,24,"Overdekte gratis fietsenstalling aan de Lantaarnstede naast het Stadshuis en Theater DE KOM, met dubbellaags rekken, e-bike laadpunten en fietspomp."]
+    [
+      "stadhuis",
+      "Stadshuis",
+      44,
+      38,
+      48,
+      "Ontworpen door het Deense bureau 3XN en klaar sinds 2011. De buitenste glasgevel is bedrukt met geometrische figuren in blauw en grijs. Binnen liggen vijf verdiepingen rond een atrium, met onder meer de bibliotheek. Dit is het middelpunt van de kaart."
+    ],
+    [
+      "kom",
+      "Theater DE KOM",
+      62,
+      84,
+      34,
+      "Stadstheater en kunstencentrum aan het Stadsplein. In de basisregistratie staat 2012 als bouwjaar."
+    ],
+    [
+      "cityplaza",
+      "Cityplaza",
+      -130,
+      -20,
+      45,
+      "Het overdekte winkelhart van de stad, met volgens de exploitant zo’n 167 winkels en 7,6 miljoen bezoekers per jaar. Dit deel is van 1983. Hier haal je de pakketten op."
+    ],
+    [
+      "tramcentrum",
+      "Tramhalte Stadscentrum",
+      -393,
+      -123,
+      32,
+      "Hier stoppen lijn 20 en lijn 21. Wacht even: elke paar minuten komt er een tram langs. Je kunt meerijden, of naar voren lopen en zelf rijden."
+    ],
+    [
+      "ziekenhuis",
+      "St. Antonius Ziekenhuis",
+      -190,
+      235,
+      60,
+      "Een van de grootste gebouwen op deze kaart. De oudste delen zijn van 1982, de nieuwste van na 2020."
+    ],
+    [
+      "oudegein",
+      "Huis Oudegein",
+      143,
+      660,
+      42,
+      "Landhuis in het park, bouwjaar 1875 volgens de BAG. De naam herinnert aan het stadje Geyn, dat in 1295 stadsrechten kreeg en in 1333 werd verwoest."
+    ],
+    [
+      "warsenhoeck",
+      "Museum Warsenhoeck",
+      -150,
+      588,
+      36,
+      "Een boerderij uit 1650 volgens de BAG, en daarmee een van de oudste panden op deze kaart."
+    ],
+    [
+      "molen",
+      "Oudegeinse molen",
+      -228,
+      716,
+      36,
+      "Een wipwatermolen uit 1667 volgens de BAG. Het groene huis draait met de staart naar de wind, het scheprad maalde het water uit de polder."
+    ],
+    [
+      "sluis",
+      "Sluis Van der Steen",
+      -407,
+      523,
+      36,
+      "Sluis in de Doorslag, het water dat dwars door de stad loopt."
+    ],
+    [
+      "batavier",
+      "De Batavier",
+      391,
+      -580,
+      40,
+      "Voormalige stoomkorenmolen aan het water. De delen van het pand zijn van 1603, 1917 en 1991."
+    ],
+    [
+      "emmaus",
+      "Emmaüskerk",
+      -361,
+      122,
+      34,
+      "Kerk uit 1980, vlak bij de tramhalte."
+    ],
+    [
+      "merwestein",
+      "Sporthal en zwembad Merwestein",
+      480,
+      184,
+      45,
+      "Sport- en zwemcomplex uit 1979, met een deel uit 1995."
+    ],
+    [
+      "park",
+      "Park Oudegein",
+      -1,
+      900,
+      55,
+      "Het grote groen tussen de stad en Vreeswijk. De bomen staan hier op hun echte plek: ingemeten door de gemeente of afgeleid uit hoogtemetingen."
+    ],
+    [
+      "toren",
+      "Hoogste punt",
+      82,
+      101,
+      26,
+      "Woontoren uit 2025. Met bijna zeventig meter het hoogste gebouw op deze kaart."
+    ],
+    [
+      "bazuinlaan",
+      "Bazuinlaan",
+      40,
+      -1584,
+      70,
+      "In deze buurt heten de straten naar muziekinstrumenten: de Fagotlaan, Tubalaan, Paukenlaan en Triangel liggen om de hoek. Vrijwel alle huizen aan de Bazuinlaan zijn volgens de BAG van 1977."
+    ],
+    [
+      "kokkebogaard",
+      "Park Kokkebogaard",
+      72,
+      -1318,
+      60,
+      "Het park tussen de muziekbuurt en het oude Jutphaas, met water, gras en een route om te fietsen."
+    ],
+    [
+      "muntplein",
+      "Winkelcentrum Muntplein",
+      -582,
+      -1544,
+      45,
+      "Winkelcentrum van Batau-Noord, uit 1983 volgens de BAG. De straten eromheen klinken rijk: Dukatenburg, Souvereinburg en Penningburg. Hier haal je ook pakketten op."
+    ],
+    [
+      "nikolaas",
+      "Nikolaaskerk",
+      747,
+      -1321,
+      48,
+      "Neogotische kerk uit 1875 van architect Alfred Tepe. De toren is het baken van het oude Jutphaas."
+    ],
+    [
+      "dorpskerk",
+      "Dorpskerk Jutphaas",
+      604,
+      -1118,
+      34,
+      "De kerk midden in het oude dorp Jutphaas, volgens de BAG uit 1829."
+    ],
+    [
+      "rijnhuizen",
+      "Kasteel Rijnhuizen",
+      896,
+      -1043,
+      55,
+      "Kasteel met een gracht eromheen. Het huis staat in de BAG met bouwjaar 1637 en is ruim achttien meter hoog."
+    ],
+    [
+      "fort",
+      "Fort Jutphaas",
+      1034,
+      -1087,
+      55,
+      "Een fort van de Nieuwe Hollandse Waterlinie, met in de BAG bouwjaar 1850. De vijand kwam nooit, de terrasgasten wel."
+    ],
+    [
+      "plofsluis",
+      "Plofsluis",
+      1995,
+      -742,
+      95,
+      "Betonnen bakken vol puin boven het Amsterdam-Rijnkanaal. Bij oorlog zou de bodem worden opgeblazen, zodat het kanaal dichtviel en de Waterlinie vol water bleef. Het is nooit gebeurd."
+    ],
+    [
+      "vreeswijk",
+      "Vreeswijk",
+      547,
+      2239,
+      60,
+      "Het oude schippersdorp aan de Lek. Vreeswijk en Jutphaas werden in 1971 samen Nieuwegein."
+    ],
+    [
+      "museumwerf",
+      "Museumwerf Vreeswijk",
+      893,
+      2157,
+      48,
+      "Een werf waar oude binnenvaartschepen liggen en worden opgeknapt."
+    ],
+    [
+      "beatrix",
+      "Prinses Beatrixsluis",
+      1869,
+      1450,
+      110,
+      "De grote schutsluis tussen de Lek en het Lekkanaal. Sinds 2019 zijn er drie kolken."
+    ],
+    [
+      "oudesluis",
+      "Oude Sluis Vreeswijk",
+      758,
+      2560,
+      42,
+      "Hier lagen schippers te wachten op hun beurt. Nu wacht iedereen op het terras op zijn bestelling."
+    ],
+    [
+      "koninginnensluis",
+      "Koninginnensluis",
+      560,
+      2347,
+      46,
+      "De sluis tussen het Merwedekanaal en de Lek, vlak naast het oude dorp."
+    ],
+    [
+      "dorpskerkvreeswijk",
+      "Dorpskerk Vreeswijk",
+      631,
+      2665,
+      32,
+      "De kerk van het schippersdorp, volgens de BAG uit 1682."
+    ],
+    [
+      "lek",
+      "Lekboulevard",
+      125,
+      2712,
+      55,
+      "Hier houdt Nieuwegein op en begint de Lek. Aan de overkant ligt Vianen."
+    ],
+    [
+      "hoogzandveld",
+      "Winkelcentrum Hoogzandveld",
+      0,
+      2468,
+      45,
+      "Buurtwinkels uit 1977 volgens de BAG. Hoog is het niet, zand ligt er ook niet."
+    ],
+    [
+      "galecop",
+      "Winkelcentrum Galecop",
+      -200,
+      -2852,
+      48,
+      "Uit 1997 volgens de BAG. De straten eromheen zijn genoemd naar politici: Thorbecke, Kuyper, Colijn, Schermerhorn en Gerbrandy."
+    ],
+    [
+      "galecopperbrug",
+      "Galecopperbrug",
+      865,
+      -3590,
+      120,
+      "De tuibrug van de A12 over het Amsterdam-Rijnkanaal. De vier pylonen steken zo’n dertig meter boven de weg uit."
+    ],
+    [
+      "batterijen",
+      "Fort De Batterijen",
+      2159,
+      -1160,
+      65,
+      "Verdedigingswerk van de Nieuwe Hollandse Waterlinie, aan de overkant van het kanaal bij de Plofsluis."
+    ],
+    [
+      "downunder",
+      "Down Under",
+      2714,
+      -2345,
+      75,
+      "Strand en waterskibaan aan de Laagravense plas. Australië in het klein, zonder krokodillen."
+    ],
+    [
+      "windmolens",
+      "Windmolens bij het Klooster",
+      2543,
+      1175,
+      150,
+      "Torens van ruim honderd meter met wieken van vierenveertig meter. Zo weet je in heel Nieuwegein waar de wind vandaan komt."
+    ],
+    [
+      "zuid",
+      "Eindpunt Nieuwegein-Zuid",
+      100,
+      2372,
+      45,
+      "Verder gaat lijn 20 niet. De tram maakt hier kop en rijdt terug naar Utrecht. Jij mag voorin zitten."
+    ],
+    [
+      "garage",
+      "Parkeergarage P1 Cityplaza",
+      -175,
+      -62,
+      34,
+      "Ondergrondse parkeergarage onder Cityplaza met 770 plaatsen, kleurzones A–D, twee inritten met slagbomen en directe liften naar het winkelcentrum en de Markt."
+    ],
+    [
+      "fietspomp",
+      "Fietsenstalling De Fietspomp",
+      84,
+      -57,
+      24,
+      "Overdekte gratis fietsenstalling aan de Lantaarnstede naast het Stadshuis en Theater DE KOM, met dubbellaags rekken, e-bike laadpunten en fietspomp."
+    ]
   ],
-  "startWeg": [-38,-174],
-  "fontein": [54,48],
-  "vuurwerk": [22,54],
+  "startWeg": [
+    -38,
+    -174
+  ],
+  "fontein": [
+    54,
+    48
+  ],
+  "vuurwerk": [
+    22,
+    54
+  ],
   "races": [
-    {"id":"stad2","naam":"Rond de binnenstad","rondes":1,"prijs":[60,35,20,10],"wp":[[18.5,-160.8],[402.8,-21.8],[837.7,76.1],[874.5,697.9],[869.9,1199.7],[599.6,1357.8],[353,790.9],[333.2,282.2],[-100.9,132.6]]},
-    {"id":"vreeswijk2","naam":"Vreeswijk Sluis Sprint","rondes":1,"prijs":[75,45,25,10],"wp":[[443.7,418.1],[225.5,1197.1],[246.7,1416.2],[220.5,1977.6],[77.6,2505.9],[186.5,2680.7],[437.8,2654.4],[561.2,2128.8]]},
-    {"id":"galecop2","naam":"Galecop Grand Prix","rondes":1,"prijs":[70,40,25,10],"wp":[[-554.6,-1728],[-567.2,-2094.9],[-317.5,-2265.1],[-16.2,-2153.5],[430,-1993.4],[593.2,-1675.9],[286.3,-1498.2],[-149.2,-1503.1],[-554.6,-1728]]},
-    {"id":"kanaal2","naam":"Plettenburg Midnight Run","rondes":1,"prijs":[85,50,30,10],"wp":[[855.6,63.5],[1139.7,-153.2],[1295,-597.9],[1474.6,-600.9],[1336.7,5.6],[1159.1,799.5],[1146.6,1250],[1499.2,1334.3],[1848.3,1425.2]]}
+    {
+      "id": "stad2",
+      "naam": "Rond de binnenstad",
+      "rondes": 1,
+      "prijs": [
+        60,
+        35,
+        20,
+        10
+      ],
+      "wp": [
+        [
+          18.5,
+          -160.8
+        ],
+        [
+          402.8,
+          -21.8
+        ],
+        [
+          837.7,
+          76.1
+        ],
+        [
+          874.5,
+          697.9
+        ],
+        [
+          869.9,
+          1199.7
+        ],
+        [
+          599.6,
+          1357.8
+        ],
+        [
+          353,
+          790.9
+        ],
+        [
+          333.2,
+          282.2
+        ],
+        [
+          -100.9,
+          132.6
+        ]
+      ]
+    },
+    {
+      "id": "vreeswijk2",
+      "naam": "Vreeswijk Sluis Sprint",
+      "rondes": 1,
+      "prijs": [
+        75,
+        45,
+        25,
+        10
+      ],
+      "wp": [
+        [
+          443.7,
+          418.1
+        ],
+        [
+          225.5,
+          1197.1
+        ],
+        [
+          246.7,
+          1416.2
+        ],
+        [
+          220.5,
+          1977.6
+        ],
+        [
+          77.6,
+          2505.9
+        ],
+        [
+          186.5,
+          2680.7
+        ],
+        [
+          437.8,
+          2654.4
+        ],
+        [
+          561.2,
+          2128.8
+        ]
+      ]
+    },
+    {
+      "id": "galecop2",
+      "naam": "Galecop Grand Prix",
+      "rondes": 1,
+      "prijs": [
+        70,
+        40,
+        25,
+        10
+      ],
+      "wp": [
+        [
+          -554.6,
+          -1728
+        ],
+        [
+          -567.2,
+          -2094.9
+        ],
+        [
+          -317.5,
+          -2265.1
+        ],
+        [
+          -16.2,
+          -2153.5
+        ],
+        [
+          430,
+          -1993.4
+        ],
+        [
+          593.2,
+          -1675.9
+        ],
+        [
+          286.3,
+          -1498.2
+        ],
+        [
+          -149.2,
+          -1503.1
+        ],
+        [
+          -554.6,
+          -1728
+        ]
+      ]
+    },
+    {
+      "id": "kanaal2",
+      "naam": "Plettenburg Midnight Run",
+      "rondes": 1,
+      "prijs": [
+        85,
+        50,
+        30,
+        10
+      ],
+      "wp": [
+        [
+          855.6,
+          63.5
+        ],
+        [
+          1139.7,
+          -153.2
+        ],
+        [
+          1295,
+          -597.9
+        ],
+        [
+          1474.6,
+          -600.9
+        ],
+        [
+          1336.7,
+          5.6
+        ],
+        [
+          1159.1,
+          799.5
+        ],
+        [
+          1146.6,
+          1250
+        ],
+        [
+          1499.2,
+          1334.3
+        ],
+        [
+          1848.3,
+          1425.2
+        ]
+      ]
+    }
   ],
   "missies": [
-    {"id":"cityplaza_vlucht","naam":"De Vlucht uit Cityplaza","beller":"Sjaak van de Markt","lijn":"“Ik heb een pakket achter Cityplaza liggen. Wil je ’m stil afhalen, of het risico nemen voor bijna het dubbele?”","pickup":[-130,-20,"Cityplaza"],"deliver":[758,2560,"Oude Sluis Vreeswijk"],"opties":[{"label":"Stille afhaal","sub":"€ 85, rustig leveren","heat":0,"pay":85,"time":210,"sloop":0},{"label":"Heet transport","sub":"€ 150, met politie achter je aan","heat":2,"pay":150,"time":180,"sloop":0}]},
-    {"id":"galecop_koerier","naam":"Nachtkoerier Galecop","beller":"Liesbeth (Koerierslijn)","lijn":"“Spoedzending vanaf Winkelcentrum Galecop naar Kasteel Rijnhuizen. Kies zelf je tempo!”","pickup":[-200,-2852,"Winkelcentrum Galecop"],"mid":[-582,-1544,"Muntplein Batau-Noord"],"deliver":[896,-1043,"Kasteel Rijnhuizen"],"opties":[{"label":"Toeristische route","sub":"180 s · € 95 · veilig","heat":0,"pay":95,"time":180,"sloop":0},{"label":"Volgas tijdrit","sub":"€ 165, binnen 95 seconden","heat":1,"pay":165,"time":95,"sloop":0}]},
-    {"id":"plofsluis_chaos","naam":"Chaos bij de Plofsluis","beller":"Onbekend nummer","lijn":"“Tijd voor rumoer bij de Plofsluis. Maak vier palen plat voor de show, of sprint direct terug naar het Stadshuis.”","pickup":[1995,-742,"Plofsluis"],"deliver":[44,38,"Stadshuis"],"opties":[{"label":"Sloop-uitdaging","sub":"4 palen omver · € 140","heat":1,"pay":140,"time":210,"sloop":4,"altDeliver":[-1,900,"Park Oudegein"]},{"label":"Snelle sprint","sub":"€ 130, met politie achter je aan","heat":2,"pay":130,"time":135,"sloop":0}]}
+    {
+      "id": "cityplaza_vlucht",
+      "naam": "De Vlucht uit Cityplaza",
+      "beller": "Sjaak van de Markt",
+      "lijn": "“Ik heb een pakket achter Cityplaza liggen. Wil je ’m stil afhalen, of het risico nemen voor bijna het dubbele?”",
+      "pickup": [
+        -130,
+        -20,
+        "Cityplaza"
+      ],
+      "deliver": [
+        758,
+        2560,
+        "Oude Sluis Vreeswijk"
+      ],
+      "opties": [
+        {
+          "label": "Stille afhaal",
+          "sub": "€ 85, rustig leveren",
+          "heat": 0,
+          "pay": 85,
+          "time": 210,
+          "sloop": 0
+        },
+        {
+          "label": "Heet transport",
+          "sub": "€ 150, met politie achter je aan",
+          "heat": 2,
+          "pay": 150,
+          "time": 180,
+          "sloop": 0
+        }
+      ]
+    },
+    {
+      "id": "galecop_koerier",
+      "naam": "Nachtkoerier Galecop",
+      "beller": "Liesbeth (Koerierslijn)",
+      "lijn": "“Spoedzending vanaf Winkelcentrum Galecop naar Kasteel Rijnhuizen. Kies zelf je tempo!”",
+      "pickup": [
+        -200,
+        -2852,
+        "Winkelcentrum Galecop"
+      ],
+      "mid": [
+        -582,
+        -1544,
+        "Muntplein Batau-Noord"
+      ],
+      "deliver": [
+        896,
+        -1043,
+        "Kasteel Rijnhuizen"
+      ],
+      "opties": [
+        {
+          "label": "Toeristische route",
+          "sub": "180 s · € 95 · veilig",
+          "heat": 0,
+          "pay": 95,
+          "time": 180,
+          "sloop": 0
+        },
+        {
+          "label": "Volgas tijdrit",
+          "sub": "€ 165, binnen 95 seconden",
+          "heat": 1,
+          "pay": 165,
+          "time": 95,
+          "sloop": 0
+        }
+      ]
+    },
+    {
+      "id": "plofsluis_chaos",
+      "naam": "Chaos bij de Plofsluis",
+      "beller": "Onbekend nummer",
+      "lijn": "“Tijd voor rumoer bij de Plofsluis. Maak vier palen plat voor de show, of sprint direct terug naar het Stadshuis.”",
+      "pickup": [
+        1995,
+        -742,
+        "Plofsluis"
+      ],
+      "deliver": [
+        44,
+        38,
+        "Stadshuis"
+      ],
+      "opties": [
+        {
+          "label": "Sloop-uitdaging",
+          "sub": "4 palen omver · € 140",
+          "heat": 1,
+          "pay": 140,
+          "time": 210,
+          "sloop": 4,
+          "altDeliver": [
+            -1,
+            900,
+            "Park Oudegein"
+          ]
+        },
+        {
+          "label": "Snelle sprint",
+          "sub": "€ 130, met politie achter je aan",
+          "heat": 2,
+          "pay": 130,
+          "time": 135,
+          "sloop": 0
+        }
+      ]
+    }
   ],
   "sterren": [
-    [68,22],
-    [18,-32],
-    [-34,-172],
-    [-145,-18],
-    [160,48],
-    [210,220],
-    [-200,120],
-    [180,560],
-    [-160,-480],
-    [280,-320]
+    [
+      68,
+      22
+    ],
+    [
+      18,
+      -32
+    ],
+    [
+      -34,
+      -172
+    ],
+    [
+      -145,
+      -18
+    ],
+    [
+      160,
+      48
+    ],
+    [
+      210,
+      220
+    ],
+    [
+      -200,
+      120
+    ],
+    [
+      180,
+      560
+    ],
+    [
+      -160,
+      -480
+    ],
+    [
+      280,
+      -320
+    ]
   ],
-  "ziekenhuis": {"x":-266,"z":190,"dx":-257.5,"dz":196,"naam":"het St. Antonius","adres":"Spoedingang St. Antonius"},
+  "ziekenhuis": {
+    "x": -266,
+    "z": 190,
+    "dx": -257.5,
+    "dz": 196,
+    "naam": "het St. Antonius",
+    "adres": "Spoedingang St. Antonius"
+  },
   "brandkranen": [
-    [52,18],
-    [10,20],
-    [-70,18],
-    [-150,40],
-    [-220,-40],
-    [-360,-100],
-    [130,-80],
-    [220,40],
-    [320,120],
-    [80,180],
-    [-40,220],
-    [-140,320],
-    [60,420],
-    [180,560],
-    [-100,-240],
-    [-280,-320],
-    [40,-1520],
-    [-480,-1510],
-    [-200,-2800],
-    [540,2200],
-    [640,2480],
-    [120,2400],
-    [620,-1180],
-    [840,-1100]
+    [
+      52,
+      18
+    ],
+    [
+      10,
+      20
+    ],
+    [
+      -70,
+      18
+    ],
+    [
+      -150,
+      40
+    ],
+    [
+      -220,
+      -40
+    ],
+    [
+      -360,
+      -100
+    ],
+    [
+      130,
+      -80
+    ],
+    [
+      220,
+      40
+    ],
+    [
+      320,
+      120
+    ],
+    [
+      80,
+      180
+    ],
+    [
+      -40,
+      220
+    ],
+    [
+      -140,
+      320
+    ],
+    [
+      60,
+      420
+    ],
+    [
+      180,
+      560
+    ],
+    [
+      -100,
+      -240
+    ],
+    [
+      -280,
+      -320
+    ],
+    [
+      40,
+      -1520
+    ],
+    [
+      -480,
+      -1510
+    ],
+    [
+      -200,
+      -2800
+    ],
+    [
+      540,
+      2200
+    ],
+    [
+      640,
+      2480
+    ],
+    [
+      120,
+      2400
+    ],
+    [
+      620,
+      -1180
+    ],
+    [
+      840,
+      -1100
+    ]
   ],
   "vaten": [
-    [140,120],
-    [180,-240],
-    [-320,420],
-    [1180,-920],
-    [1420,-1100],
-    [1520,-1260],
-    [640,1980],
-    [-480,-1380],
-    [280,-1520],
-    [-210,-2480],
-    [820,440],
-    [950,520]
+    [
+      140,
+      120
+    ],
+    [
+      180,
+      -240
+    ],
+    [
+      -320,
+      420
+    ],
+    [
+      1180,
+      -920
+    ],
+    [
+      1420,
+      -1100
+    ],
+    [
+      1520,
+      -1260
+    ],
+    [
+      640,
+      1980
+    ],
+    [
+      -480,
+      -1380
+    ],
+    [
+      280,
+      -1520
+    ],
+    [
+      -210,
+      -2480
+    ],
+    [
+      820,
+      440
+    ],
+    [
+      950,
+      520
+    ]
   ],
   "derbyvaten": [
-    [-44,-148],
-    [-32,-198],
-    [-52,-230],
-    [-22,-124]
+    [
+      -44,
+      -148
+    ],
+    [
+      -32,
+      -198
+    ],
+    [
+      -52,
+      -230
+    ],
+    [
+      -22,
+      -124
+    ]
   ],
   "ringen": [
-    [0,58,-40],
-    [-20,62,-260],
-    [-180,68,-720],
-    [-480,74,-1450],
-    [220,78,-2150],
-    [920,72,-1350],
-    [1250,66,-320],
-    [1050,62,540],
-    [480,58,1280],
-    [360,56,2080],
-    [-380,64,1520],
-    [-460,60,420]
+    [
+      0,
+      58,
+      -40
+    ],
+    [
+      -20,
+      62,
+      -260
+    ],
+    [
+      -180,
+      68,
+      -720
+    ],
+    [
+      -480,
+      74,
+      -1450
+    ],
+    [
+      220,
+      78,
+      -2150
+    ],
+    [
+      920,
+      72,
+      -1350
+    ],
+    [
+      1250,
+      66,
+      -320
+    ],
+    [
+      1050,
+      62,
+      540
+    ],
+    [
+      480,
+      58,
+      1280
+    ],
+    [
+      360,
+      56,
+      2080
+    ],
+    [
+      -380,
+      64,
+      1520
+    ],
+    [
+      -460,
+      60,
+      420
+    ]
   ],
-  "vliegstart": [70,84,520],
-  "fotoplekken": ["stadhuis","cityplaza","ziekenhuis","oudegein","molen","sluis","batavier","nikolaas","rijnhuizen","fort","plofsluis","vreeswijk","beatrix","windmolens","galecopperbrug"],
+  "vliegstart": [
+    70,
+    84,
+    520
+  ],
+  "fotoplekken": [
+    "stadhuis",
+    "cityplaza",
+    "ziekenhuis",
+    "oudegein",
+    "molen",
+    "sluis",
+    "batavier",
+    "nikolaas",
+    "rijnhuizen",
+    "fort",
+    "plofsluis",
+    "vreeswijk",
+    "beatrix",
+    "windmolens",
+    "galecopperbrug"
+  ],
   "titelbeelden": [
-    {"d":15,"u":10.4,"f":50},
-    {"d":11,"u":13.2,"f":64,"a":[-166,5.6,-96.5],"b":[-186,6.6,-100.8],"k":[-196,7.2,-120],"l":[-184.2,8.4,-127]},
-    {"d":10,"u":14,"f":58,"a":[-226,5,-103.2],"b":[-264,4.6,-103.6],"k":[-262,5.2,-106.2],"l":[-304,4.6,-105.8]},
-    {"d":11,"u":18.6,"f":58,"a":[-152,6.2,-44],"b":[-166,4.6,-56],"k":[-178,5.4,-66],"l":[-184,5.6,-78]},
-    {"d":12,"u":21.9,"f":50,"a":[-112,40,4],"b":[-138,31,-14],"k":[-186,8,-92],"l":[-190,9,-100]}
+    {
+      "d": 15,
+      "u": 10.4,
+      "f": 50
+    },
+    {
+      "d": 11,
+      "u": 13.2,
+      "f": 64,
+      "a": [
+        -166,
+        5.6,
+        -96.5
+      ],
+      "b": [
+        -186,
+        6.6,
+        -100.8
+      ],
+      "k": [
+        -196,
+        7.2,
+        -120
+      ],
+      "l": [
+        -184.2,
+        8.4,
+        -127
+      ]
+    },
+    {
+      "d": 10,
+      "u": 14,
+      "f": 58,
+      "a": [
+        -226,
+        5,
+        -103.2
+      ],
+      "b": [
+        -264,
+        4.6,
+        -103.6
+      ],
+      "k": [
+        -262,
+        5.2,
+        -106.2
+      ],
+      "l": [
+        -304,
+        4.6,
+        -105.8
+      ]
+    },
+    {
+      "d": 11,
+      "u": 18.6,
+      "f": 58,
+      "a": [
+        -152,
+        6.2,
+        -44
+      ],
+      "b": [
+        -166,
+        4.6,
+        -56
+      ],
+      "k": [
+        -178,
+        5.4,
+        -66
+      ],
+      "l": [
+        -184,
+        5.6,
+        -78
+      ]
+    },
+    {
+      "d": 12,
+      "u": 21.9,
+      "f": 50,
+      "a": [
+        -112,
+        40,
+        4
+      ],
+      "b": [
+        -138,
+        31,
+        -14
+      ],
+      "k": [
+        -186,
+        8,
+        -92
+      ],
+      "l": [
+        -190,
+        9,
+        -100
+      ]
+    }
   ],
   "boeven": [
-    {"title":"Bankoverval Cityplaza","suspect":"Rico \"De Kluis\" V.","car":"mustang","col":[0.78,0.04,0.03]},
-    {"title":"Autodiefstal Batau-Noord","suspect":"Karel B.","car":"tt","col":[0.92,0.56,0.02]},
-    {"title":"Straatrace A.C. Verhoefweg","suspect":"Jordy \"Turbo\" K.","car":"merc","col":[0.06,0.14,0.48]},
-    {"title":"Inbraak Vreeswijk","suspect":"Bert \"Breekijzer\" D.","car":"tesla","col":[0.08,0.09,0.11]},
-    {"title":"Doorrijden na aanrijding Galecop","suspect":"Sjaak P.","car":"mini21","col":[0.42,0.06,0.58]}
+    {
+      "title": "Bankoverval Cityplaza",
+      "suspect": "Rico \"De Kluis\" V.",
+      "car": "mustang",
+      "col": [
+        0.78,
+        0.04,
+        0.03
+      ]
+    },
+    {
+      "title": "Autodiefstal Batau-Noord",
+      "suspect": "Karel B.",
+      "car": "tt",
+      "col": [
+        0.92,
+        0.56,
+        0.02
+      ]
+    },
+    {
+      "title": "Straatrace A.C. Verhoefweg",
+      "suspect": "Jordy \"Turbo\" K.",
+      "car": "merc",
+      "col": [
+        0.06,
+        0.14,
+        0.48
+      ]
+    },
+    {
+      "title": "Inbraak Vreeswijk",
+      "suspect": "Bert \"Breekijzer\" D.",
+      "car": "tesla",
+      "col": [
+        0.08,
+        0.09,
+        0.11
+      ]
+    },
+    {
+      "title": "Doorrijden na aanrijding Galecop",
+      "suspect": "Sjaak P.",
+      "car": "mini21",
+      "col": [
+        0.42,
+        0.06,
+        0.58
+      ]
+    }
   ],
   "kartbanen": [
-    {"id":"cityplaza","naam":"Rondje Cityplaza","tekst":"Over de Markt en om het winkelcentrum","ronden":3,"uur":13.5,"weer":"helder","sz":"zomer","p":"-2001,1019,60 -2077,993,60 -2153,967,60 -2229,942,60 -2304,916,60 -2380,891,60 -2456,864,60 -2531,837,60 -2606,808,60 -2680,778,60 -2754,747,60 -2827,714,60 -2899,679,59 -2968,638,55 -3027,584,53 -3062,513,54 -3080,435,58 -3093,356,60 -3105,276,60 -3122,198,60 -3146,122,60 -3184,52,60 -3233,-12,60 -3284,-74,57 -3335,-135,46 -3380,-201,31 -3412,-275,23 -3442,-349,22 -3478,-421,22 -3512,-493,23 -3547,-565,23 -3580,-638,22 -3615,-710,22 -3650,-782,22 -3687,-854,22 -3727,-922,23 -3771,-989,32 -3809,-1060,51 -3858,-1123,59 -3928,-1160,60 -4000,-1195,60 -4064,-1244,60 -4115,-1305,60 -4134,-1382,60 -4115,-1459,60 -4073,-1527,60 -4024,-1590,60 -3974,-1652,60 -3923,-1715,60 -3874,-1778,59 -3825,-1841,57 -3778,-1906,53 -3732,-1972,43 -3694,-2042,32 -3658,-2114,32 -3627,-2188,38 -3606,-2265,43 -3588,-2343,49 -3563,-2419,54 -3536,-2494,55 -3504,-2568,58 -3470,-2640,60 -3434,-2712,60 -3394,-2781,60 -3346,-2845,60 -3284,-2895,60 -3206,-2910,60 -3127,-2898,60 -3050,-2877,58 -2974,-2851,56 -2901,-2819,58 -2828,-2786,60 -2756,-2751,59 -2684,-2715,57 -2613,-2679,56 -2542,-2642,59 -2471,-2605,60 -2400,-2568,58 -2328,-2531,56 -2256,-2496,58 -2184,-2462,60 -2112,-2426,60 -2041,-2389,60 -1970,-2352,60 -1900,-2313,60 -1830,-2275,60 -1759,-2237,60 -1689,-2199,60 -1617,-2163,60 -1545,-2127,60 -1473,-2094,60 -1399,-2062,60 -1325,-2033,60 -1250,-2005,60 -1173,-1981,60 -1095,-1965,60 -1015,-1957,60 -935,-1950,60 -856,-1940,60 -780,-1916,60 -708,-1881,60 -637,-1844,60 -566,-1807,60 -497,-1767,60 -437,-1713,59 -405,-1642,54 -417,-1563,40 -443,-1488,29 -455,-1409,24 -447,-1330,22 -461,-1252,22 -498,-1181,22 -541,-1113,23 -546,-1037,30 -488,-983,41 -417,-946,49 -343,-916,56 -267,-889,59 -192,-863,60 -116,-838,59 -40,-813,57 36,-786,53 109,-754,49 171,-703,51 216,-637,52 248,-564,48 270,-487,37 319,-427,32 397,-410,35 477,-408,33 557,-404,26 635,-390,23 700,-345,24 734,-274,34 732,-194,51 713,-116,52 693,-39,42 680,40,39 676,120,47 669,200,57 659,279,60 639,357,60 595,422,60 521,446,60 447,417,60 377,380,60 302,350,60 226,325,60 151,299,60 76,271,60 0,245,60 -79,229,60 -158,236,59 -238,244,59 -317,233,60 -394,210,60 -469,182,59 -544,153,56 -619,127,53 -697,109,49 -776,97,50 -856,93,56 -936,95,56 -1016,106,49 -1086,142,38 -1120,213,28 -1128,293,28 -1139,372,42 -1154,451,55 -1169,529,56 -1180,609,55 -1182,689,56 -1180,769,55 -1181,849,45 -1193,928,34 -1209,1006,36 -1229,1084,49 -1269,1152,57 -1344,1178,60 -1424,1178,60 -1503,1169,60 -1582,1153,60 -1659,1133,60 -1736,1110,60 -1812,1085,60 -1888,1059,60 -1963,1033,60"},
-    {"id":"vreeswijk","naam":"Handelskade","tekst":"Langs het water in Vreeswijk","ronden":3,"uur":18.4,"weer":"helder","sz":"zomer","p":"6082,19979,32 6129,19916,30 6174,19850,29 6203,19776,25 6247,19710,22 6296,19647,22 6344,19584,22 6399,19526,25 6447,19462,28 6495,19398,32 6537,19330,45 6576,19260,51 6624,19197,48 6686,19147,37 6754,19105,28 6821,19061,32 6870,19000,42 6903,18927,47 6953,18865,51 7011,18810,48 7074,18761,34 7136,18712,24 7183,18647,23 7232,18584,28 7283,18523,41 7342,18469,42 7408,18424,30 7458,18363,28 7503,18297,32 7569,18252,26 7633,18205,25 7693,18152,33 7747,18093,40 7794,18029,40 7838,17962,46 7878,17893,50 7898,17816,44 7880,17739,33 7852,17664,25 7790,17620,22 7711,17614,22 7632,17623,22 7553,17636,22 7474,17650,22 7396,17666,22 7317,17676,22 7237,17675,24 7159,17677,24 7083,17701,23 7005,17719,22 6926,17732,22 6848,17747,23 6769,17758,24 6689,17762,24 6610,17771,23 6531,17782,22 6451,17791,24 6371,17795,36 6292,17805,53 6213,17816,58 6134,17827,51 6054,17831,38 5975,17834,27 5895,17845,29 5816,17847,30 5736,17846,24 5656,17853,22 5577,17855,22 5497,17846,22 5423,17874,22 5349,17905,24 5275,17934,28 5197,17950,29 5120,17974,35 5052,18014,50 4987,18061,59 4914,18093,60 4835,18099,60 4755,18094,60 4676,18085,60 4597,18074,59 4517,18066,53 4437,18071,44 4369,18110,40 4336,18182,40 4333,18261,43 4339,18341,47 4338,18421,48 4329,18500,47 4331,18580,50 4345,18659,55 4359,18737,55 4365,18817,56 4362,18897,52 4339,18973,49 4303,19044,51 4283,19122,56 4271,19200,58 4260,19280,56 4247,19358,55 4232,19437,55 4216,19515,53 4203,19594,50 4199,19674,53 4199,19754,53 4190,19833,54 4172,19911,58 4151,19988,60 4130,20065,59 4109,20142,56 4091,20220,56 4078,20299,59 4066,20378,60 4055,20457,60 4046,20536,60 4038,20615,59 4034,20695,55 4041,20775,39 4086,20837,27 4163,20857,34 4243,20862,47 4322,20870,53 4401,20882,53 4480,20896,51 4557,20917,48 4627,20954,50 4689,21004,56 4759,21043,60 4835,21066,60 4913,21084,58 4991,21103,55 5067,21125,51 5144,21147,46 5222,21164,47 5301,21177,53 5380,21188,58 5460,21194,60 5539,21184,59 5607,21143,52 5658,21083,46 5678,21006,48 5686,20926,54 5699,20847,54 5720,20770,40 5755,20699,27 5789,20627,27 5819,20553,26 5861,20485,28 5898,20414,33 5921,20338,29 5945,20262,32 5966,20185,34 6010,20119,27 6058,20055,27"},
-    {"id":"oudegein","naam":"Park Oudegein","tekst":"Slingeren door het park, om de plas","ronden":3,"uur":10.5,"weer":"wolken","sz":"lente","p":"-2245,12712,44 -2267,12635,37 -2270,12556,33 -2263,12476,33 -2259,12396,39 -2246,12318,48 -2246,12238,54 -2258,12159,56 -2271,12080,55 -2277,12000,54 -2271,11920,54 -2260,11841,49 -2250,11762,45 -2250,11682,42 -2238,11603,39 -2248,11524,41 -2247,11444,46 -2240,11365,53 -2239,11285,55 -2246,11205,53 -2261,11127,55 -2279,11049,58 -2297,10971,60 -2316,10893,60 -2336,10815,60 -2357,10738,60 -2380,10662,58 -2406,10586,51 -2439,10513,45 -2478,10443,50 -2518,10375,56 -2562,10308,55 -2614,10247,54 -2668,10188,54 -2719,10127,53 -2770,10064,50 -2829,10011,47 -2896,9967,49 -2961,9921,54 -3022,9869,59 -3080,9814,59 -3134,9755,53 -3177,9688,41 -3175,9612,34 -3111,9568,37 -3033,9548,41 -2958,9566,37 -2895,9614,27 -2817,9624,23 -2738,9610,28 -2659,9594,38 -2587,9562,47 -2532,9505,56 -2484,9441,60 -2435,9378,60 -2383,9317,60 -2326,9260,60 -2261,9215,60 -2183,9206,60 -2107,9229,60 -2034,9261,60 -1962,9297,60 -1892,9335,60 -1828,9384,59 -1788,9452,54 -1765,9529,45 -1752,9607,44 -1746,9687,53 -1745,9767,59 -1746,9847,60 -1748,9927,60 -1750,10007,60 -1754,10087,59 -1757,10167,57 -1760,10247,57 -1762,10327,56 -1756,10406,53 -1734,10483,48 -1679,10540,49 -1606,10572,53 -1528,10584,49 -1449,10574,34 -1378,10537,24 -1304,10514,22 -1225,10528,22 -1145,10530,22 -1067,10516,22 -994,10484,24 -932,10434,34 -868,10388,47 -789,10381,54 -709,10390,59 -632,10408,60 -560,10442,60 -518,10508,60 -502,10587,60 -495,10666,60 -493,10746,60 -494,10826,59 -499,10906,58 -509,10986,55 -534,11061,46 -595,11111,32 -660,11158,23 -720,11211,23 -787,11254,24 -841,11312,24 -879,11382,22 -912,11454,23 -915,11533,29 -896,11610,41 -870,11686,53 -854,11764,59 -846,11844,60 -841,11923,60 -839,12003,60 -846,12083,60 -869,12159,60 -901,12233,59 -939,12303,57 -981,12371,50 -1029,12435,36 -1087,12490,36 -1143,12547,51 -1173,12620,59 -1186,12699,60 -1196,12778,60 -1207,12858,60 -1225,12935,60 -1262,13006,58 -1312,13068,55 -1371,13123,57 -1433,13172,59 -1498,13220,58 -1565,13263,55 -1637,13297,52 -1712,13325,50 -1788,13350,51 -1865,13371,40 -1945,13381,33 -2024,13378,44 -2101,13357,56 -2158,13304,58 -2182,13228,57 -2195,13149,59 -2205,13069,60 -2213,12990,60 -2220,12910,60 -2228,12831,58 -2238,12751,50"},
-    {"id":"galecop","naam":"Galecop bij nacht","tekst":"Lange, brede wegen onder de lantaarns","ronden":2,"uur":22.6,"weer":"helder","sz":"zomer","p":"-3993,-22938,60 -3914,-22923,60 -3836,-22905,60 -3758,-22886,60 -3681,-22865,60 -3604,-22844,60 -3527,-22823,60 -3450,-22800,60 -3374,-22777,58 -3298,-22753,57 -3222,-22726,58 -3147,-22698,60 -3073,-22669,59 -2998,-22640,57 -2924,-22611,58 -2849,-22582,60 -2775,-22552,60 -2701,-22523,60 -2626,-22493,60 -2552,-22464,60 -2477,-22435,60 -2403,-22406,60 -2328,-22378,60 -2253,-22350,60 -2178,-22323,60 -2102,-22297,60 -2027,-22271,60 -1951,-22245,60 -1875,-22220,60 -1799,-22195,60 -1723,-22171,60 -1647,-22146,60 -1571,-22121,60 -1495,-22095,60 -1420,-22068,60 -1345,-22040,60 -1271,-22010,60 -1197,-21978,60 -1124,-21946,60 -1051,-21914,60 -978,-21881,60 -905,-21849,60 -831,-21819,60 -757,-21788,60 -683,-21757,60 -612,-21721,60 -546,-21675,60 -485,-21624,60 -427,-21569,60 -374,-21509,60 -330,-21443,60 -321,-21365,60 -348,-21290,60 -385,-21219,60 -426,-21150,60 -467,-21082,60 -509,-21014,60 -550,-20945,60 -591,-20876,60 -630,-20807,60 -669,-20737,60 -707,-20666,60 -744,-20596,60 -781,-20525,60 -817,-20453,60 -853,-20382,59 -890,-20311,57 -926,-20240,57 -964,-20169,58 -1001,-20098,60 -1037,-20027,60 -1073,-19955,60 -1108,-19884,58 -1144,-19812,57 -1179,-19740,56 -1214,-19669,56 -1250,-19597,58 -1286,-19525,56 -1321,-19454,54 -1354,-19381,54 -1387,-19308,51 -1421,-19236,49 -1456,-19164,53 -1489,-19091,57 -1521,-19018,59 -1554,-18945,59 -1588,-18872,57 -1624,-18801,55 -1661,-18730,55 -1702,-18661,57 -1740,-18591,59 -1772,-18517,60 -1801,-18443,60 -1829,-18368,60 -1858,-18294,60 -1888,-18219,60 -1919,-18146,60 -1951,-18072,60 -1984,-18000,58 -2017,-17927,57 -2051,-17854,58 -2084,-17782,60 -2118,-17709,60 -2152,-17637,60 -2186,-17564,60 -2220,-17492,60 -2253,-17419,60 -2287,-17347,60 -2321,-17274,60 -2355,-17202,60 -2389,-17130,60 -2424,-17058,58 -2459,-16986,58 -2496,-16915,59 -2535,-16845,58 -2581,-16780,57 -2641,-16728,58 -2713,-16692,57 -2782,-16652,48 -2839,-16596,42 -2878,-16527,47 -2911,-16454,53 -2943,-16381,54 -2975,-16307,55 -3008,-16235,58 -3042,-16162,59 -3077,-16090,59 -3112,-16018,60 -3146,-15946,60 -3176,-15872,60 -3205,-15797,60 -3239,-15725,60 -3287,-15661,60 -3357,-15625,60 -3436,-15614,59 -3516,-15616,57 -3595,-15629,56 -3670,-15655,57 -3743,-15688,58 -3815,-15723,56 -3884,-15763,52 -3953,-15804,45 -4026,-15836,34 -4102,-15860,33 -4174,-15894,45 -4239,-15941,56 -4303,-15989,60 -4373,-16028,60 -4444,-16063,60 -4517,-16097,60 -4590,-16131,60 -4662,-16164,60 -4734,-16198,60 -4807,-16233,60 -4879,-16268,60 -4951,-16302,60 -5023,-16337,60 -5095,-16372,60 -5167,-16406,60 -5239,-16440,60 -5311,-16475,60 -5383,-16510,60 -5455,-16546,60 -5524,-16586,56 -5587,-16635,51 -5626,-16704,53 -5640,-16783,58 -5645,-16862,60 -5645,-16942,57 -5637,-17022,54 -5617,-17099,53 -5592,-17175,55 -5567,-17251,58 -5541,-17327,57 -5514,-17402,53 -5483,-17476,49 -5452,-17550,51 -5423,-17624,57 -5394,-17699,60 -5366,-17773,58 -5337,-17848,53 -5308,-17923,53 -5281,-17998,57 -5254,-18073,57 -5226,-18148,54 -5197,-18223,51 -5169,-18297,46 -5141,-18373,44 -5115,-18448,45 -5087,-18523,49 -5052,-18595,50 -5020,-18668,45 -4998,-18745,42 -4971,-18820,43 -4951,-18898,45 -4933,-18976,46 -4918,-19054,46 -4907,-19133,47 -4907,-19213,52 -4914,-19293,52 -4933,-19371,52 -4960,-19446,57 -4992,-19519,60 -5024,-19592,60 -5057,-19665,60 -5092,-19737,57 -5133,-19806,48 -5185,-19866,33 -5237,-19927,26 -5277,-19996,26 -5297,-20073,23 -5313,-20152,24 -5320,-20231,28 -5342,-20308,37 -5390,-20371,49 -5444,-20430,49 -5484,-20499,37 -5514,-20573,26 -5549,-20645,28 -5596,-20710,38 -5639,-20776,50 -5666,-20852,58 -5673,-20931,60 -5650,-21007,60 -5616,-21080,60 -5576,-21149,60 -5533,-21216,59 -5488,-21283,57 -5441,-21347,57 -5394,-21412,59 -5346,-21476,60 -5300,-21541,60 -5255,-21608,60 -5212,-21675,60 -5171,-21744,60 -5132,-21813,60 -5094,-21883,60 -5057,-21954,60 -5021,-22026,60 -4985,-22098,60 -4951,-22170,60 -4918,-22243,60 -4886,-22316,60 -4855,-22389,60 -4823,-22463,60 -4790,-22536,60 -4756,-22608,60 -4718,-22678,60 -4673,-22745,60 -4624,-22808,60 -4569,-22866,60 -4505,-22913,60 -4429,-22940,60 -4351,-22954,60 -4271,-22960,60 -4191,-22959,60 -4111,-22955,60 -4032,-22945,60"},
-    {"id":"merwestein","naam":"Oud Jutphaas","tekst":"Door de Herenstraat en langs de Vaart","ronden":2,"uur":16.2,"weer":"helder","sz":"herfst","p":"4954,-6949,43 4932,-6873,48 4892,-6803,53 4849,-6736,55 4805,-6669,56 4763,-6601,54 4720,-6533,46 4677,-6466,40 4630,-6401,39 4585,-6335,40 4540,-6269,39 4490,-6206,40 4442,-6142,40 4395,-6077,40 4343,-6016,45 4293,-5954,46 4244,-5891,45 4194,-5828,48 4145,-5765,49 4097,-5701,49 4048,-5638,49 3998,-5575,51 3961,-5504,54 3932,-5429,53 3911,-5352,41 3904,-5273,27 3887,-5195,22 3857,-5120,23 3824,-5048,25 3788,-4976,31 3743,-4910,41 3676,-4869,47 3597,-4876,53 3521,-4901,58 3446,-4930,58 3373,-4962,52 3299,-4993,49 3224,-5022,47 3150,-5053,47 3077,-5085,50 3004,-5118,55 2931,-5150,57 2857,-5181,55 2783,-5212,54 2708,-5240,56 2633,-5267,58 2558,-5294,54 2483,-5323,49 2408,-5350,44 2333,-5379,46 2258,-5406,53 2182,-5433,55 2107,-5461,52 2032,-5489,48 1959,-5520,48 1888,-5558,48 1817,-5594,49 1742,-5624,53 1665,-5646,57 1588,-5666,57 1510,-5686,59 1433,-5707,60 1356,-5729,60 1280,-5753,60 1204,-5778,60 1128,-5803,60 1052,-5830,60 977,-5857,60 903,-5887,60 830,-5920,60 756,-5952,60 683,-5983,60 609,-6014,60 534,-6043,60 459,-6071,60 384,-6099,60 309,-6127,60 234,-6155,59 159,-6182,57 83,-6206,56 5,-6227,48 -72,-6246,31 -149,-6270,28 -222,-6302,42 -299,-6325,56 -376,-6343,57 -455,-6360,49 -533,-6377,44 -610,-6399,52 -685,-6426,59 -760,-6456,60 -833,-6488,60 -904,-6525,60 -972,-6567,59 -1035,-6616,54 -1085,-6679,50 -1098,-6757,50 -1085,-6836,52 -1063,-6913,54 -1039,-6989,57 -1013,-7065,59 -988,-7141,60 -962,-7217,60 -937,-7293,60 -912,-7368,60 -887,-7445,60 -862,-7521,58 -840,-7598,55 -823,-7676,52 -814,-7755,47 -799,-7834,46 -773,-7910,52 -744,-7984,56 -719,-8060,58 -694,-8136,60 -669,-8213,60 -645,-8289,60 -619,-8364,60 -593,-8440,60 -565,-8515,60 -537,-8590,59 -508,-8665,57 -477,-8739,56 -446,-8813,55 -417,-8887,55 -392,-8963,57 -370,-9040,59 -348,-9117,60 -326,-9194,60 -301,-9270,57 -270,-9344,55 -223,-9409,57 -164,-9463,57 -91,-9494,53 -12,-9496,54 67,-9480,56 144,-9459,48 223,-9443,36 300,-9423,36 375,-9396,48 451,-9369,57 526,-9343,59 602,-9318,57 679,-9295,57 756,-9274,59 834,-9254,60 911,-9235,60 989,-9214,60 1066,-9194,60 1143,-9173,58 1220,-9151,54 1297,-9128,50 1374,-9104,51 1450,-9080,54 1527,-9058,56 1604,-9038,57 1682,-9018,59 1759,-8998,58 1836,-8975,56 1911,-8946,58 1984,-8913,60 2057,-8880,60 2129,-8845,60 2201,-8810,58 2273,-8775,51 2345,-8742,47 2419,-8711,50 2489,-8672,52 2555,-8627,51 2625,-8587,53 2698,-8554,58 2771,-8521,60 2840,-8482,60 2906,-8436,59 2969,-8386,54 3027,-8332,45 3082,-8273,39 3142,-8221,39 3213,-8184,43 3279,-8139,39 3338,-8085,30 3399,-8033,40 3465,-7988,56 3533,-7946,60 3601,-7904,60 3670,-7863,60 3738,-7821,59 3806,-7778,54 3872,-7732,51 3935,-7684,48 3999,-7636,43 4068,-7594,41 4134,-7549,37 4195,-7498,31 4263,-7456,35 4335,-7420,42 4404,-7380,49 4470,-7335,52 4536,-7289,52 4602,-7244,49 4669,-7200,42 4733,-7153,35 4795,-7103,28 4868,-7070,30 4933,-7024,38"},
-    {"id":"lekdijk","naam":"Plettenburg Sprint","tekst":"Kort en hard over het bedrijventerrein","ronden":4,"uur":19.2,"weer":"helder","sz":"zomer","p":"13412,408,60 13489,387,57 13569,376,55 13647,357,57 13723,334,60 13800,311,60 13878,292,60 13958,285,60 14038,293,60 14117,307,60 14195,324,60 14273,343,60 14351,363,60 14428,383,60 14505,404,60 14583,424,60 14660,446,60 14737,470,57 14809,504,52 14864,561,52 14898,634,56 14921,710,52 14931,790,46 14925,869,48 14912,949,56 14896,1027,60 14878,1105,60 14860,1183,60 14842,1261,60 14824,1339,60 14806,1418,60 14787,1496,60 14769,1574,59 14752,1652,59 14734,1730,59 14716,1808,58 14699,1886,57 14681,1965,57 14663,2043,59 14645,2121,60 14627,2199,60 14608,2277,60 14590,2355,60 14571,2433,59 14552,2511,59 14533,2589,60 14514,2666,60 14494,2744,60 14472,2821,60 14447,2897,60 14414,2970,60 14360,3028,60 14283,3049,60 14203,3053,60 14123,3050,59 14043,3042,58 13964,3032,59 13885,3019,60 13806,3004,60 13727,2988,60 13649,2971,60 13570,2955,60 13492,2939,60 13413,2922,60 13335,2905,60 13258,2882,60 13189,2843,60 13154,2771,60 13141,2692,60 13136,2612,60 13135,2532,60 13136,2452,60 13138,2372,60 13140,2292,60 13144,2212,60 13149,2132,60 13155,2052,60 13162,1972,60 13170,1892,60 13179,1813,60 13189,1733,60 13199,1654,60 13209,1574,60 13219,1495,60 13228,1415,60 13237,1335,60 13245,1255,60 13252,1176,60 13260,1096,60 13267,1016,60 13275,936,60 13282,856,60 13291,777,60 13301,697,60 13313,618,60 13330,540,60 13357,464,60"}
+    {
+      "id": "cityplaza",
+      "naam": "Rondje Cityplaza",
+      "tekst": "Over de Markt en om het winkelcentrum",
+      "ronden": 3,
+      "uur": 13.5,
+      "weer": "helder",
+      "sz": "zomer",
+      "p": "-2001,1019,60 -2077,993,60 -2153,967,60 -2229,942,60 -2304,916,60 -2380,891,60 -2456,864,60 -2531,837,60 -2606,808,60 -2680,778,60 -2754,747,60 -2827,714,60 -2899,679,59 -2968,638,55 -3027,584,53 -3062,513,54 -3080,435,58 -3093,356,60 -3105,276,60 -3122,198,60 -3146,122,60 -3184,52,60 -3233,-12,60 -3284,-74,57 -3335,-135,46 -3380,-201,31 -3412,-275,23 -3442,-349,22 -3478,-421,22 -3512,-493,23 -3547,-565,23 -3580,-638,22 -3615,-710,22 -3650,-782,22 -3687,-854,22 -3727,-922,23 -3771,-989,32 -3809,-1060,51 -3858,-1123,59 -3928,-1160,60 -4000,-1195,60 -4064,-1244,60 -4115,-1305,60 -4134,-1382,60 -4115,-1459,60 -4073,-1527,60 -4024,-1590,60 -3974,-1652,60 -3923,-1715,60 -3874,-1778,59 -3825,-1841,57 -3778,-1906,53 -3732,-1972,43 -3694,-2042,32 -3658,-2114,32 -3627,-2188,38 -3606,-2265,43 -3588,-2343,49 -3563,-2419,54 -3536,-2494,55 -3504,-2568,58 -3470,-2640,60 -3434,-2712,60 -3394,-2781,60 -3346,-2845,60 -3284,-2895,60 -3206,-2910,60 -3127,-2898,60 -3050,-2877,58 -2974,-2851,56 -2901,-2819,58 -2828,-2786,60 -2756,-2751,59 -2684,-2715,57 -2613,-2679,56 -2542,-2642,59 -2471,-2605,60 -2400,-2568,58 -2328,-2531,56 -2256,-2496,58 -2184,-2462,60 -2112,-2426,60 -2041,-2389,60 -1970,-2352,60 -1900,-2313,60 -1830,-2275,60 -1759,-2237,60 -1689,-2199,60 -1617,-2163,60 -1545,-2127,60 -1473,-2094,60 -1399,-2062,60 -1325,-2033,60 -1250,-2005,60 -1173,-1981,60 -1095,-1965,60 -1015,-1957,60 -935,-1950,60 -856,-1940,60 -780,-1916,60 -708,-1881,60 -637,-1844,60 -566,-1807,60 -497,-1767,60 -437,-1713,59 -405,-1642,54 -417,-1563,40 -443,-1488,29 -455,-1409,24 -447,-1330,22 -461,-1252,22 -498,-1181,22 -541,-1113,23 -546,-1037,30 -488,-983,41 -417,-946,49 -343,-916,56 -267,-889,59 -192,-863,60 -116,-838,59 -40,-813,57 36,-786,53 109,-754,49 171,-703,51 216,-637,52 248,-564,48 270,-487,37 319,-427,32 397,-410,35 477,-408,33 557,-404,26 635,-390,23 700,-345,24 734,-274,34 732,-194,51 713,-116,52 693,-39,42 680,40,39 676,120,47 669,200,57 659,279,60 639,357,60 595,422,60 521,446,60 447,417,60 377,380,60 302,350,60 226,325,60 151,299,60 76,271,60 0,245,60 -79,229,60 -158,236,59 -238,244,59 -317,233,60 -394,210,60 -469,182,59 -544,153,56 -619,127,53 -697,109,49 -776,97,50 -856,93,56 -936,95,56 -1016,106,49 -1086,142,38 -1120,213,28 -1128,293,28 -1139,372,42 -1154,451,55 -1169,529,56 -1180,609,55 -1182,689,56 -1180,769,55 -1181,849,45 -1193,928,34 -1209,1006,36 -1229,1084,49 -1269,1152,57 -1344,1178,60 -1424,1178,60 -1503,1169,60 -1582,1153,60 -1659,1133,60 -1736,1110,60 -1812,1085,60 -1888,1059,60 -1963,1033,60"
+    },
+    {
+      "id": "vreeswijk",
+      "naam": "Handelskade",
+      "tekst": "Langs het water in Vreeswijk",
+      "ronden": 3,
+      "uur": 18.4,
+      "weer": "helder",
+      "sz": "zomer",
+      "p": "6082,19979,32 6129,19916,30 6174,19850,29 6203,19776,25 6247,19710,22 6296,19647,22 6344,19584,22 6399,19526,25 6447,19462,28 6495,19398,32 6537,19330,45 6576,19260,51 6624,19197,48 6686,19147,37 6754,19105,28 6821,19061,32 6870,19000,42 6903,18927,47 6953,18865,51 7011,18810,48 7074,18761,34 7136,18712,24 7183,18647,23 7232,18584,28 7283,18523,41 7342,18469,42 7408,18424,30 7458,18363,28 7503,18297,32 7569,18252,26 7633,18205,25 7693,18152,33 7747,18093,40 7794,18029,40 7838,17962,46 7878,17893,50 7898,17816,44 7880,17739,33 7852,17664,25 7790,17620,22 7711,17614,22 7632,17623,22 7553,17636,22 7474,17650,22 7396,17666,22 7317,17676,22 7237,17675,24 7159,17677,24 7083,17701,23 7005,17719,22 6926,17732,22 6848,17747,23 6769,17758,24 6689,17762,24 6610,17771,23 6531,17782,22 6451,17791,24 6371,17795,36 6292,17805,53 6213,17816,58 6134,17827,51 6054,17831,38 5975,17834,27 5895,17845,29 5816,17847,30 5736,17846,24 5656,17853,22 5577,17855,22 5497,17846,22 5423,17874,22 5349,17905,24 5275,17934,28 5197,17950,29 5120,17974,35 5052,18014,50 4987,18061,59 4914,18093,60 4835,18099,60 4755,18094,60 4676,18085,60 4597,18074,59 4517,18066,53 4437,18071,44 4369,18110,40 4336,18182,40 4333,18261,43 4339,18341,47 4338,18421,48 4329,18500,47 4331,18580,50 4345,18659,55 4359,18737,55 4365,18817,56 4362,18897,52 4339,18973,49 4303,19044,51 4283,19122,56 4271,19200,58 4260,19280,56 4247,19358,55 4232,19437,55 4216,19515,53 4203,19594,50 4199,19674,53 4199,19754,53 4190,19833,54 4172,19911,58 4151,19988,60 4130,20065,59 4109,20142,56 4091,20220,56 4078,20299,59 4066,20378,60 4055,20457,60 4046,20536,60 4038,20615,59 4034,20695,55 4041,20775,39 4086,20837,27 4163,20857,34 4243,20862,47 4322,20870,53 4401,20882,53 4480,20896,51 4557,20917,48 4627,20954,50 4689,21004,56 4759,21043,60 4835,21066,60 4913,21084,58 4991,21103,55 5067,21125,51 5144,21147,46 5222,21164,47 5301,21177,53 5380,21188,58 5460,21194,60 5539,21184,59 5607,21143,52 5658,21083,46 5678,21006,48 5686,20926,54 5699,20847,54 5720,20770,40 5755,20699,27 5789,20627,27 5819,20553,26 5861,20485,28 5898,20414,33 5921,20338,29 5945,20262,32 5966,20185,34 6010,20119,27 6058,20055,27"
+    },
+    {
+      "id": "oudegein",
+      "naam": "Park Oudegein",
+      "tekst": "Slingeren door het park, om de plas",
+      "ronden": 3,
+      "uur": 10.5,
+      "weer": "wolken",
+      "sz": "lente",
+      "p": "-2245,12712,44 -2267,12635,37 -2270,12556,33 -2263,12476,33 -2259,12396,39 -2246,12318,48 -2246,12238,54 -2258,12159,56 -2271,12080,55 -2277,12000,54 -2271,11920,54 -2260,11841,49 -2250,11762,45 -2250,11682,42 -2238,11603,39 -2248,11524,41 -2247,11444,46 -2240,11365,53 -2239,11285,55 -2246,11205,53 -2261,11127,55 -2279,11049,58 -2297,10971,60 -2316,10893,60 -2336,10815,60 -2357,10738,60 -2380,10662,58 -2406,10586,51 -2439,10513,45 -2478,10443,50 -2518,10375,56 -2562,10308,55 -2614,10247,54 -2668,10188,54 -2719,10127,53 -2770,10064,50 -2829,10011,47 -2896,9967,49 -2961,9921,54 -3022,9869,59 -3080,9814,59 -3134,9755,53 -3177,9688,41 -3175,9612,34 -3111,9568,37 -3033,9548,41 -2958,9566,37 -2895,9614,27 -2817,9624,23 -2738,9610,28 -2659,9594,38 -2587,9562,47 -2532,9505,56 -2484,9441,60 -2435,9378,60 -2383,9317,60 -2326,9260,60 -2261,9215,60 -2183,9206,60 -2107,9229,60 -2034,9261,60 -1962,9297,60 -1892,9335,60 -1828,9384,59 -1788,9452,54 -1765,9529,45 -1752,9607,44 -1746,9687,53 -1745,9767,59 -1746,9847,60 -1748,9927,60 -1750,10007,60 -1754,10087,59 -1757,10167,57 -1760,10247,57 -1762,10327,56 -1756,10406,53 -1734,10483,48 -1679,10540,49 -1606,10572,53 -1528,10584,49 -1449,10574,34 -1378,10537,24 -1304,10514,22 -1225,10528,22 -1145,10530,22 -1067,10516,22 -994,10484,24 -932,10434,34 -868,10388,47 -789,10381,54 -709,10390,59 -632,10408,60 -560,10442,60 -518,10508,60 -502,10587,60 -495,10666,60 -493,10746,60 -494,10826,59 -499,10906,58 -509,10986,55 -534,11061,46 -595,11111,32 -660,11158,23 -720,11211,23 -787,11254,24 -841,11312,24 -879,11382,22 -912,11454,23 -915,11533,29 -896,11610,41 -870,11686,53 -854,11764,59 -846,11844,60 -841,11923,60 -839,12003,60 -846,12083,60 -869,12159,60 -901,12233,59 -939,12303,57 -981,12371,50 -1029,12435,36 -1087,12490,36 -1143,12547,51 -1173,12620,59 -1186,12699,60 -1196,12778,60 -1207,12858,60 -1225,12935,60 -1262,13006,58 -1312,13068,55 -1371,13123,57 -1433,13172,59 -1498,13220,58 -1565,13263,55 -1637,13297,52 -1712,13325,50 -1788,13350,51 -1865,13371,40 -1945,13381,33 -2024,13378,44 -2101,13357,56 -2158,13304,58 -2182,13228,57 -2195,13149,59 -2205,13069,60 -2213,12990,60 -2220,12910,60 -2228,12831,58 -2238,12751,50"
+    },
+    {
+      "id": "galecop",
+      "naam": "Galecop bij nacht",
+      "tekst": "Lange, brede wegen onder de lantaarns",
+      "ronden": 2,
+      "uur": 22.6,
+      "weer": "helder",
+      "sz": "zomer",
+      "p": "-3993,-22938,60 -3914,-22923,60 -3836,-22905,60 -3758,-22886,60 -3681,-22865,60 -3604,-22844,60 -3527,-22823,60 -3450,-22800,60 -3374,-22777,58 -3298,-22753,57 -3222,-22726,58 -3147,-22698,60 -3073,-22669,59 -2998,-22640,57 -2924,-22611,58 -2849,-22582,60 -2775,-22552,60 -2701,-22523,60 -2626,-22493,60 -2552,-22464,60 -2477,-22435,60 -2403,-22406,60 -2328,-22378,60 -2253,-22350,60 -2178,-22323,60 -2102,-22297,60 -2027,-22271,60 -1951,-22245,60 -1875,-22220,60 -1799,-22195,60 -1723,-22171,60 -1647,-22146,60 -1571,-22121,60 -1495,-22095,60 -1420,-22068,60 -1345,-22040,60 -1271,-22010,60 -1197,-21978,60 -1124,-21946,60 -1051,-21914,60 -978,-21881,60 -905,-21849,60 -831,-21819,60 -757,-21788,60 -683,-21757,60 -612,-21721,60 -546,-21675,60 -485,-21624,60 -427,-21569,60 -374,-21509,60 -330,-21443,60 -321,-21365,60 -348,-21290,60 -385,-21219,60 -426,-21150,60 -467,-21082,60 -509,-21014,60 -550,-20945,60 -591,-20876,60 -630,-20807,60 -669,-20737,60 -707,-20666,60 -744,-20596,60 -781,-20525,60 -817,-20453,60 -853,-20382,59 -890,-20311,57 -926,-20240,57 -964,-20169,58 -1001,-20098,60 -1037,-20027,60 -1073,-19955,60 -1108,-19884,58 -1144,-19812,57 -1179,-19740,56 -1214,-19669,56 -1250,-19597,58 -1286,-19525,56 -1321,-19454,54 -1354,-19381,54 -1387,-19308,51 -1421,-19236,49 -1456,-19164,53 -1489,-19091,57 -1521,-19018,59 -1554,-18945,59 -1588,-18872,57 -1624,-18801,55 -1661,-18730,55 -1702,-18661,57 -1740,-18591,59 -1772,-18517,60 -1801,-18443,60 -1829,-18368,60 -1858,-18294,60 -1888,-18219,60 -1919,-18146,60 -1951,-18072,60 -1984,-18000,58 -2017,-17927,57 -2051,-17854,58 -2084,-17782,60 -2118,-17709,60 -2152,-17637,60 -2186,-17564,60 -2220,-17492,60 -2253,-17419,60 -2287,-17347,60 -2321,-17274,60 -2355,-17202,60 -2389,-17130,60 -2424,-17058,58 -2459,-16986,58 -2496,-16915,59 -2535,-16845,58 -2581,-16780,57 -2641,-16728,58 -2713,-16692,57 -2782,-16652,48 -2839,-16596,42 -2878,-16527,47 -2911,-16454,53 -2943,-16381,54 -2975,-16307,55 -3008,-16235,58 -3042,-16162,59 -3077,-16090,59 -3112,-16018,60 -3146,-15946,60 -3176,-15872,60 -3205,-15797,60 -3239,-15725,60 -3287,-15661,60 -3357,-15625,60 -3436,-15614,59 -3516,-15616,57 -3595,-15629,56 -3670,-15655,57 -3743,-15688,58 -3815,-15723,56 -3884,-15763,52 -3953,-15804,45 -4026,-15836,34 -4102,-15860,33 -4174,-15894,45 -4239,-15941,56 -4303,-15989,60 -4373,-16028,60 -4444,-16063,60 -4517,-16097,60 -4590,-16131,60 -4662,-16164,60 -4734,-16198,60 -4807,-16233,60 -4879,-16268,60 -4951,-16302,60 -5023,-16337,60 -5095,-16372,60 -5167,-16406,60 -5239,-16440,60 -5311,-16475,60 -5383,-16510,60 -5455,-16546,60 -5524,-16586,56 -5587,-16635,51 -5626,-16704,53 -5640,-16783,58 -5645,-16862,60 -5645,-16942,57 -5637,-17022,54 -5617,-17099,53 -5592,-17175,55 -5567,-17251,58 -5541,-17327,57 -5514,-17402,53 -5483,-17476,49 -5452,-17550,51 -5423,-17624,57 -5394,-17699,60 -5366,-17773,58 -5337,-17848,53 -5308,-17923,53 -5281,-17998,57 -5254,-18073,57 -5226,-18148,54 -5197,-18223,51 -5169,-18297,46 -5141,-18373,44 -5115,-18448,45 -5087,-18523,49 -5052,-18595,50 -5020,-18668,45 -4998,-18745,42 -4971,-18820,43 -4951,-18898,45 -4933,-18976,46 -4918,-19054,46 -4907,-19133,47 -4907,-19213,52 -4914,-19293,52 -4933,-19371,52 -4960,-19446,57 -4992,-19519,60 -5024,-19592,60 -5057,-19665,60 -5092,-19737,57 -5133,-19806,48 -5185,-19866,33 -5237,-19927,26 -5277,-19996,26 -5297,-20073,23 -5313,-20152,24 -5320,-20231,28 -5342,-20308,37 -5390,-20371,49 -5444,-20430,49 -5484,-20499,37 -5514,-20573,26 -5549,-20645,28 -5596,-20710,38 -5639,-20776,50 -5666,-20852,58 -5673,-20931,60 -5650,-21007,60 -5616,-21080,60 -5576,-21149,60 -5533,-21216,59 -5488,-21283,57 -5441,-21347,57 -5394,-21412,59 -5346,-21476,60 -5300,-21541,60 -5255,-21608,60 -5212,-21675,60 -5171,-21744,60 -5132,-21813,60 -5094,-21883,60 -5057,-21954,60 -5021,-22026,60 -4985,-22098,60 -4951,-22170,60 -4918,-22243,60 -4886,-22316,60 -4855,-22389,60 -4823,-22463,60 -4790,-22536,60 -4756,-22608,60 -4718,-22678,60 -4673,-22745,60 -4624,-22808,60 -4569,-22866,60 -4505,-22913,60 -4429,-22940,60 -4351,-22954,60 -4271,-22960,60 -4191,-22959,60 -4111,-22955,60 -4032,-22945,60"
+    },
+    {
+      "id": "merwestein",
+      "naam": "Oud Jutphaas",
+      "tekst": "Door de Herenstraat en langs de Vaart",
+      "ronden": 2,
+      "uur": 16.2,
+      "weer": "helder",
+      "sz": "herfst",
+      "p": "4954,-6949,43 4932,-6873,48 4892,-6803,53 4849,-6736,55 4805,-6669,56 4763,-6601,54 4720,-6533,46 4677,-6466,40 4630,-6401,39 4585,-6335,40 4540,-6269,39 4490,-6206,40 4442,-6142,40 4395,-6077,40 4343,-6016,45 4293,-5954,46 4244,-5891,45 4194,-5828,48 4145,-5765,49 4097,-5701,49 4048,-5638,49 3998,-5575,51 3961,-5504,54 3932,-5429,53 3911,-5352,41 3904,-5273,27 3887,-5195,22 3857,-5120,23 3824,-5048,25 3788,-4976,31 3743,-4910,41 3676,-4869,47 3597,-4876,53 3521,-4901,58 3446,-4930,58 3373,-4962,52 3299,-4993,49 3224,-5022,47 3150,-5053,47 3077,-5085,50 3004,-5118,55 2931,-5150,57 2857,-5181,55 2783,-5212,54 2708,-5240,56 2633,-5267,58 2558,-5294,54 2483,-5323,49 2408,-5350,44 2333,-5379,46 2258,-5406,53 2182,-5433,55 2107,-5461,52 2032,-5489,48 1959,-5520,48 1888,-5558,48 1817,-5594,49 1742,-5624,53 1665,-5646,57 1588,-5666,57 1510,-5686,59 1433,-5707,60 1356,-5729,60 1280,-5753,60 1204,-5778,60 1128,-5803,60 1052,-5830,60 977,-5857,60 903,-5887,60 830,-5920,60 756,-5952,60 683,-5983,60 609,-6014,60 534,-6043,60 459,-6071,60 384,-6099,60 309,-6127,60 234,-6155,59 159,-6182,57 83,-6206,56 5,-6227,48 -72,-6246,31 -149,-6270,28 -222,-6302,42 -299,-6325,56 -376,-6343,57 -455,-6360,49 -533,-6377,44 -610,-6399,52 -685,-6426,59 -760,-6456,60 -833,-6488,60 -904,-6525,60 -972,-6567,59 -1035,-6616,54 -1085,-6679,50 -1098,-6757,50 -1085,-6836,52 -1063,-6913,54 -1039,-6989,57 -1013,-7065,59 -988,-7141,60 -962,-7217,60 -937,-7293,60 -912,-7368,60 -887,-7445,60 -862,-7521,58 -840,-7598,55 -823,-7676,52 -814,-7755,47 -799,-7834,46 -773,-7910,52 -744,-7984,56 -719,-8060,58 -694,-8136,60 -669,-8213,60 -645,-8289,60 -619,-8364,60 -593,-8440,60 -565,-8515,60 -537,-8590,59 -508,-8665,57 -477,-8739,56 -446,-8813,55 -417,-8887,55 -392,-8963,57 -370,-9040,59 -348,-9117,60 -326,-9194,60 -301,-9270,57 -270,-9344,55 -223,-9409,57 -164,-9463,57 -91,-9494,53 -12,-9496,54 67,-9480,56 144,-9459,48 223,-9443,36 300,-9423,36 375,-9396,48 451,-9369,57 526,-9343,59 602,-9318,57 679,-9295,57 756,-9274,59 834,-9254,60 911,-9235,60 989,-9214,60 1066,-9194,60 1143,-9173,58 1220,-9151,54 1297,-9128,50 1374,-9104,51 1450,-9080,54 1527,-9058,56 1604,-9038,57 1682,-9018,59 1759,-8998,58 1836,-8975,56 1911,-8946,58 1984,-8913,60 2057,-8880,60 2129,-8845,60 2201,-8810,58 2273,-8775,51 2345,-8742,47 2419,-8711,50 2489,-8672,52 2555,-8627,51 2625,-8587,53 2698,-8554,58 2771,-8521,60 2840,-8482,60 2906,-8436,59 2969,-8386,54 3027,-8332,45 3082,-8273,39 3142,-8221,39 3213,-8184,43 3279,-8139,39 3338,-8085,30 3399,-8033,40 3465,-7988,56 3533,-7946,60 3601,-7904,60 3670,-7863,60 3738,-7821,59 3806,-7778,54 3872,-7732,51 3935,-7684,48 3999,-7636,43 4068,-7594,41 4134,-7549,37 4195,-7498,31 4263,-7456,35 4335,-7420,42 4404,-7380,49 4470,-7335,52 4536,-7289,52 4602,-7244,49 4669,-7200,42 4733,-7153,35 4795,-7103,28 4868,-7070,30 4933,-7024,38"
+    },
+    {
+      "id": "lekdijk",
+      "naam": "Plettenburg Sprint",
+      "tekst": "Kort en hard over het bedrijventerrein",
+      "ronden": 4,
+      "uur": 19.2,
+      "weer": "helder",
+      "sz": "zomer",
+      "p": "13412,408,60 13489,387,57 13569,376,55 13647,357,57 13723,334,60 13800,311,60 13878,292,60 13958,285,60 14038,293,60 14117,307,60 14195,324,60 14273,343,60 14351,363,60 14428,383,60 14505,404,60 14583,424,60 14660,446,60 14737,470,57 14809,504,52 14864,561,52 14898,634,56 14921,710,52 14931,790,46 14925,869,48 14912,949,56 14896,1027,60 14878,1105,60 14860,1183,60 14842,1261,60 14824,1339,60 14806,1418,60 14787,1496,60 14769,1574,59 14752,1652,59 14734,1730,59 14716,1808,58 14699,1886,57 14681,1965,57 14663,2043,59 14645,2121,60 14627,2199,60 14608,2277,60 14590,2355,60 14571,2433,59 14552,2511,59 14533,2589,60 14514,2666,60 14494,2744,60 14472,2821,60 14447,2897,60 14414,2970,60 14360,3028,60 14283,3049,60 14203,3053,60 14123,3050,59 14043,3042,58 13964,3032,59 13885,3019,60 13806,3004,60 13727,2988,60 13649,2971,60 13570,2955,60 13492,2939,60 13413,2922,60 13335,2905,60 13258,2882,60 13189,2843,60 13154,2771,60 13141,2692,60 13136,2612,60 13135,2532,60 13136,2452,60 13138,2372,60 13140,2292,60 13144,2212,60 13149,2132,60 13155,2052,60 13162,1972,60 13170,1892,60 13179,1813,60 13189,1733,60 13199,1654,60 13209,1574,60 13219,1495,60 13228,1415,60 13237,1335,60 13245,1255,60 13252,1176,60 13260,1096,60 13267,1016,60 13275,936,60 13282,856,60 13291,777,60 13301,697,60 13313,618,60 13330,540,60 13357,464,60"
+    }
   ],
   "wijzers": [
-    ["Vreeswijk", 1000, -2500],
-    ["Batau", -500, 1450],
-    ["Doorslag", -900, -750],
-    ["Nieuwegein-Zuid", 104, -2391],
-    ["Utrecht", 1200, 7800],
-    ["Jutphaas", 250, 1900],
-    ["IJsselstein", -4300, -1900],
-    ["Vianen", 2600, -4600],
-    ["Houten", 5600, 900],
-    ["A2", -2600, 1500],
-    ["A12", 900, 3900],
-    ["Galecop", -900, 2500],
-    ["Hoog Zandveld", 1200, -900],
-    ["Ziekenhuis", -180, 320],
-    ["Centrum", -60, 40],
-    ["Fokkesteeg", 900, -1700],
-    ["Merwestein", 540, 160]
+    [
+      "Vreeswijk",
+      1000,
+      -2500
+    ],
+    [
+      "Batau",
+      -500,
+      1450
+    ],
+    [
+      "Doorslag",
+      -900,
+      -750
+    ],
+    [
+      "Nieuwegein-Zuid",
+      104,
+      -2391
+    ],
+    [
+      "Utrecht",
+      1200,
+      7800
+    ],
+    [
+      "Jutphaas",
+      250,
+      1900
+    ],
+    [
+      "IJsselstein",
+      -4300,
+      -1900
+    ],
+    [
+      "Vianen",
+      2600,
+      -4600
+    ],
+    [
+      "Houten",
+      5600,
+      900
+    ],
+    [
+      "A2",
+      -2600,
+      1500
+    ],
+    [
+      "A12",
+      900,
+      3900
+    ],
+    [
+      "Galecop",
+      -900,
+      2500
+    ],
+    [
+      "Hoog Zandveld",
+      1200,
+      -900
+    ],
+    [
+      "Ziekenhuis",
+      -180,
+      320
+    ],
+    [
+      "Centrum",
+      -60,
+      40
+    ],
+    [
+      "Fokkesteeg",
+      900,
+      -1700
+    ],
+    [
+      "Merwestein",
+      540,
+      160
+    ]
   ],
-  "bussen": ["74  Nieuwegein Centrum", "77  Utrecht Centraal", "65  IJsselstein", "48  Vianen Lekbrug", "74  Fokkesteeg via Zuilenstein", "80  Houten Station", "Geen dienst", "99  Verkeerde Kant Op", "47  Stadshuis", "66  Galecop P+R"],
-  "firmas": {"bloemen": "Jutphaas", "opslag": ["PLOFSLUIS", "Sinds 1937 in het Kanaal in de weg"], "koel": "Merwede Koelvers", "bouw": "Bouwstoffen Zuilenstein", "verhuis": "VAN DER GEIJN", "bakker": "Geinbrood", "drank": "Lek & Linge", "pakket": "GeinExpress", "teken": "030", "net": ["GeinNet", "Sneller dan de sneltram"]},
-  "tram": {"eindpunt": ["Nieuwegein-Zuid", "Utrecht Centraal", "IJsselstein-Zuid", "Utrecht Centraal"], "kort": {"Nieuwegein Stadscentrum": "Nieuwegein City", "Nieuwegein-Centrum": "Nieuwegein City"}, "einde": {"1": ["Verder dan dit bestaat de wereld niet. We gaan terug!", "Hierachter ligt Utrecht. Daar vind je toch geen parkeerplek. We keren om"], "2": ["Hierachter ligt IJsselstein, naar men zegt. We keren om", "IJsselstein is vol. De tram maakt kop en rijdt terug"], "3": ["Verder dan dit bestaat de wereld niet. We gaan terug!", "Hierachter ligt Utrecht. Daar vind je toch geen parkeerplek. We keren om"]}},
+  "bussen": [
+    "74  Nieuwegein Centrum",
+    "77  Utrecht Centraal",
+    "65  IJsselstein",
+    "48  Vianen Lekbrug",
+    "74  Fokkesteeg via Zuilenstein",
+    "80  Houten Station",
+    "Geen dienst",
+    "99  Verkeerde Kant Op",
+    "47  Stadshuis",
+    "66  Galecop P+R"
+  ],
+  "firmas": {
+    "bloemen": "Jutphaas",
+    "opslag": [
+      "PLOFSLUIS",
+      "Sinds 1937 in het Kanaal in de weg"
+    ],
+    "koel": "Merwede Koelvers",
+    "bouw": "Bouwstoffen Zuilenstein",
+    "verhuis": "VAN DER GEIJN",
+    "bakker": "Geinbrood",
+    "drank": "Lek & Linge",
+    "pakket": "GeinExpress",
+    "teken": "030",
+    "net": [
+      "GeinNet",
+      "Sneller dan de sneltram"
+    ]
+  },
+  "tram": {
+    "eindpunt": [
+      "Nieuwegein-Zuid",
+      "Utrecht Centraal",
+      "IJsselstein-Zuid",
+      "Utrecht Centraal"
+    ],
+    "kort": {
+      "Nieuwegein Stadscentrum": "Nieuwegein City",
+      "Nieuwegein-Centrum": "Nieuwegein City"
+    },
+    "einde": {
+      "1": [
+        "Verder dan dit bestaat de wereld niet. We gaan terug!",
+        "Hierachter ligt Utrecht. Daar vind je toch geen parkeerplek. We keren om"
+      ],
+      "2": [
+        "Hierachter ligt IJsselstein, naar men zegt. We keren om",
+        "IJsselstein is vol. De tram maakt kop en rijdt terug"
+      ],
+      "3": [
+        "Verder dan dit bestaat de wereld niet. We gaan terug!",
+        "Hierachter ligt Utrecht. Daar vind je toch geen parkeerplek. We keren om"
+      ]
+    }
+  },
   "rand": [
-    [-99999, -900, -1400, 99999, "Hier begint de rest van IJsselstein. Dat is een ander spel"],
-    [-99999, -99999, 99999, -1800, "Hier houdt Nieuwegein op. Daarachter ligt Utrecht, en daar is parkeren pas echt een spel"],
-    [1500, -99999, 99999, 99999, "Hier houdt Nieuwegein op. Daarachter ligt Houten, dat vindt niemand zonder fiets"]
+    [
+      -99999,
+      -900,
+      -1400,
+      99999,
+      "Hier begint de rest van IJsselstein. Dat is een ander spel"
+    ],
+    [
+      -99999,
+      -99999,
+      99999,
+      -1800,
+      "Hier houdt Nieuwegein op. Daarachter ligt Utrecht, en daar is parkeren pas echt een spel"
+    ],
+    [
+      1500,
+      -99999,
+      99999,
+      99999,
+      "Hier houdt Nieuwegein op. Daarachter ligt Houten, dat vindt niemand zonder fiets"
+    ]
   ],
   "wijken": [
-    [220, -99999, 99999, -2150, "Blokhoeve"],
-    [-99999, -99999, 99999, -2150, "Galecop"],
-    [-99999, -99999, -120, -1220, "Batau-Noord"],
-    [-99999, -99999, 420, -1220, "Zuilenstein"],
-    [1400, -99999, 99999, -1220, "Plettenburg"],
-    [-99999, -99999, 99999, -1220, "Jutphaas-Wijkersloot"],
-    [-99999, -99999, -150, -340, "Batau-Zuid"],
-    [1350, -99999, 99999, -340, "Plettenburg"],
-    [740, -99999, 99999, -340, "Rijnhuizen"],
-    [-99999, -99999, 99999, -340, "Jutphaas-Wijkersloot"],
-    [1650, -99999, 99999, 460, "Het Klooster"],
-    [850, -99999, 99999, 460, "Plettenburg"],
-    [260, -99999, 99999, 460, "Merwestein"],
-    [-99999, -99999, -210, 460, "Doorslag"],
-    [-99999, -99999, 99999, 460, "Stadscentrum"],
-    [1750, -99999, 99999, 1650, "Het Klooster"],
-    [300, -99999, 99999, 1650, "Fokkesteeg"],
-    [-99999, -99999, -280, 1650, "Doorslag"],
-    [-99999, -99999, 99999, 1650, "Park Oudegein"],
-    [-99999, -99999, 240, 99999, "Hoog-Zandveld"],
-    [-99999, -99999, 99999, 99999, "Vreeswijk"]
+    [
+      220,
+      -99999,
+      99999,
+      -2150,
+      "Blokhoeve"
+    ],
+    [
+      -99999,
+      -99999,
+      99999,
+      -2150,
+      "Galecop"
+    ],
+    [
+      -99999,
+      -99999,
+      -120,
+      -1220,
+      "Batau-Noord"
+    ],
+    [
+      -99999,
+      -99999,
+      420,
+      -1220,
+      "Zuilenstein"
+    ],
+    [
+      1400,
+      -99999,
+      99999,
+      -1220,
+      "Plettenburg"
+    ],
+    [
+      -99999,
+      -99999,
+      99999,
+      -1220,
+      "Jutphaas-Wijkersloot"
+    ],
+    [
+      -99999,
+      -99999,
+      -150,
+      -340,
+      "Batau-Zuid"
+    ],
+    [
+      1350,
+      -99999,
+      99999,
+      -340,
+      "Plettenburg"
+    ],
+    [
+      740,
+      -99999,
+      99999,
+      -340,
+      "Rijnhuizen"
+    ],
+    [
+      -99999,
+      -99999,
+      99999,
+      -340,
+      "Jutphaas-Wijkersloot"
+    ],
+    [
+      1650,
+      -99999,
+      99999,
+      460,
+      "Het Klooster"
+    ],
+    [
+      850,
+      -99999,
+      99999,
+      460,
+      "Plettenburg"
+    ],
+    [
+      260,
+      -99999,
+      99999,
+      460,
+      "Merwestein"
+    ],
+    [
+      -99999,
+      -99999,
+      -210,
+      460,
+      "Doorslag"
+    ],
+    [
+      -99999,
+      -99999,
+      99999,
+      460,
+      "Stadscentrum"
+    ],
+    [
+      1750,
+      -99999,
+      99999,
+      1650,
+      "Het Klooster"
+    ],
+    [
+      300,
+      -99999,
+      99999,
+      1650,
+      "Fokkesteeg"
+    ],
+    [
+      -99999,
+      -99999,
+      -280,
+      1650,
+      "Doorslag"
+    ],
+    [
+      -99999,
+      -99999,
+      99999,
+      1650,
+      "Park Oudegein"
+    ],
+    [
+      -99999,
+      -99999,
+      240,
+      99999,
+      "Hoog-Zandveld"
+    ],
+    [
+      -99999,
+      -99999,
+      99999,
+      99999,
+      "Vreeswijk"
+    ]
   ],
   "lampen": [
-    [480, 2240, 860, 2760, "sier"],
-    [540, -1360, 820, -1050, "sier"],
-    [-99999, 220, -140, 1550, "erf"],
-    [80, 620, 1200, 1850, "erf"],
-    [-99999, 1550, 460, 2700, "erf"],
-    [-120, -1860, 520, -1180, "grijs"],
-    [-700, -1650, -390, -1360, "grijs"],
-    [1520, 200, 99999, 99999, "grijs"]
+    [
+      480,
+      2240,
+      860,
+      2760,
+      "sier"
+    ],
+    [
+      540,
+      -1360,
+      820,
+      -1050,
+      "sier"
+    ],
+    [
+      -99999,
+      220,
+      -140,
+      1550,
+      "erf"
+    ],
+    [
+      80,
+      620,
+      1200,
+      1850,
+      "erf"
+    ],
+    [
+      -99999,
+      1550,
+      460,
+      2700,
+      "erf"
+    ],
+    [
+      -120,
+      -1860,
+      520,
+      -1180,
+      "grijs"
+    ],
+    [
+      -700,
+      -1650,
+      -390,
+      -1360,
+      "grijs"
+    ],
+    [
+      1520,
+      200,
+      99999,
+      99999,
+      "grijs"
+    ]
   ],
-  "wijnen": ["du Lek", "Galecop", "Batau", "Fokkesteeg", "Zuilenstein", "Hoge Gein"],
+  "wijnen": [
+    "du Lek",
+    "Galecop",
+    "Batau",
+    "Fokkesteeg",
+    "Zuilenstein",
+    "Hoge Gein"
+  ],
   "drift": [
-    ["A.C. Verhoefweg", 2400],
-    ["Zuidstedeweg", 1800],
-    ["Batauweg", 1200]
+    [
+      "A.C. Verhoefweg",
+      2400
+    ],
+    [
+      "Zuidstedeweg",
+      1800
+    ],
+    [
+      "Batauweg",
+      1200
+    ]
   ],
-  "drukkeHaltes": ["City", "Stadshuis", "Westraven"],
+  "drukkeHaltes": [
+    "City",
+    "Stadshuis",
+    "Westraven"
+  ],
   "ov": true,
-  "regenboog": [[-23.6,-163.8,0.3628,1.75,10.2]],
-  "raadgevels": [[-9999,-104,-15,9999,"glas",0.4,2,-2,2],[-9999,-9999,9999,-85,"steen",-2,2,0.9,2],[-9999,-9999,9999,-104,"steen",-2,-0.85,-2,2],[17,-9999,9999,-45,"zand",-2,2,-2,2]],
-  "start": [67.5,35.3],
-  "spuiterij": [-105,85],
-  "dinos": [[35,860,0.6],[48,872,2.3]],
-  "stallingen": [[-125,2,"P1"],[-258,3,"P1"],[-111,-2,"F"],[104,-56,"F"]],
-  "bakken": [[-740,-1700,-350,-1310,"rood"],[-345,-3040,45,-2650,"rood"],[-195,2255,195,2645,"rood"],[-380,-320,80,140,"rood"]],
+  "regenboog": [
+    [
+      -23.6,
+      -163.8,
+      0.3628,
+      1.75,
+      10.2
+    ]
+  ],
+  "raadgevels": [
+    [
+      -9999,
+      -104,
+      -15,
+      9999,
+      "glas",
+      0.4,
+      2,
+      -2,
+      2
+    ],
+    [
+      -9999,
+      -9999,
+      9999,
+      -85,
+      "steen",
+      -2,
+      2,
+      0.9,
+      2
+    ],
+    [
+      -9999,
+      -9999,
+      9999,
+      -104,
+      "steen",
+      -2,
+      -0.85,
+      -2,
+      2
+    ],
+    [
+      17,
+      -9999,
+      9999,
+      -45,
+      "zand",
+      -2,
+      2,
+      -2,
+      2
+    ]
+  ],
+  "start": [
+    67.5,
+    35.3
+  ],
+  "spuiterij": [
+    -105,
+    85
+  ],
+  "dinos": [
+    [
+      35,
+      860,
+      0.6
+    ],
+    [
+      48,
+      872,
+      2.3
+    ]
+  ],
+  "stallingen": [
+    [
+      -125,
+      2,
+      "P1"
+    ],
+    [
+      -258,
+      3,
+      "P1"
+    ],
+    [
+      -111,
+      -2,
+      "F"
+    ],
+    [
+      104,
+      -56,
+      "F"
+    ]
+  ],
+  "bakken": [
+    [
+      -740,
+      -1700,
+      -350,
+      -1310,
+      "rood"
+    ],
+    [
+      -345,
+      -3040,
+      45,
+      -2650,
+      "rood"
+    ],
+    [
+      -195,
+      2255,
+      195,
+      2645,
+      "rood"
+    ],
+    [
+      -380,
+      -320,
+      80,
+      140,
+      "rood"
+    ]
+  ],
   "gevelstukken": [
-    ["flat",-230.2,-79.35,-140.35,-79.35,8.2,21,0,1,0],
-    ["flat",-140.42,-79.35,-140.42,-46.1,8.2,21,0,2,0],
-    ["flat",-140.42,-46.1,-140.42,-34.02,8.95,21,0,2,11],
-    ["flat",-140.42,-34.02,-140.42,-19.0,8.2,21,0,2,15],
-    ["flat",-230.12,-7.2,-230.12,-79.3,8.2,21,0,3,0],
-    ["flat",-125.3,-11.6,-125.75,-78.0,8.3,18.1,0,4,0],
-    ["flat",-127.0,-3.0,-127.0,-79.3,18.1,20.98,0,5,0],
-    ["flat",-37.22,-62.0,-53.42,-12.3,7.7,15.35,1,6,0],
-    ["poort",-140.75,-45.0,-140.75,-34.9],
-    ["poort",-136.4,-44.6,-136.4,-34.9],
-    ["poort",-131.6,-43.6,-131.6,-35.0],
-    ["poort",-126.6,-42.6,-126.6,-35.0],
-    ["gat",-293.61,-109.49,-290.29,-108.43,"groen"],
-    ["gat",-195.23,-116.5,-193.67,-117.45,"poster"],
-    ["gat",-111.01,-108.39,-107.6,-108.3,"geld"],
-    ["gat",-314.7,-100.5,-317.7,-100.5,"poster"],
-    ["gat",-187.23,-180.01,-187.2,-185.6,"pakket"],
-    ["gat",-181.05,-159.63,-181.05,-152.84,"foto"],
-    ["gat",-187.05,-79.8,-187.05,-81.5,"poster"],
-    ["gat",-179.8,-81.5,-179.8,-79.8,"poster"],
-    ["gat",-276.8,-86.8,-276.8,-79.73,"pakket"]
+    [
+      "flat",
+      -230.2,
+      -79.35,
+      -140.35,
+      -79.35,
+      8.2,
+      21,
+      0,
+      1,
+      0
+    ],
+    [
+      "flat",
+      -140.42,
+      -79.35,
+      -140.42,
+      -46.1,
+      8.2,
+      21,
+      0,
+      2,
+      0
+    ],
+    [
+      "flat",
+      -140.42,
+      -46.1,
+      -140.42,
+      -34.02,
+      8.95,
+      21,
+      0,
+      2,
+      11
+    ],
+    [
+      "flat",
+      -140.42,
+      -34.02,
+      -140.42,
+      -19.0,
+      8.2,
+      21,
+      0,
+      2,
+      15
+    ],
+    [
+      "flat",
+      -230.12,
+      -7.2,
+      -230.12,
+      -79.3,
+      8.2,
+      21,
+      0,
+      3,
+      0
+    ],
+    [
+      "flat",
+      -125.3,
+      -11.6,
+      -125.75,
+      -78.0,
+      8.3,
+      18.1,
+      0,
+      4,
+      0
+    ],
+    [
+      "flat",
+      -127.0,
+      -3.0,
+      -127.0,
+      -79.3,
+      18.1,
+      20.98,
+      0,
+      5,
+      0
+    ],
+    [
+      "flat",
+      -37.22,
+      -62.0,
+      -53.42,
+      -12.3,
+      7.7,
+      15.35,
+      1,
+      6,
+      0
+    ],
+    [
+      "poort",
+      -140.75,
+      -45.0,
+      -140.75,
+      -34.9
+    ],
+    [
+      "poort",
+      -136.4,
+      -44.6,
+      -136.4,
+      -34.9
+    ],
+    [
+      "poort",
+      -131.6,
+      -43.6,
+      -131.6,
+      -35.0
+    ],
+    [
+      "poort",
+      -126.6,
+      -42.6,
+      -126.6,
+      -35.0
+    ],
+    [
+      "gat",
+      -293.61,
+      -109.49,
+      -290.29,
+      -108.43,
+      "groen"
+    ],
+    [
+      "gat",
+      -195.23,
+      -116.5,
+      -193.67,
+      -117.45,
+      "poster"
+    ],
+    [
+      "gat",
+      -111.01,
+      -108.39,
+      -107.6,
+      -108.3,
+      "geld"
+    ],
+    [
+      "gat",
+      -314.7,
+      -100.5,
+      -317.7,
+      -100.5,
+      "poster"
+    ],
+    [
+      "gat",
+      -187.23,
+      -180.01,
+      -187.2,
+      -185.6,
+      "pakket"
+    ],
+    [
+      "gat",
+      -181.05,
+      -159.63,
+      -181.05,
+      -152.84,
+      "foto"
+    ],
+    [
+      "gat",
+      -187.05,
+      -79.8,
+      -187.05,
+      -81.5,
+      "poster"
+    ],
+    [
+      "gat",
+      -179.8,
+      -81.5,
+      -179.8,
+      -79.8,
+      "poster"
+    ],
+    [
+      "gat",
+      -276.8,
+      -86.8,
+      -276.8,
+      -79.73,
+      "pakket"
+    ]
   ]
 }
